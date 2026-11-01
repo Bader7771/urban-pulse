@@ -1,0 +1,112 @@
+{
+  "verification_mode": "actual_http",
+  "components": {
+    "backend": {
+      "expected_source_fingerprint": "7979de2b83f38fc90968f8c96354d76e23e7ea07a2124c7464ba9b1829629c01",
+      "checked_at": "2026-10-31T20:54:46.413054+00:00",
+      "responses": {
+        "/api/system/health": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>"
+        },
+        "/api/openapi.json": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>"
+        },
+        "/api/geo/catalog?city=meknes": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>"
+        },
+        "/api/geo/context?city=meknes": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>"
+        },
+        "/api/geo/context?city=meknes&bbox=-5.589,33.86,-5.519,33.93&zoom=13.2&limit=2500": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>"
+        },
+        "/api/geo/catalog?city=fes": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>"
+        },
+        "/api/geo/context?city=fes": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>"
+        },
+        "/api/geo/context?city=fes&bbox=-5.038,34.0,-4.968,34.07&zoom=13.2&limit=2500": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>"
+        }
+      },
+      "backend_identity_matches": false,
+      "geographic_routes_verified": false,
+      "context_http_200": false,
+      "diagnoses": [
+        "Connection denied/refused/timed out: no HTTP status was obtained; check process, port and local network permissions."
+      ],
+      "operational_data_claim": false
+    },
+    "frontend_proxy": {
+      "expected_source_fingerprint": "7979de2b83f38fc90968f8c96354d76e23e7ea07a2124c7464ba9b1829629c01",
+      "checked_at": "2026-10-31T20:54:46.425167+00:00",
+      "responses": {
+        "/api/system/health": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>"
+        },
+        "/api/openapi.json": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>"
+        },
+        "/api/geo/catalog?city=meknes": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>"
+        },
+        "/api/geo/context?city=meknes": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>"
+        },
+        "/api/geo/context?city=meknes&bbox=-5.589,33.86,-5.519,33.93&zoom=13.2&limit=2500": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>"
+        },
+        "/api/geo/catalog?city=fes": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>"
+        },
+        "/api/geo/context?city=fes": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>"
+        },
+        "/api/geo/context?city=fes&bbox=-5.038,34.0,-4.968,34.07&zoom=13.2&limit=2500": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>"
+        }
+      },
+      "backend_identity_matches": false,
+      "geographic_routes_verified": false,
+      "context_http_200": false,
+      "diagnoses": [
+        "Connection denied/refused/timed out: no HTTP status was obtained; check process, port and local network permissions."
+      ],
+      "operational_data_claim": false
+    }
+  },
+  "summary": "Direct backend failed or could not be verified; proxy correctness cannot be established. Inspect component responses before changing routing."
+}

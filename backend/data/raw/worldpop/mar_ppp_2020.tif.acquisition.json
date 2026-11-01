@@ -1,0 +1,9 @@
+{
+  "kind": "asset-acquisition-audit",
+  "url": "https://data.worldpop.org/GIS/Population/Global_2000_2020/2020/MAR/mar_ppp_2020.tif",
+  "checked_at": "2026-10-31T19:49:21.926164+00:00",
+  "downloaded": false,
+  "usable_layer": false,
+  "status": "failed",
+  "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+}

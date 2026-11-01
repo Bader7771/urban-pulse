@@ -1,0 +1,19 @@
+
+> urbanpulse@0.1.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /Users/abc/Desktop/urbanPlase_ai/frontend
+
+ ✓ src/map/catalog.test.js (15 tests) 9ms
+ ✓ src/lib/api.test.js (7 tests) 12ms
+ ✓ src/map/measurements.test.js (4 tests) 4ms
+ ✓ src/map/contextLoader.test.js (12 tests) 20ms
+ ✓ src/map/ModeControls.test.jsx (3 tests) 8ms
+ ✓ src/map/MapPanels.test.jsx (6 tests) 10ms
+
+ Test Files  6 passed (6)
+      Tests  47 passed (47)
+   Start at  17:11:37
+   Duration  427ms (transform 205ms, setup 0ms, collect 576ms, tests 63ms, environment 1ms, prepare 324ms)
+

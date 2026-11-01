@@ -1,0 +1,31 @@
+........................................................................ [ 59%]
+..................................................                       [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/abc/Desktop/urbanPlase_ai/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+backend/tests/test_landsat.py::test_misalignment_and_fixture_publication_rejected
+  /Users/abc/Desktop/urbanPlase_ai/backend/tests/test_landsat.py:214: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+    with rasterio.open(scene/f'{PRODUCT}_SR_B5.TIF','r+') as dst:dst.transform=dst.transform*Affine.translation(.5,0)
+
+backend/tests/test_simulation_engine.py::test_reproducibility_stats_sampling_and_connected_geometry[meknes]
+backend/tests/test_simulation_engine.py::test_reproducibility_stats_sampling_and_connected_geometry[meknes]
+backend/tests/test_simulation_engine.py::test_reproducibility_stats_sampling_and_connected_geometry[fes]
+backend/tests/test_simulation_engine.py::test_reproducibility_stats_sampling_and_connected_geometry[fes]
+backend/tests/test_simulation_engine.py::test_reproducibility_stats_sampling_and_connected_geometry[fes]
+backend/tests/test_source_analysis.py::test_original_pixels_nodata_kelvin_and_cluster_area[meknes--5.554-33.895]
+backend/tests/test_source_analysis.py::test_original_pixels_nodata_kelvin_and_cluster_area[meknes--5.554-33.895]
+backend/tests/test_source_analysis.py::test_original_pixels_nodata_kelvin_and_cluster_area[fes--5.003-34.035]
+backend/tests/test_source_analysis.py::test_original_pixels_nodata_kelvin_and_cluster_area[fes--5.003-34.035]
+  /Users/abc/Desktop/urbanPlase_ai/backend/app/spatial_analysis.py:48: PendingDeprecationWarning: Use `@` matmul instead of `*` mul operator for matrix multiplication
+    geometry=polygons(cells,transform*Affine.translation(window[1].start,window[0].start),crs)
+
+backend/tests/test_workflows.py::test_clustering
+  /Users/abc/Desktop/urbanPlase_ai/.venv/lib/python3.14/site-packages/joblib/externals/loky/backend/context.py:134: UserWarning: Could not find the number of physical cores for the following reason:
+  invalid literal for int() with base 10: ''
+  Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+122 passed, 12 warnings in 4.09s

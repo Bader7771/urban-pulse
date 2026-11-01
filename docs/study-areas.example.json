@@ -1,0 +1,19 @@
+{
+  "_note": "Template only. Replace all placeholders with real sourced place metadata and paths. Do not invent a boundary or copy one city's datasets to another.",
+  "study_areas": [
+    {
+      "id": "meknes",
+      "context_path": "./actual-meknes-context.geojson",
+      "boundary_path": "./actual-meknes-study-boundary.geojson"
+    },
+    {
+      "id": "replace-with-study-id",
+      "name": "REPLACE_WITH_ACTUAL_PLACE_NAME",
+      "country": "REPLACE_WITH_ACTUAL_COUNTRY",
+      "center": [null, null],
+      "zoom": 12,
+      "context_path": "./actual-normalized-osm-context.geojson",
+      "boundary_path": "./actual-attributed-boundary.geojson"
+    }
+  ]
+}

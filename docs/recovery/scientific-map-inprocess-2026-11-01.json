@@ -1,0 +1,2164 @@
+{
+  "verification_mode": "in_process_only",
+  "components": {
+    "in_process": {
+      "expected_source_fingerprint": "6188ea41992dc4023150596840422b44890d59f5e6c17eb1570dfa229520d6e2",
+      "checked_at": "2026-11-01T14:54:14.193833+00:00",
+      "responses": {
+        "/api/system/health": {
+          "http_status": 200,
+          "response_keys": [
+            "status",
+            "application",
+            "api_version",
+            "source_fingerprint",
+            "import_target",
+            "geographic_routes",
+            "process_id",
+            "started_at",
+            "source_changed_since_start",
+            "configuration",
+            "mode",
+            "external_sources"
+          ],
+          "result": "healthy",
+          "response_body": {
+            "status": "ok",
+            "application": "urbanpulse-ai",
+            "api_version": "0.2.0",
+            "source_fingerprint": "6188ea41992dc4023150596840422b44890d59f5e6c17eb1570dfa229520d6e2",
+            "import_target": "backend.app.main:app",
+            "geographic_routes": {
+              "catalog": true,
+              "context": true
+            },
+            "process_id": 92628,
+            "started_at": "2026-11-01T14:54:14.139664+00:00",
+            "source_changed_since_start": false,
+            "configuration": {
+              "database_backend": "sqlite",
+              "environmental_catalog_configured": false,
+              "study_area_registry_configured": false
+            },
+            "mode": "synthetic analytics; separate geographic/observation catalog",
+            "external_sources": "Inspect /api/geo/catalog for per-study-area availability"
+          },
+          "detail": null,
+          "application": "urbanpulse-ai",
+          "api_version": "0.2.0",
+          "source_fingerprint": "6188ea41992dc4023150596840422b44890d59f5e6c17eb1570dfa229520d6e2",
+          "import_target": "backend.app.main:app",
+          "geographic_routes": {
+            "catalog": true,
+            "context": true
+          },
+          "process_id": 92628,
+          "started_at": "2026-11-01T14:54:14.139664+00:00",
+          "source_changed_since_start": false,
+          "url": "in-process:/api/system/health",
+          "elapsed_ms": 9.96
+        },
+        "/api/openapi.json": {
+          "http_status": 200,
+          "response_keys": [
+            "openapi",
+            "info",
+            "paths",
+            "components"
+          ],
+          "result": "routes_declared",
+          "response_body": {
+            "openapi": "3.1.0",
+            "info": {
+              "title": "UrbanPulse AI",
+              "version": "0.2.0"
+            },
+            "paths": {
+              "/api/system/health": {
+                "get": {
+                  "summary": "Health",
+                  "operationId": "health_api_system_health_get",
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/cities": {
+                "get": {
+                  "summary": "Cities",
+                  "operationId": "cities_api_cities_get",
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/overview": {
+                "get": {
+                  "summary": "Overview",
+                  "operationId": "overview_api_overview_get",
+                  "parameters": [
+                    {
+                      "name": "city",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": "meknes",
+                        "title": "City"
+                      }
+                    },
+                    {
+                      "name": "year",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "integer",
+                        "default": 2025,
+                        "title": "Year"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    },
+                    "422": {
+                      "description": "Validation Error",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/HTTPValidationError"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/geo/areas": {
+                "get": {
+                  "summary": "Areas",
+                  "operationId": "areas_api_geo_areas_get",
+                  "parameters": [
+                    {
+                      "name": "city",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": "meknes",
+                        "title": "City"
+                      }
+                    },
+                    {
+                      "name": "year",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "integer",
+                        "default": 2025,
+                        "title": "Year"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    },
+                    "422": {
+                      "description": "Validation Error",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/HTTPValidationError"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/geo/layers": {
+                "get": {
+                  "summary": "Layers",
+                  "operationId": "layers_api_geo_layers_get",
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/heat/analysis": {
+                "get": {
+                  "summary": "Heat",
+                  "operationId": "heat_api_heat_analysis_get",
+                  "parameters": [
+                    {
+                      "name": "city",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": "meknes",
+                        "title": "City"
+                      }
+                    },
+                    {
+                      "name": "year",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "integer",
+                        "default": 2025,
+                        "title": "Year"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    },
+                    "422": {
+                      "description": "Validation Error",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/HTTPValidationError"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/heat/history": {
+                "get": {
+                  "summary": "History",
+                  "operationId": "history_api_heat_history_get",
+                  "parameters": [
+                    {
+                      "name": "city",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": "meknes",
+                        "title": "City"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    },
+                    "422": {
+                      "description": "Validation Error",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/HTTPValidationError"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/urban-expansion/analysis": {
+                "get": {
+                  "summary": "Expansion",
+                  "operationId": "expansion_api_urban_expansion_analysis_get",
+                  "parameters": [
+                    {
+                      "name": "city",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": "meknes",
+                        "title": "City"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    },
+                    "422": {
+                      "description": "Validation Error",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/HTTPValidationError"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/environmental-risk/analysis": {
+                "post": {
+                  "summary": "Vulnerability",
+                  "operationId": "vulnerability_api_environmental_risk_analysis_post",
+                  "parameters": [
+                    {
+                      "name": "city",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": "meknes",
+                        "title": "City"
+                      }
+                    },
+                    {
+                      "name": "year",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "integer",
+                        "default": 2025,
+                        "title": "Year"
+                      }
+                    }
+                  ],
+                  "requestBody": {
+                    "required": true,
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/Weights"
+                        }
+                      }
+                    }
+                  },
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    },
+                    "422": {
+                      "description": "Validation Error",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/HTTPValidationError"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/mining/clustering": {
+                "post": {
+                  "summary": "Mining",
+                  "operationId": "mining_api_mining_clustering_post",
+                  "requestBody": {
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/Mining"
+                        }
+                      }
+                    },
+                    "required": true
+                  },
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    },
+                    "422": {
+                      "description": "Validation Error",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/HTTPValidationError"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/models": {
+                "get": {
+                  "summary": "Models",
+                  "operationId": "models_api_models_get",
+                  "parameters": [
+                    {
+                      "name": "city",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": "meknes",
+                        "title": "City"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    },
+                    "422": {
+                      "description": "Validation Error",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/HTTPValidationError"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/models/{model_id}/metrics": {
+                "get": {
+                  "summary": "Metrics",
+                  "operationId": "metrics_api_models__model_id__metrics_get",
+                  "parameters": [
+                    {
+                      "name": "model_id",
+                      "in": "path",
+                      "required": true,
+                      "schema": {
+                        "type": "integer",
+                        "title": "Model Id"
+                      }
+                    },
+                    {
+                      "name": "city",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": "meknes",
+                        "title": "City"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    },
+                    "422": {
+                      "description": "Validation Error",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/HTTPValidationError"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/prediction/heat": {
+                "post": {
+                  "summary": "Predict",
+                  "operationId": "predict_api_prediction_heat_post",
+                  "requestBody": {
+                    "content": {
+                      "application/json": {
+                        "schema": {
+                          "$ref": "#/components/schemas/Prediction"
+                        }
+                      }
+                    },
+                    "required": true
+                  },
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    },
+                    "422": {
+                      "description": "Validation Error",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/HTTPValidationError"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/explainability/{prediction_id}": {
+                "get": {
+                  "summary": "Explain",
+                  "operationId": "explain_api_explainability__prediction_id__get",
+                  "parameters": [
+                    {
+                      "name": "prediction_id",
+                      "in": "path",
+                      "required": true,
+                      "schema": {
+                        "type": "string",
+                        "title": "Prediction Id"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    },
+                    "422": {
+                      "description": "Validation Error",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/HTTPValidationError"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/datasets": {
+                "get": {
+                  "summary": "Datasets",
+                  "operationId": "datasets_api_datasets_get",
+                  "parameters": [
+                    {
+                      "name": "offset",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "default": 0,
+                        "title": "Offset"
+                      }
+                    },
+                    {
+                      "name": "limit",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "integer",
+                        "maximum": 100,
+                        "minimum": 1,
+                        "default": 50,
+                        "title": "Limit"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    },
+                    "422": {
+                      "description": "Validation Error",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/HTTPValidationError"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/datasets/upload": {
+                "post": {
+                  "summary": "Upload",
+                  "operationId": "upload_api_datasets_upload_post",
+                  "requestBody": {
+                    "content": {
+                      "multipart/form-data": {
+                        "schema": {
+                          "$ref": "#/components/schemas/Body_upload_api_datasets_upload_post"
+                        }
+                      }
+                    },
+                    "required": true
+                  },
+                  "responses": {
+                    "201": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    },
+                    "422": {
+                      "description": "Validation Error",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/HTTPValidationError"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/geo/context": {
+                "get": {
+                  "tags": [
+                    "Geographic workspace"
+                  ],
+                  "summary": "Context",
+                  "operationId": "context_api_geo_context_get",
+                  "parameters": [
+                    {
+                      "name": "city",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": "meknes",
+                        "title": "City"
+                      }
+                    },
+                    {
+                      "name": "bbox",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Bbox"
+                      }
+                    },
+                    {
+                      "name": "zoom",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "number",
+                        "maximum": 24,
+                        "minimum": 0,
+                        "default": 14,
+                        "title": "Zoom"
+                      }
+                    },
+                    {
+                      "name": "limit",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "integer",
+                        "maximum": 6000,
+                        "minimum": 1,
+                        "default": 3500,
+                        "title": "Limit"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    },
+                    "422": {
+                      "description": "Validation Error",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/HTTPValidationError"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/geo/search": {
+                "get": {
+                  "tags": [
+                    "Geographic workspace"
+                  ],
+                  "summary": "Search",
+                  "operationId": "search_api_geo_search_get",
+                  "parameters": [
+                    {
+                      "name": "city",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": "meknes",
+                        "title": "City"
+                      }
+                    },
+                    {
+                      "name": "q",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "maxLength": 100,
+                        "default": "",
+                        "title": "Q"
+                      }
+                    },
+                    {
+                      "name": "scope",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "pattern": "^(local|places)$",
+                        "default": "local",
+                        "title": "Scope"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    },
+                    "422": {
+                      "description": "Validation Error",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/HTTPValidationError"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/geo/catalog": {
+                "get": {
+                  "tags": [
+                    "Geographic workspace"
+                  ],
+                  "summary": "Catalog",
+                  "operationId": "catalog_api_geo_catalog_get",
+                  "parameters": [
+                    {
+                      "name": "city",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": "meknes",
+                        "title": "City"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    },
+                    "422": {
+                      "description": "Validation Error",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/HTTPValidationError"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/geo/demo/anomalies": {
+                "get": {
+                  "tags": [
+                    "Geographic workspace"
+                  ],
+                  "summary": "Anomalies",
+                  "operationId": "anomalies_api_geo_demo_anomalies_get",
+                  "parameters": [
+                    {
+                      "name": "city",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": "meknes",
+                        "title": "City"
+                      }
+                    },
+                    {
+                      "name": "year",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "integer",
+                        "default": 2025,
+                        "title": "Year"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    },
+                    "422": {
+                      "description": "Validation Error",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/HTTPValidationError"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/geo/demo/metadata": {
+                "get": {
+                  "tags": [
+                    "Geographic workspace"
+                  ],
+                  "summary": "Demo Metadata",
+                  "operationId": "demo_metadata_api_geo_demo_metadata_get",
+                  "parameters": [
+                    {
+                      "name": "theme",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": "lst",
+                        "title": "Theme"
+                      }
+                    },
+                    {
+                      "name": "city",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": "meknes",
+                        "title": "City"
+                      }
+                    },
+                    {
+                      "name": "year",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "integer",
+                        "default": 2025,
+                        "title": "Year"
+                      }
+                    },
+                    {
+                      "name": "weights",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": ".35,.3,.2,.15",
+                        "title": "Weights"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    },
+                    "422": {
+                      "description": "Validation Error",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/HTTPValidationError"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/geo/demo/sample": {
+                "get": {
+                  "tags": [
+                    "Geographic workspace"
+                  ],
+                  "summary": "Demo Sample",
+                  "operationId": "demo_sample_api_geo_demo_sample_get",
+                  "parameters": [
+                    {
+                      "name": "theme",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": "lst",
+                        "title": "Theme"
+                      }
+                    },
+                    {
+                      "name": "city",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": "meknes",
+                        "title": "City"
+                      }
+                    },
+                    {
+                      "name": "year",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "integer",
+                        "default": 2025,
+                        "title": "Year"
+                      }
+                    },
+                    {
+                      "name": "weights",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": ".35,.3,.2,.15",
+                        "title": "Weights"
+                      }
+                    },
+                    {
+                      "name": "lon",
+                      "in": "query",
+                      "required": true,
+                      "schema": {
+                        "type": "number",
+                        "maximum": 180,
+                        "minimum": -180,
+                        "title": "Lon"
+                      }
+                    },
+                    {
+                      "name": "lat",
+                      "in": "query",
+                      "required": true,
+                      "schema": {
+                        "type": "number",
+                        "maximum": 90,
+                        "minimum": -90,
+                        "title": "Lat"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    },
+                    "422": {
+                      "description": "Validation Error",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/HTTPValidationError"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/geo/demo/raster/{theme}.png": {
+                "get": {
+                  "tags": [
+                    "Geographic workspace"
+                  ],
+                  "summary": "Raster",
+                  "operationId": "raster_api_geo_demo_raster__theme__png_get",
+                  "parameters": [
+                    {
+                      "name": "theme",
+                      "in": "path",
+                      "required": true,
+                      "schema": {
+                        "type": "string",
+                        "title": "Theme"
+                      }
+                    },
+                    {
+                      "name": "city",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": "meknes",
+                        "title": "City"
+                      }
+                    },
+                    {
+                      "name": "year",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "integer",
+                        "default": 2025,
+                        "title": "Year"
+                      }
+                    },
+                    {
+                      "name": "weights",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": ".35,.3,.2,.15",
+                        "title": "Weights"
+                      }
+                    },
+                    {
+                      "name": "display_min",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Display Min"
+                      }
+                    },
+                    {
+                      "name": "display_max",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Display Max"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    },
+                    "422": {
+                      "description": "Validation Error",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/HTTPValidationError"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/geo/features": {
+                "get": {
+                  "tags": [
+                    "Geographic workspace"
+                  ],
+                  "summary": "Analytical Features",
+                  "operationId": "analytical_features_api_geo_features_get",
+                  "parameters": [
+                    {
+                      "name": "city",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": "meknes",
+                        "title": "City"
+                      }
+                    },
+                    {
+                      "name": "theme",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": "risk",
+                        "title": "Theme"
+                      }
+                    },
+                    {
+                      "name": "year",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "integer",
+                        "default": 2025,
+                        "title": "Year"
+                      }
+                    },
+                    {
+                      "name": "bbox",
+                      "in": "query",
+                      "required": true,
+                      "schema": {
+                        "type": "string",
+                        "title": "Bbox"
+                      }
+                    },
+                    {
+                      "name": "limit",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "integer",
+                        "maximum": 5000,
+                        "minimum": 1,
+                        "default": 2500,
+                        "title": "Limit"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    },
+                    "422": {
+                      "description": "Validation Error",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/HTTPValidationError"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/geo/sample": {
+                "get": {
+                  "tags": [
+                    "Geographic workspace"
+                  ],
+                  "summary": "Sample",
+                  "operationId": "sample_api_geo_sample_get",
+                  "parameters": [
+                    {
+                      "name": "city",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": "meknes",
+                        "title": "City"
+                      }
+                    },
+                    {
+                      "name": "theme",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": "lst",
+                        "title": "Theme"
+                      }
+                    },
+                    {
+                      "name": "year",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "integer",
+                        "default": 2025,
+                        "title": "Year"
+                      }
+                    },
+                    {
+                      "name": "lon",
+                      "in": "query",
+                      "required": true,
+                      "schema": {
+                        "type": "number",
+                        "maximum": 180,
+                        "minimum": -180,
+                        "title": "Lon"
+                      }
+                    },
+                    {
+                      "name": "lat",
+                      "in": "query",
+                      "required": true,
+                      "schema": {
+                        "type": "number",
+                        "maximum": 90,
+                        "minimum": -90,
+                        "title": "Lat"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    },
+                    "422": {
+                      "description": "Validation Error",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/HTTPValidationError"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "/api/geo/tiles/{theme}/{year}/{z}/{x}/{y}.png": {
+                "get": {
+                  "tags": [
+                    "Geographic workspace"
+                  ],
+                  "summary": "Local Raster Tile",
+                  "description": "Only serve files explicitly registered by local catalog configuration.",
+                  "operationId": "local_raster_tile_api_geo_tiles__theme___year___z___x___y__png_get",
+                  "parameters": [
+                    {
+                      "name": "theme",
+                      "in": "path",
+                      "required": true,
+                      "schema": {
+                        "type": "string",
+                        "title": "Theme"
+                      }
+                    },
+                    {
+                      "name": "year",
+                      "in": "path",
+                      "required": true,
+                      "schema": {
+                        "type": "integer",
+                        "title": "Year"
+                      }
+                    },
+                    {
+                      "name": "z",
+                      "in": "path",
+                      "required": true,
+                      "schema": {
+                        "type": "integer",
+                        "title": "Z"
+                      }
+                    },
+                    {
+                      "name": "x",
+                      "in": "path",
+                      "required": true,
+                      "schema": {
+                        "type": "integer",
+                        "title": "X"
+                      }
+                    },
+                    {
+                      "name": "y",
+                      "in": "path",
+                      "required": true,
+                      "schema": {
+                        "type": "integer",
+                        "title": "Y"
+                      }
+                    },
+                    {
+                      "name": "city",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "type": "string",
+                        "default": "meknes",
+                        "title": "City"
+                      }
+                    },
+                    {
+                      "name": "display_min",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Display Min"
+                      }
+                    },
+                    {
+                      "name": "display_max",
+                      "in": "query",
+                      "required": false,
+                      "schema": {
+                        "anyOf": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "title": "Display Max"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Successful Response",
+                      "content": {
+                        "application/json": {
+                          "schema": {}
+                        }
+                      }
+                    },
+                    "422": {
+                      "description": "Validation Error",
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "$ref": "#/components/schemas/HTTPValidationError"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "components": {
+              "schemas": {
+                "Body_upload_api_datasets_upload_post": {
+                  "properties": {
+                    "file": {
+                      "type": "string",
+                      "contentMediaType": "application/octet-stream",
+                      "title": "File"
+                    }
+                  },
+                  "type": "object",
+                  "required": [
+                    "file"
+                  ],
+                  "title": "Body_upload_api_datasets_upload_post"
+                },
+                "HTTPValidationError": {
+                  "properties": {
+                    "detail": {
+                      "items": {
+                        "$ref": "#/components/schemas/ValidationError"
+                      },
+                      "type": "array",
+                      "title": "Detail"
+                    }
+                  },
+                  "type": "object",
+                  "title": "HTTPValidationError"
+                },
+                "Mining": {
+                  "properties": {
+                    "city": {
+                      "type": "string",
+                      "title": "City",
+                      "default": "meknes"
+                    },
+                    "year": {
+                      "type": "integer",
+                      "title": "Year",
+                      "default": 2025
+                    },
+                    "features": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array",
+                      "maxItems": 4,
+                      "minItems": 2,
+                      "title": "Features",
+                      "default": [
+                        "lst",
+                        "ndvi",
+                        "ndbi",
+                        "population"
+                      ]
+                    },
+                    "algorithm": {
+                      "type": "string",
+                      "title": "Algorithm",
+                      "default": "kmeans"
+                    },
+                    "k": {
+                      "type": "integer",
+                      "maximum": 10.0,
+                      "minimum": 2.0,
+                      "title": "K",
+                      "default": 4
+                    },
+                    "eps": {
+                      "type": "number",
+                      "maximum": 10.0,
+                      "exclusiveMinimum": 0.0,
+                      "title": "Eps",
+                      "default": 0.7
+                    }
+                  },
+                  "type": "object",
+                  "title": "Mining"
+                },
+                "Prediction": {
+                  "properties": {
+                    "city": {
+                      "type": "string",
+                      "title": "City",
+                      "default": "meknes"
+                    },
+                    "cell": {
+                      "type": "integer",
+                      "maximum": 143.0,
+                      "minimum": 0.0,
+                      "title": "Cell",
+                      "default": 0
+                    }
+                  },
+                  "type": "object",
+                  "title": "Prediction"
+                },
+                "ValidationError": {
+                  "properties": {
+                    "loc": {
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "integer"
+                          }
+                        ]
+                      },
+                      "type": "array",
+                      "title": "Location"
+                    },
+                    "msg": {
+                      "type": "string",
+                      "title": "Message"
+                    },
+                    "type": {
+                      "type": "string",
+                      "title": "Error Type"
+                    },
+                    "input": {
+                      "title": "Input"
+                    },
+                    "ctx": {
+                      "type": "object",
+                      "title": "Context"
+                    }
+                  },
+                  "type": "object",
+                  "required": [
+                    "loc",
+                    "msg",
+                    "type"
+                  ],
+                  "title": "ValidationError"
+                },
+                "Weights": {
+                  "properties": {
+                    "weights": {
+                      "items": {
+                        "type": "number"
+                      },
+                      "type": "array",
+                      "maxItems": 4,
+                      "minItems": 4,
+                      "title": "Weights",
+                      "default": [
+                        0.35,
+                        0.3,
+                        0.2,
+                        0.15
+                      ]
+                    }
+                  },
+                  "type": "object",
+                  "title": "Weights"
+                }
+              }
+            }
+          },
+          "detail": null,
+          "routes": {
+            "/api/geo/catalog": true,
+            "/api/geo/context": true
+          },
+          "application_title": "UrbanPulse AI",
+          "api_version": "0.2.0",
+          "related_paths": [
+            "/api/geo/context",
+            "/api/geo/catalog"
+          ],
+          "url": "in-process:/api/openapi.json",
+          "elapsed_ms": 8.68
+        },
+        "/api/geo/catalog?city=meknes": {
+          "http_status": 200,
+          "response_keys": [
+            "study_area",
+            "geography",
+            "layers",
+            "demo_years",
+            "demo_notice",
+            "terrain",
+            "satellite"
+          ],
+          "result": "catalog_ok",
+          "response_body": {
+            "study_area": {
+              "id": "meknes",
+              "name": "Meknes",
+              "country": "Morocco",
+              "center": [
+                -5.554,
+                33.895
+              ],
+              "zoom": 13.2,
+              "study_area_id": "meknes",
+              "source": "Registered study area",
+              "demo_supported": true,
+              "boundary": null,
+              "boundary_source": null
+            },
+            "geography": {
+              "status": "unavailable",
+              "reason": "snapshot_missing",
+              "city": "meknes"
+            },
+            "layers": [
+              {
+                "id": "lst",
+                "label": "Surface temperature",
+                "unit": "\u00b0C",
+                "range": [
+                  20,
+                  40
+                ],
+                "colors": [
+                  "#24478f",
+                  "#287cb8",
+                  "#35b6c4",
+                  "#71c5a4",
+                  "#c3d68c",
+                  "#eed079",
+                  "#e99a58",
+                  "#dc6446",
+                  "#b83542"
+                ],
+                "dataset": null,
+                "status": "unavailable"
+              },
+              {
+                "id": "ndvi",
+                "label": "Vegetation / NDVI",
+                "unit": "NDVI",
+                "range": [
+                  0,
+                  1
+                ],
+                "colors": [
+                  "#e5eac3",
+                  "#87c47f",
+                  "#279966",
+                  "#08634c"
+                ],
+                "dataset": null,
+                "status": "unavailable"
+              },
+              {
+                "id": "ndbi",
+                "label": "Built-up index",
+                "unit": "NDBI",
+                "range": [
+                  0,
+                  1
+                ],
+                "colors": [
+                  "#e6def3",
+                  "#a995cc",
+                  "#7152a3",
+                  "#402866"
+                ],
+                "dataset": null,
+                "status": "unavailable"
+              },
+              {
+                "id": "risk",
+                "label": "Environmental vulnerability",
+                "unit": "/100",
+                "range": [
+                  0,
+                  100
+                ],
+                "colors": [
+                  "#57b59a",
+                  "#e6ce70",
+                  "#e5944a",
+                  "#ce5159"
+                ],
+                "dataset": null,
+                "status": "unavailable"
+              },
+              {
+                "id": "population",
+                "label": "Population",
+                "unit": "synthetic indicator",
+                "range": [
+                  0,
+                  10000
+                ],
+                "colors": [
+                  "#dae9ef",
+                  "#88c1d3",
+                  "#337da9",
+                  "#19395c"
+                ],
+                "dataset": null,
+                "status": "unavailable"
+              },
+              {
+                "id": "clusters",
+                "label": "Urban clusters",
+                "unit": "class",
+                "range": [
+                  0,
+                  1
+                ],
+                "colors": [
+                  "#8ca8b6",
+                  "#a6bba2",
+                  "#b4a4bd"
+                ],
+                "dataset": null,
+                "status": "unavailable"
+              },
+              {
+                "id": "predictions",
+                "label": "Predictions",
+                "unit": "Dataset units",
+                "range": [
+                  0,
+                  1
+                ],
+                "colors": [
+                  "#c2cde0",
+                  "#7a87b2",
+                  "#554c7e"
+                ],
+                "dataset": null,
+                "status": "unavailable"
+              },
+              {
+                "id": "anomaly",
+                "label": "Detected anomalies",
+                "unit": "Isolation Forest decision score",
+                "range": [
+                  -0.2,
+                  0.2
+                ],
+                "colors": [
+                  "#de7770",
+                  "#f3cb91"
+                ],
+                "dataset": null,
+                "status": "unavailable"
+              }
+            ],
+            "demo_years": [
+              2015,
+              2018,
+              2020,
+              2022,
+              2025
+            ],
+            "demo_notice": "Synthetic fixture interpolation, not satellite observations. Raster extent is not an administrative boundary.",
+            "terrain": {
+              "url": null,
+              "encoding": "mapbox",
+              "attribution": "Configured DEM provider"
+            },
+            "satellite": {
+              "tiles": null,
+              "attribution": ""
+            }
+          },
+          "detail": null,
+          "layer_count": 8,
+          "study_area": "meknes",
+          "data_status": "unavailable",
+          "url": "in-process:/api/geo/catalog?city=meknes",
+          "elapsed_ms": 1.64
+        },
+        "/api/geo/context?city=meknes": {
+          "http_status": 503,
+          "response_keys": [
+            "type",
+            "features",
+            "detail",
+            "metadata"
+          ],
+          "result": "data_unavailable",
+          "response_body": {
+            "type": "FeatureCollection",
+            "features": [],
+            "detail": "No local OpenStreetMap snapshot is connected for meknes. Import genuine OSM data; the external basemap remains independent.",
+            "metadata": {
+              "status": "unavailable",
+              "source": "OpenStreetMap",
+              "city": "meknes",
+              "reason": "snapshot_missing",
+              "limitations": "Run scripts/ingest_osm.py for this city; basemap remains available."
+            }
+          },
+          "detail": "No local OpenStreetMap snapshot is connected for meknes. Import genuine OSM data; the external basemap remains independent.",
+          "data_status": "unavailable",
+          "feature_count": 0,
+          "reason": "snapshot_missing",
+          "url": "in-process:/api/geo/context?city=meknes",
+          "elapsed_ms": 1.25
+        },
+        "/api/geo/context?city=meknes&bbox=-5.589,33.86,-5.519,33.93&zoom=13.2&limit=2500": {
+          "http_status": 503,
+          "response_keys": [
+            "type",
+            "features",
+            "detail",
+            "metadata"
+          ],
+          "result": "data_unavailable",
+          "response_body": {
+            "type": "FeatureCollection",
+            "features": [],
+            "detail": "No local OpenStreetMap snapshot is connected for meknes. Import genuine OSM data; the external basemap remains independent.",
+            "metadata": {
+              "status": "unavailable",
+              "source": "OpenStreetMap",
+              "city": "meknes",
+              "reason": "snapshot_missing",
+              "limitations": "Run scripts/ingest_osm.py for this city; basemap remains available."
+            }
+          },
+          "detail": "No local OpenStreetMap snapshot is connected for meknes. Import genuine OSM data; the external basemap remains independent.",
+          "data_status": "unavailable",
+          "feature_count": 0,
+          "reason": "snapshot_missing",
+          "url": "in-process:/api/geo/context?city=meknes&bbox=-5.589,33.86,-5.519,33.93&zoom=13.2&limit=2500",
+          "elapsed_ms": 0.94
+        },
+        "/api/geo/catalog?city=fes": {
+          "http_status": 200,
+          "response_keys": [
+            "study_area",
+            "geography",
+            "layers",
+            "demo_years",
+            "demo_notice",
+            "terrain",
+            "satellite"
+          ],
+          "result": "catalog_ok",
+          "response_body": {
+            "study_area": {
+              "id": "fes",
+              "name": "Fes",
+              "country": "Morocco",
+              "center": [
+                -5.003,
+                34.035
+              ],
+              "zoom": 13,
+              "study_area_id": "fes",
+              "source": "Registered study area",
+              "demo_supported": true,
+              "boundary": null,
+              "boundary_source": null
+            },
+            "geography": {
+              "status": "unavailable",
+              "reason": "snapshot_missing",
+              "city": "fes"
+            },
+            "layers": [
+              {
+                "id": "lst",
+                "label": "Surface temperature",
+                "unit": "\u00b0C",
+                "range": [
+                  20,
+                  40
+                ],
+                "colors": [
+                  "#24478f",
+                  "#287cb8",
+                  "#35b6c4",
+                  "#71c5a4",
+                  "#c3d68c",
+                  "#eed079",
+                  "#e99a58",
+                  "#dc6446",
+                  "#b83542"
+                ],
+                "dataset": null,
+                "status": "unavailable"
+              },
+              {
+                "id": "ndvi",
+                "label": "Vegetation / NDVI",
+                "unit": "NDVI",
+                "range": [
+                  0,
+                  1
+                ],
+                "colors": [
+                  "#e5eac3",
+                  "#87c47f",
+                  "#279966",
+                  "#08634c"
+                ],
+                "dataset": null,
+                "status": "unavailable"
+              },
+              {
+                "id": "ndbi",
+                "label": "Built-up index",
+                "unit": "NDBI",
+                "range": [
+                  0,
+                  1
+                ],
+                "colors": [
+                  "#e6def3",
+                  "#a995cc",
+                  "#7152a3",
+                  "#402866"
+                ],
+                "dataset": null,
+                "status": "unavailable"
+              },
+              {
+                "id": "risk",
+                "label": "Environmental vulnerability",
+                "unit": "/100",
+                "range": [
+                  0,
+                  100
+                ],
+                "colors": [
+                  "#57b59a",
+                  "#e6ce70",
+                  "#e5944a",
+                  "#ce5159"
+                ],
+                "dataset": null,
+                "status": "unavailable"
+              },
+              {
+                "id": "population",
+                "label": "Population",
+                "unit": "synthetic indicator",
+                "range": [
+                  0,
+                  10000
+                ],
+                "colors": [
+                  "#dae9ef",
+                  "#88c1d3",
+                  "#337da9",
+                  "#19395c"
+                ],
+                "dataset": null,
+                "status": "unavailable"
+              },
+              {
+                "id": "clusters",
+                "label": "Urban clusters",
+                "unit": "class",
+                "range": [
+                  0,
+                  1
+                ],
+                "colors": [
+                  "#8ca8b6",
+                  "#a6bba2",
+                  "#b4a4bd"
+                ],
+                "dataset": null,
+                "status": "unavailable"
+              },
+              {
+                "id": "predictions",
+                "label": "Predictions",
+                "unit": "Dataset units",
+                "range": [
+                  0,
+                  1
+                ],
+                "colors": [
+                  "#c2cde0",
+                  "#7a87b2",
+                  "#554c7e"
+                ],
+                "dataset": null,
+                "status": "unavailable"
+              },
+              {
+                "id": "anomaly",
+                "label": "Detected anomalies",
+                "unit": "Isolation Forest decision score",
+                "range": [
+                  -0.2,
+                  0.2
+                ],
+                "colors": [
+                  "#de7770",
+                  "#f3cb91"
+                ],
+                "dataset": null,
+                "status": "unavailable"
+              }
+            ],
+            "demo_years": [
+              2015,
+              2018,
+              2020,
+              2022,
+              2025
+            ],
+            "demo_notice": "Synthetic fixture interpolation, not satellite observations. Raster extent is not an administrative boundary.",
+            "terrain": {
+              "url": null,
+              "encoding": "mapbox",
+              "attribution": "Configured DEM provider"
+            },
+            "satellite": {
+              "tiles": null,
+              "attribution": ""
+            }
+          },
+          "detail": null,
+          "layer_count": 8,
+          "study_area": "fes",
+          "data_status": "unavailable",
+          "url": "in-process:/api/geo/catalog?city=fes",
+          "elapsed_ms": 1.07
+        },
+        "/api/geo/context?city=fes": {
+          "http_status": 503,
+          "response_keys": [
+            "type",
+            "features",
+            "detail",
+            "metadata"
+          ],
+          "result": "data_unavailable",
+          "response_body": {
+            "type": "FeatureCollection",
+            "features": [],
+            "detail": "No local OpenStreetMap snapshot is connected for fes. Import genuine OSM data; the external basemap remains independent.",
+            "metadata": {
+              "status": "unavailable",
+              "source": "OpenStreetMap",
+              "city": "fes",
+              "reason": "snapshot_missing",
+              "limitations": "Run scripts/ingest_osm.py for this city; basemap remains available."
+            }
+          },
+          "detail": "No local OpenStreetMap snapshot is connected for fes. Import genuine OSM data; the external basemap remains independent.",
+          "data_status": "unavailable",
+          "feature_count": 0,
+          "reason": "snapshot_missing",
+          "url": "in-process:/api/geo/context?city=fes",
+          "elapsed_ms": 0.94
+        },
+        "/api/geo/context?city=fes&bbox=-5.038,34.0,-4.968,34.07&zoom=13.2&limit=2500": {
+          "http_status": 503,
+          "response_keys": [
+            "type",
+            "features",
+            "detail",
+            "metadata"
+          ],
+          "result": "data_unavailable",
+          "response_body": {
+            "type": "FeatureCollection",
+            "features": [],
+            "detail": "No local OpenStreetMap snapshot is connected for fes. Import genuine OSM data; the external basemap remains independent.",
+            "metadata": {
+              "status": "unavailable",
+              "source": "OpenStreetMap",
+              "city": "fes",
+              "reason": "snapshot_missing",
+              "limitations": "Run scripts/ingest_osm.py for this city; basemap remains available."
+            }
+          },
+          "detail": "No local OpenStreetMap snapshot is connected for fes. Import genuine OSM data; the external basemap remains independent.",
+          "data_status": "unavailable",
+          "feature_count": 0,
+          "reason": "snapshot_missing",
+          "url": "in-process:/api/geo/context?city=fes&bbox=-5.038,34.0,-4.968,34.07&zoom=13.2&limit=2500",
+          "elapsed_ms": 0.95
+        }
+      },
+      "backend_identity_matches": true,
+      "geographic_routes_verified": true,
+      "context_http_200": false,
+      "diagnoses": [
+        "Context route responded with explicit 503 snapshot_missing: route exists, but genuine local OSM data is unavailable."
+      ],
+      "operational_data_claim": false
+    }
+  },
+  "proxy_matches_backend": null,
+  "summary": "Direct backend and frontend proxy were not both checked."
+}

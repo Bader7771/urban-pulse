@@ -1,0 +1,245 @@
+{
+  "verification": "ASGI in process only; not live HTTP, frontend proxy or browser",
+  "cities": {
+    "meknes": [
+      {
+        "path": "/api/geo/catalog?city=meknes",
+        "http_status": 200,
+        "geography": {
+          "status": "unavailable",
+          "reason": "snapshot_missing",
+          "city": "meknes"
+        },
+        "observation_periods": 0
+      },
+      {
+        "path": "/api/geo/context?city=meknes",
+        "http_status": 503,
+        "reason": "snapshot_missing",
+        "features": 0
+      },
+      {
+        "path": "/api/geo/context?city=meknes&bbox=-5.589,33.86000000000001,-5.519,33.93&zoom=13.2&limit=2500",
+        "http_status": 503,
+        "reason": "snapshot_missing",
+        "features": 0
+      },
+      {
+        "path": "/api/geo/lab/metadata?city=meknes",
+        "http_status": 200,
+        "status": "synthetic",
+        "origin": "UrbanPulse deterministic spatial simulation v1",
+        "year": 2025,
+        "acquired_at": null,
+        "notice": "SYNTHETIC DEMONSTRATION \u2014 NOT SATELLITE OBSERVATIONS",
+        "unit": "\u00b0C",
+        "colors": [
+          "#24478f",
+          "#287cb8",
+          "#35b6c4",
+          "#71c5a4",
+          "#c3d68c",
+          "#eed079",
+          "#e99a58",
+          "#dc6446",
+          "#b83542"
+        ],
+        "range": [
+          24.07992897403323,
+          37.72944600904622
+        ],
+        "data_range": [
+          24.07992897403323,
+          37.72944600904622
+        ],
+        "bounds": [
+          -5.589932611364781,
+          33.865168527336685,
+          -5.518067388635219,
+          33.92482104122404
+        ],
+        "display_grid": [
+          384,
+          384
+        ],
+        "crs": "EPSG:3857",
+        "parameters": {
+          "temperature": 0,
+          "vegetation_deficit": 0.35,
+          "built_up": 0.55,
+          "variability": 0.5,
+          "hotspots": 4,
+          "seed": 42
+        },
+        "method": "Seeded multiscale spatial field with vegetation cooling, built-up concentration and Gaussian heat sources, sampled on a fixed simulation grid. No observed measurements.",
+        "coverage_label": "Irregular experimental support inside an 8 km Mercator domain; not a city boundary",
+        "display_range_method": "Actual valid simulation-cell minimum / maximum",
+        "statistics": {
+          "minimum": 24.07992897403323,
+          "maximum": 37.72944600904622,
+          "mean": 28.24520722397902,
+          "median": 27.52381380668617,
+          "standard_deviation": 3.0100294044012452,
+          "valid_cells": 93622,
+          "coverage_percent": 63.491482204861114,
+          "area_m2": 27925973.968123496,
+          "hotspot_count": 2,
+          "coolspot_count": 0
+        }
+      },
+      {
+        "path": "/api/geo/lab/sample?city=meknes&lon=-5.554&lat=33.895",
+        "http_status": 200,
+        "value": 26.89101040372888,
+        "unit": "\u00b0C",
+        "status": "synthetic",
+        "reason": null,
+        "notice": "SYNTHETIC DEMONSTRATION \u2014 NOT SATELLITE OBSERVATIONS"
+      },
+      {
+        "path": "/api/geo/lab/clusters?city=meknes",
+        "http_status": 200,
+        "features": 2,
+        "metadata": {
+          "status": "synthetic",
+          "mean": 28.24520722397902,
+          "std": 3.0100294044012452,
+          "method": "Study-domain mean \u00b1 1.5 standard deviations; 8-connected components, minimum 9 cells. Descriptive threshold, not statistical significance.",
+          "source": "Synthetic laboratory",
+          "notice": "SYNTHETIC DEMONSTRATION \u2014 NOT SATELLITE OBSERVATIONS"
+        }
+      },
+      {
+        "path": "/api/geo/lab/tiles/lst/2025/13/3969/3275.png?city=meknes",
+        "http_status": 200,
+        "bytes": 42196,
+        "provenance": "synthetic-simulation-v1"
+      },
+      {
+        "path": "/api/geo/analysis/lst/2025?city=meknes",
+        "http_status": 404,
+        "detail": "No dataset for this acquisition"
+      }
+    ],
+    "fes": [
+      {
+        "path": "/api/geo/catalog?city=fes",
+        "http_status": 200,
+        "geography": {
+          "status": "unavailable",
+          "reason": "snapshot_missing",
+          "city": "fes"
+        },
+        "observation_periods": 0
+      },
+      {
+        "path": "/api/geo/context?city=fes",
+        "http_status": 503,
+        "reason": "snapshot_missing",
+        "features": 0
+      },
+      {
+        "path": "/api/geo/context?city=fes&bbox=-5.038,34.0,-4.968,34.06999999999999&zoom=13.2&limit=2500",
+        "http_status": 503,
+        "reason": "snapshot_missing",
+        "features": 0
+      },
+      {
+        "path": "/api/geo/lab/metadata?city=fes",
+        "http_status": 200,
+        "status": "synthetic",
+        "origin": "UrbanPulse deterministic spatial simulation v1",
+        "year": 2025,
+        "acquired_at": null,
+        "notice": "SYNTHETIC DEMONSTRATION \u2014 NOT SATELLITE OBSERVATIONS",
+        "unit": "\u00b0C",
+        "colors": [
+          "#24478f",
+          "#287cb8",
+          "#35b6c4",
+          "#71c5a4",
+          "#c3d68c",
+          "#eed079",
+          "#e99a58",
+          "#dc6446",
+          "#b83542"
+        ],
+        "range": [
+          23.248729397531072,
+          38.11970250327055
+        ],
+        "data_range": [
+          23.248729397531072,
+          38.11970250327055
+        ],
+        "bounds": [
+          -5.038932611364781,
+          34.0052175695954,
+          -4.967067388635219,
+          34.06477197827597
+        ],
+        "display_grid": [
+          384,
+          384
+        ],
+        "crs": "EPSG:3857",
+        "parameters": {
+          "temperature": 0,
+          "vegetation_deficit": 0.35,
+          "built_up": 0.55,
+          "variability": 0.5,
+          "hotspots": 4,
+          "seed": 42
+        },
+        "method": "Seeded multiscale spatial field with vegetation cooling, built-up concentration and Gaussian heat sources, sampled on a fixed simulation grid. No observed measurements.",
+        "coverage_label": "Irregular experimental support inside an 8 km Mercator domain; not a city boundary",
+        "display_range_method": "Actual valid simulation-cell minimum / maximum",
+        "statistics": {
+          "minimum": 23.248729397531072,
+          "maximum": 38.11970250327055,
+          "mean": 28.54938911420598,
+          "median": 27.862552404845992,
+          "standard_deviation": 3.2663843231144667,
+          "valid_cells": 93622,
+          "coverage_percent": 63.491482204861114,
+          "area_m2": 27835040.345214903,
+          "hotspot_count": 2,
+          "coolspot_count": 1
+        }
+      },
+      {
+        "path": "/api/geo/lab/sample?city=fes&lon=-5.003&lat=34.035",
+        "http_status": 200,
+        "value": 26.38745918077902,
+        "unit": "\u00b0C",
+        "status": "synthetic",
+        "reason": null,
+        "notice": "SYNTHETIC DEMONSTRATION \u2014 NOT SATELLITE OBSERVATIONS"
+      },
+      {
+        "path": "/api/geo/lab/clusters?city=fes",
+        "http_status": 200,
+        "features": 3,
+        "metadata": {
+          "status": "synthetic",
+          "mean": 28.54938911420598,
+          "std": 3.2663843231144667,
+          "method": "Study-domain mean \u00b1 1.5 standard deviations; 8-connected components, minimum 9 cells. Descriptive threshold, not statistical significance.",
+          "source": "Synthetic laboratory",
+          "notice": "SYNTHETIC DEMONSTRATION \u2014 NOT SATELLITE OBSERVATIONS"
+        }
+      },
+      {
+        "path": "/api/geo/lab/tiles/lst/2025/13/3982/3271.png?city=fes",
+        "http_status": 200,
+        "bytes": 41062,
+        "provenance": "synthetic-simulation-v1"
+      },
+      {
+        "path": "/api/geo/analysis/lst/2025?city=fes",
+        "http_status": 404,
+        "detail": "No dataset for this acquisition"
+      }
+    ]
+  }
+}

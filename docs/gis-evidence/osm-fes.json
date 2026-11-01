@@ -1,0 +1,30 @@
+{
+  "kind": "acquisition-attempt-report",
+  "city": "fes",
+  "source": "OpenStreetMap",
+  "query": "[out:json][timeout:120];(\nway[\"building\"](34.0,-5.038,34.06999999999999,-4.968);\nway[\"highway\"](34.0,-5.038,34.06999999999999,-4.968);\nway[\"landuse\"](34.0,-5.038,34.06999999999999,-4.968);\nway[\"natural\"~\"wood|water|scrub|grassland\"](34.0,-5.038,34.06999999999999,-4.968);\nway[\"waterway\"](34.0,-5.038,34.06999999999999,-4.968);\nway[\"leisure\"~\"park|garden\"](34.0,-5.038,34.06999999999999,-4.968);\nrelation[\"boundary\"=\"administrative\"](34.0,-5.038,34.06999999999999,-4.968);\nrelation[\"building\"](34.0,-5.038,34.06999999999999,-4.968);\nrelation[\"landuse\"](34.0,-5.038,34.06999999999999,-4.968);\nrelation[\"natural\"~\"wood|water|scrub|grassland\"](34.0,-5.038,34.06999999999999,-4.968);\nrelation[\"leisure\"~\"park|garden\"](34.0,-5.038,34.06999999999999,-4.968);\nrelation[\"waterway\"](34.0,-5.038,34.06999999999999,-4.968);\nnode[\"amenity\"](34.0,-5.038,34.06999999999999,-4.968);\nnode[\"tourism\"](34.0,-5.038,34.06999999999999,-4.968);\nnode[\"historic\"](34.0,-5.038,34.06999999999999,-4.968);\n);out tags geom;",
+  "search_extent": [
+    -5.038,
+    34.0,
+    -4.968,
+    34.06999999999999
+  ],
+  "attempts": [
+    {
+      "endpoint": "https://overpass-api.de/api/interpreter",
+      "started_at": "2026-11-01T15:52:54.647980+00:00",
+      "status": "failed",
+      "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "endpoint": "https://overpass.private.coffee/api/interpreter",
+      "started_at": "2026-11-01T15:52:54.673529+00:00",
+      "status": "failed",
+      "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    }
+  ],
+  "downloaded": false,
+  "processed": false,
+  "acquired_at": null,
+  "status": "failed"
+}

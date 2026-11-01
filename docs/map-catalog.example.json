@@ -1,0 +1,62 @@
+{
+  "_note": "Template only. Replace placeholders with validated acquisition metadata and actual paths/URLs before configuring MAP_DATA_CATALOG.",
+  "layers": {
+    "meknes": {
+      "lst": {
+        "periods": {
+          "2023": {
+            "type": "raster",
+            "tiles": [
+              "https://YOUR_TILE_PROVIDER/lst-2023/{z}/{x}/{y}.png"
+            ],
+            "sample_path": "/absolute/path/processed-temperature-celsius.tif",
+            "origin": "REPLACE_WITH_PRODUCT_ID",
+            "attribution": "REPLACE_WITH_LICENSE_AND_PROVIDER",
+            "acquired_at": "REPLACE_WITH_ISO_ACQUISITION_DATE",
+            "unit": "\u00b0C",
+            "range": [
+              20,
+              40
+            ],
+            "method": "REPLACE_WITH_PROCESSING_AND_MASKING_METHOD",
+            "data_status": "derived",
+            "display_range_method": "REPLACE_WITH_ACTUAL_VALID_VALUE_RANGE_OR_DOCUMENTED_DISPLAY_PARAMETERS",
+            "colors": [
+              "#2858c4",
+              "#27c9dd",
+              "#f6df75",
+              "#f79540",
+              "#d83d3d"
+            ]
+          }
+        }
+      },
+      "risk": {
+        "periods": {
+          "2023": {
+            "type": "geojson",
+            "path": "/absolute/path/validated-analytical-areas.geojson",
+            "value_field": "risk",
+            "origin": "REPLACE_WITH_SOURCE_DATASETS",
+            "attribution": "REPLACE_WITH_LICENSE_AND_PROVIDER",
+            "acquired_at": "REPLACE_WITH_ISO_ACQUISITION_DATE",
+            "unit": "/100",
+            "range": [
+              0,
+              100
+            ],
+            "colors": [
+              "#57b59a",
+              "#e6ce70",
+              "#e5944a",
+              "#ce5159"
+            ],
+            "method": "REPLACE_WITH_AREA_METHOD_WEIGHTS_AND_LIMITATIONS",
+            "data_status": "derived",
+            "display_range_method": "REPLACE_WITH_ACTUAL_VALID_VALUE_RANGE_OR_DOCUMENTED_DISPLAY_PARAMETERS"
+          }
+        }
+      }
+    }
+  }
+}

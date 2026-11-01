@@ -1,0 +1,25 @@
+
+> urbanpulse@0.1.0 build
+> vite build
+
+vite v6.4.5 building for production...
+transforming...
+✓ 2188 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                          0.36 kB │ gzip:   0.27 kB
+dist/assets/UrbanMap-BJ8RwLi_.css       27.43 kB │ gzip:   5.80 kB
+dist/assets/index-3jjvh9V0.css          92.39 kB │ gzip:  15.69 kB
+dist/assets/play-CvKqeaiz.js             0.30 kB │ gzip:   0.25 kB
+dist/assets/download-CJySm_dc.js         0.43 kB │ gzip:   0.32 kB
+dist/assets/Settings-BJQfBPoe.js         2.80 kB │ gzip:   1.08 kB
+dist/assets/DataSources-TmGZJn8U.js      7.30 kB │ gzip:   2.82 kB
+dist/assets/index-CT58QtzE.js          249.30 kB │ gzip:  78.33 kB
+dist/assets/Analytics-DrXkDyDR.js      418.13 kB │ gzip: 121.63 kB
+dist/assets/UrbanMap-No71FeSr.js     1,122.85 kB │ gzip: 306.45 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 3.32s

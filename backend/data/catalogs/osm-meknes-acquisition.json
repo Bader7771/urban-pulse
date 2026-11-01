@@ -1,0 +1,30 @@
+{
+  "kind": "acquisition-attempt-report",
+  "city": "meknes",
+  "source": "OpenStreetMap",
+  "query": "[out:json][timeout:120];(\nway[\"building\"](33.86000000000001,-5.589,33.93,-5.519);\nway[\"highway\"](33.86000000000001,-5.589,33.93,-5.519);\nway[\"landuse\"](33.86000000000001,-5.589,33.93,-5.519);\nway[\"natural\"~\"wood|water|scrub|grassland\"](33.86000000000001,-5.589,33.93,-5.519);\nway[\"waterway\"](33.86000000000001,-5.589,33.93,-5.519);\nway[\"leisure\"~\"park|garden\"](33.86000000000001,-5.589,33.93,-5.519);\nrelation[\"boundary\"=\"administrative\"](33.86000000000001,-5.589,33.93,-5.519);\nrelation[\"building\"](33.86000000000001,-5.589,33.93,-5.519);\nrelation[\"landuse\"](33.86000000000001,-5.589,33.93,-5.519);\nrelation[\"natural\"~\"wood|water|scrub|grassland\"](33.86000000000001,-5.589,33.93,-5.519);\nrelation[\"leisure\"~\"park|garden\"](33.86000000000001,-5.589,33.93,-5.519);\nrelation[\"waterway\"](33.86000000000001,-5.589,33.93,-5.519);\nnode[\"amenity\"](33.86000000000001,-5.589,33.93,-5.519);\nnode[\"tourism\"](33.86000000000001,-5.589,33.93,-5.519);\nnode[\"historic\"](33.86000000000001,-5.589,33.93,-5.519);\n);out tags geom;",
+  "search_extent": [
+    -5.589,
+    33.86000000000001,
+    -5.519,
+    33.93
+  ],
+  "attempts": [
+    {
+      "endpoint": "https://overpass-api.de/api/interpreter",
+      "started_at": "2026-11-01T15:52:54.648004+00:00",
+      "status": "failed",
+      "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    },
+    {
+      "endpoint": "https://overpass.private.coffee/api/interpreter",
+      "started_at": "2026-11-01T15:52:54.673530+00:00",
+      "status": "failed",
+      "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    }
+  ],
+  "downloaded": false,
+  "processed": false,
+  "acquired_at": null,
+  "status": "failed"
+}

@@ -1,0 +1,1 @@
+{"private":true,"scripts":{"start":".venv/bin/python scripts/dev.py","dev":"npm --prefix frontend run dev","build":"npm --prefix frontend run build","check:api":".venv/bin/python scripts/check_api.py --frontend-url http://127.0.0.1:5173"}}

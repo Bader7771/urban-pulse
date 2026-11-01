@@ -1,0 +1,153 @@
+{
+  "verification_mode": "in_process_only",
+  "components": {
+    "in_process": {
+      "expected_source_fingerprint": "7979de2b83f38fc90968f8c96354d76e23e7ea07a2124c7464ba9b1829629c01",
+      "checked_at": "2026-10-31T20:54:48.809541+00:00",
+      "responses": {
+        "/api/system/health": {
+          "http_status": 200,
+          "response_keys": [
+            "status",
+            "application",
+            "api_version",
+            "source_fingerprint",
+            "import_target",
+            "geographic_routes",
+            "mode",
+            "external_sources"
+          ],
+          "result": "healthy",
+          "detail": null,
+          "application": "urbanpulse-ai",
+          "api_version": "0.2.0",
+          "source_fingerprint": "7979de2b83f38fc90968f8c96354d76e23e7ea07a2124c7464ba9b1829629c01",
+          "import_target": "backend.app.main:app",
+          "geographic_routes": {
+            "catalog": true,
+            "context": true
+          }
+        },
+        "/api/openapi.json": {
+          "http_status": 200,
+          "response_keys": [
+            "openapi",
+            "info",
+            "paths",
+            "components"
+          ],
+          "result": "routes_declared",
+          "detail": null,
+          "routes": {
+            "/api/geo/catalog": true,
+            "/api/geo/context": true
+          },
+          "application_title": "UrbanPulse AI",
+          "api_version": "0.2.0",
+          "related_paths": [
+            "/api/geo/context",
+            "/api/geo/catalog"
+          ]
+        },
+        "/api/geo/catalog?city=meknes": {
+          "http_status": 200,
+          "response_keys": [
+            "study_area",
+            "geography",
+            "layers",
+            "demo_years",
+            "demo_notice",
+            "terrain",
+            "satellite"
+          ],
+          "result": "catalog_ok",
+          "detail": null,
+          "layer_count": 8,
+          "study_area": "meknes",
+          "data_status": "unavailable"
+        },
+        "/api/geo/context?city=meknes": {
+          "http_status": 503,
+          "response_keys": [
+            "type",
+            "features",
+            "detail",
+            "metadata"
+          ],
+          "result": "data_unavailable",
+          "detail": "No local OpenStreetMap snapshot is connected for meknes. Import genuine OSM data; the external basemap remains independent.",
+          "data_status": "unavailable",
+          "feature_count": 0,
+          "reason": "snapshot_missing"
+        },
+        "/api/geo/context?city=meknes&bbox=-5.589,33.86,-5.519,33.93&zoom=13.2&limit=2500": {
+          "http_status": 503,
+          "response_keys": [
+            "type",
+            "features",
+            "detail",
+            "metadata"
+          ],
+          "result": "data_unavailable",
+          "detail": "No local OpenStreetMap snapshot is connected for meknes. Import genuine OSM data; the external basemap remains independent.",
+          "data_status": "unavailable",
+          "feature_count": 0,
+          "reason": "snapshot_missing"
+        },
+        "/api/geo/catalog?city=fes": {
+          "http_status": 200,
+          "response_keys": [
+            "study_area",
+            "geography",
+            "layers",
+            "demo_years",
+            "demo_notice",
+            "terrain",
+            "satellite"
+          ],
+          "result": "catalog_ok",
+          "detail": null,
+          "layer_count": 8,
+          "study_area": "fes",
+          "data_status": "unavailable"
+        },
+        "/api/geo/context?city=fes": {
+          "http_status": 503,
+          "response_keys": [
+            "type",
+            "features",
+            "detail",
+            "metadata"
+          ],
+          "result": "data_unavailable",
+          "detail": "No local OpenStreetMap snapshot is connected for fes. Import genuine OSM data; the external basemap remains independent.",
+          "data_status": "unavailable",
+          "feature_count": 0,
+          "reason": "snapshot_missing"
+        },
+        "/api/geo/context?city=fes&bbox=-5.038,34.0,-4.968,34.07&zoom=13.2&limit=2500": {
+          "http_status": 503,
+          "response_keys": [
+            "type",
+            "features",
+            "detail",
+            "metadata"
+          ],
+          "result": "data_unavailable",
+          "detail": "No local OpenStreetMap snapshot is connected for fes. Import genuine OSM data; the external basemap remains independent.",
+          "data_status": "unavailable",
+          "feature_count": 0,
+          "reason": "snapshot_missing"
+        }
+      },
+      "backend_identity_matches": true,
+      "geographic_routes_verified": true,
+      "context_http_200": false,
+      "diagnoses": [
+        "Context route responded with explicit 503 snapshot_missing: route exists, but genuine local OSM data is unavailable."
+      ],
+      "operational_data_claim": false
+    }
+  },
+  "summary": "Direct backend and frontend proxy were not both checked."
+}

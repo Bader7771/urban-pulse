@@ -1,0 +1,566 @@
+{
+  "verification_mode": "in_process_only",
+  "real_osm_imported": false,
+  "synthetic_surfaces": {
+    "meknes": {
+      "status": "synthetic",
+      "origin": "Deterministic synthetic laboratory",
+      "acquired_at": null,
+      "year": 2025,
+      "unit": "\u00b0C",
+      "range": [
+        25.84641312451368,
+        35.549502012319856
+      ],
+      "data_range": [
+        25.84641312451368,
+        35.549502012319856
+      ],
+      "colors": [
+        "#24478f",
+        "#287cb8",
+        "#35b6c4",
+        "#71c5a4",
+        "#c3d68c",
+        "#eed079",
+        "#e99a58",
+        "#dc6446",
+        "#b83542"
+      ],
+      "sample_count": 144,
+      "display_grid": [
+        256,
+        192
+      ],
+      "bounds": [
+        -5.606,
+        33.855000000000004,
+        -5.502000000000001,
+        33.935
+      ],
+      "method": "Piecewise-linear interpolation in Web Mercator, bounded by the synthetic sample convex hull; no extrapolation",
+      "display_range_method": "Synthetic sample minimum/maximum; not an observed temperature range",
+      "notice": "SYNTHETIC DEMONSTRATION \u2014 NOT SATELLITE OBSERVATIONS"
+    },
+    "fes": {
+      "status": "synthetic",
+      "origin": "Deterministic synthetic laboratory",
+      "acquired_at": null,
+      "year": 2025,
+      "unit": "\u00b0C",
+      "range": [
+        26.388291041481473,
+        36.659857657527176
+      ],
+      "data_range": [
+        26.388291041481473,
+        36.659857657527176
+      ],
+      "colors": [
+        "#24478f",
+        "#287cb8",
+        "#35b6c4",
+        "#71c5a4",
+        "#c3d68c",
+        "#eed079",
+        "#e99a58",
+        "#dc6446",
+        "#b83542"
+      ],
+      "sample_count": 144,
+      "display_grid": [
+        256,
+        192
+      ],
+      "bounds": [
+        -5.055,
+        33.995,
+        -4.9510000000000005,
+        34.074999999999996
+      ],
+      "method": "Piecewise-linear interpolation in Web Mercator, bounded by the synthetic sample convex hull; no extrapolation",
+      "display_range_method": "Synthetic sample minimum/maximum; not an observed temperature range",
+      "notice": "SYNTHETIC DEMONSTRATION \u2014 NOT SATELLITE OBSERVATIONS"
+    }
+  },
+  "responses": {
+    "/api/geo/catalog?city=meknes": {
+      "http_status": 200,
+      "body": {
+        "study_area": {
+          "id": "meknes",
+          "name": "Meknes",
+          "country": "Morocco",
+          "center": [
+            -5.554,
+            33.895
+          ],
+          "zoom": 13.2,
+          "study_area_id": "meknes",
+          "source": "Registered study area",
+          "demo_supported": true,
+          "boundary": null,
+          "boundary_source": null
+        },
+        "geography": {
+          "status": "unavailable",
+          "reason": "snapshot_missing",
+          "city": "meknes"
+        },
+        "layers": [
+          {
+            "id": "lst",
+            "label": "Surface temperature",
+            "unit": "\u00b0C",
+            "range": [
+              20,
+              40
+            ],
+            "colors": [
+              "#24478f",
+              "#287cb8",
+              "#35b6c4",
+              "#71c5a4",
+              "#c3d68c",
+              "#eed079",
+              "#e99a58",
+              "#dc6446",
+              "#b83542"
+            ],
+            "dataset": null,
+            "status": "unavailable"
+          },
+          {
+            "id": "ndvi",
+            "label": "Vegetation / NDVI",
+            "unit": "NDVI",
+            "range": [
+              0,
+              1
+            ],
+            "colors": [
+              "#e5eac3",
+              "#87c47f",
+              "#279966",
+              "#08634c"
+            ],
+            "dataset": null,
+            "status": "unavailable"
+          },
+          {
+            "id": "ndbi",
+            "label": "Built-up index",
+            "unit": "NDBI",
+            "range": [
+              0,
+              1
+            ],
+            "colors": [
+              "#e6def3",
+              "#a995cc",
+              "#7152a3",
+              "#402866"
+            ],
+            "dataset": null,
+            "status": "unavailable"
+          },
+          {
+            "id": "risk",
+            "label": "Environmental vulnerability",
+            "unit": "/100",
+            "range": [
+              0,
+              100
+            ],
+            "colors": [
+              "#57b59a",
+              "#e6ce70",
+              "#e5944a",
+              "#ce5159"
+            ],
+            "dataset": null,
+            "status": "unavailable"
+          },
+          {
+            "id": "population",
+            "label": "Population",
+            "unit": "synthetic indicator",
+            "range": [
+              0,
+              10000
+            ],
+            "colors": [
+              "#dae9ef",
+              "#88c1d3",
+              "#337da9",
+              "#19395c"
+            ],
+            "dataset": null,
+            "status": "unavailable"
+          },
+          {
+            "id": "clusters",
+            "label": "Urban clusters",
+            "unit": "class",
+            "range": [
+              0,
+              1
+            ],
+            "colors": [
+              "#8ca8b6",
+              "#a6bba2",
+              "#b4a4bd"
+            ],
+            "dataset": null,
+            "status": "unavailable"
+          },
+          {
+            "id": "predictions",
+            "label": "Predictions",
+            "unit": "Dataset units",
+            "range": [
+              0,
+              1
+            ],
+            "colors": [
+              "#c2cde0",
+              "#7a87b2",
+              "#554c7e"
+            ],
+            "dataset": null,
+            "status": "unavailable"
+          },
+          {
+            "id": "anomaly",
+            "label": "Detected anomalies",
+            "unit": "Isolation Forest decision score",
+            "range": [
+              -0.2,
+              0.2
+            ],
+            "colors": [
+              "#de7770",
+              "#f3cb91"
+            ],
+            "dataset": null,
+            "status": "unavailable"
+          }
+        ],
+        "demo_years": [
+          2015,
+          2018,
+          2020,
+          2022,
+          2025
+        ],
+        "demo_notice": "Synthetic fixture interpolation, not satellite observations. Raster extent is not an administrative boundary.",
+        "terrain": {
+          "url": null,
+          "encoding": "mapbox",
+          "attribution": "Configured DEM provider"
+        },
+        "satellite": {
+          "tiles": null,
+          "attribution": ""
+        }
+      }
+    },
+    "/api/geo/context?city=meknes": {
+      "http_status": 503,
+      "body": {
+        "type": "FeatureCollection",
+        "features": [],
+        "detail": "No local OpenStreetMap snapshot is connected for meknes. Import genuine OSM data; the external basemap remains independent.",
+        "metadata": {
+          "status": "unavailable",
+          "source": "OpenStreetMap",
+          "city": "meknes",
+          "reason": "snapshot_missing",
+          "limitations": "Run scripts/ingest_osm.py for this city; basemap remains available."
+        }
+      }
+    },
+    "/api/geo/demo/metadata?city=meknes&year=2025&theme=lst": {
+      "http_status": 200,
+      "body": {
+        "status": "synthetic",
+        "origin": "Deterministic synthetic laboratory",
+        "acquired_at": null,
+        "year": 2025,
+        "unit": "\u00b0C",
+        "range": [
+          25.84641312451368,
+          35.549502012319856
+        ],
+        "data_range": [
+          25.84641312451368,
+          35.549502012319856
+        ],
+        "colors": [
+          "#24478f",
+          "#287cb8",
+          "#35b6c4",
+          "#71c5a4",
+          "#c3d68c",
+          "#eed079",
+          "#e99a58",
+          "#dc6446",
+          "#b83542"
+        ],
+        "sample_count": 144,
+        "display_grid": [
+          256,
+          192
+        ],
+        "bounds": [
+          -5.606,
+          33.855000000000004,
+          -5.502000000000001,
+          33.935
+        ],
+        "method": "Piecewise-linear interpolation in Web Mercator, bounded by the synthetic sample convex hull; no extrapolation",
+        "display_range_method": "Synthetic sample minimum/maximum; not an observed temperature range",
+        "notice": "SYNTHETIC DEMONSTRATION \u2014 NOT SATELLITE OBSERVATIONS"
+      }
+    },
+    "/api/geo/catalog?city=fes": {
+      "http_status": 200,
+      "body": {
+        "study_area": {
+          "id": "fes",
+          "name": "Fes",
+          "country": "Morocco",
+          "center": [
+            -5.003,
+            34.035
+          ],
+          "zoom": 13,
+          "study_area_id": "fes",
+          "source": "Registered study area",
+          "demo_supported": true,
+          "boundary": null,
+          "boundary_source": null
+        },
+        "geography": {
+          "status": "unavailable",
+          "reason": "snapshot_missing",
+          "city": "fes"
+        },
+        "layers": [
+          {
+            "id": "lst",
+            "label": "Surface temperature",
+            "unit": "\u00b0C",
+            "range": [
+              20,
+              40
+            ],
+            "colors": [
+              "#24478f",
+              "#287cb8",
+              "#35b6c4",
+              "#71c5a4",
+              "#c3d68c",
+              "#eed079",
+              "#e99a58",
+              "#dc6446",
+              "#b83542"
+            ],
+            "dataset": null,
+            "status": "unavailable"
+          },
+          {
+            "id": "ndvi",
+            "label": "Vegetation / NDVI",
+            "unit": "NDVI",
+            "range": [
+              0,
+              1
+            ],
+            "colors": [
+              "#e5eac3",
+              "#87c47f",
+              "#279966",
+              "#08634c"
+            ],
+            "dataset": null,
+            "status": "unavailable"
+          },
+          {
+            "id": "ndbi",
+            "label": "Built-up index",
+            "unit": "NDBI",
+            "range": [
+              0,
+              1
+            ],
+            "colors": [
+              "#e6def3",
+              "#a995cc",
+              "#7152a3",
+              "#402866"
+            ],
+            "dataset": null,
+            "status": "unavailable"
+          },
+          {
+            "id": "risk",
+            "label": "Environmental vulnerability",
+            "unit": "/100",
+            "range": [
+              0,
+              100
+            ],
+            "colors": [
+              "#57b59a",
+              "#e6ce70",
+              "#e5944a",
+              "#ce5159"
+            ],
+            "dataset": null,
+            "status": "unavailable"
+          },
+          {
+            "id": "population",
+            "label": "Population",
+            "unit": "synthetic indicator",
+            "range": [
+              0,
+              10000
+            ],
+            "colors": [
+              "#dae9ef",
+              "#88c1d3",
+              "#337da9",
+              "#19395c"
+            ],
+            "dataset": null,
+            "status": "unavailable"
+          },
+          {
+            "id": "clusters",
+            "label": "Urban clusters",
+            "unit": "class",
+            "range": [
+              0,
+              1
+            ],
+            "colors": [
+              "#8ca8b6",
+              "#a6bba2",
+              "#b4a4bd"
+            ],
+            "dataset": null,
+            "status": "unavailable"
+          },
+          {
+            "id": "predictions",
+            "label": "Predictions",
+            "unit": "Dataset units",
+            "range": [
+              0,
+              1
+            ],
+            "colors": [
+              "#c2cde0",
+              "#7a87b2",
+              "#554c7e"
+            ],
+            "dataset": null,
+            "status": "unavailable"
+          },
+          {
+            "id": "anomaly",
+            "label": "Detected anomalies",
+            "unit": "Isolation Forest decision score",
+            "range": [
+              -0.2,
+              0.2
+            ],
+            "colors": [
+              "#de7770",
+              "#f3cb91"
+            ],
+            "dataset": null,
+            "status": "unavailable"
+          }
+        ],
+        "demo_years": [
+          2015,
+          2018,
+          2020,
+          2022,
+          2025
+        ],
+        "demo_notice": "Synthetic fixture interpolation, not satellite observations. Raster extent is not an administrative boundary.",
+        "terrain": {
+          "url": null,
+          "encoding": "mapbox",
+          "attribution": "Configured DEM provider"
+        },
+        "satellite": {
+          "tiles": null,
+          "attribution": ""
+        }
+      }
+    },
+    "/api/geo/context?city=fes": {
+      "http_status": 503,
+      "body": {
+        "type": "FeatureCollection",
+        "features": [],
+        "detail": "No local OpenStreetMap snapshot is connected for fes. Import genuine OSM data; the external basemap remains independent.",
+        "metadata": {
+          "status": "unavailable",
+          "source": "OpenStreetMap",
+          "city": "fes",
+          "reason": "snapshot_missing",
+          "limitations": "Run scripts/ingest_osm.py for this city; basemap remains available."
+        }
+      }
+    },
+    "/api/geo/demo/metadata?city=fes&year=2025&theme=lst": {
+      "http_status": 200,
+      "body": {
+        "status": "synthetic",
+        "origin": "Deterministic synthetic laboratory",
+        "acquired_at": null,
+        "year": 2025,
+        "unit": "\u00b0C",
+        "range": [
+          26.388291041481473,
+          36.659857657527176
+        ],
+        "data_range": [
+          26.388291041481473,
+          36.659857657527176
+        ],
+        "colors": [
+          "#24478f",
+          "#287cb8",
+          "#35b6c4",
+          "#71c5a4",
+          "#c3d68c",
+          "#eed079",
+          "#e99a58",
+          "#dc6446",
+          "#b83542"
+        ],
+        "sample_count": 144,
+        "display_grid": [
+          256,
+          192
+        ],
+        "bounds": [
+          -5.055,
+          33.995,
+          -4.9510000000000005,
+          34.074999999999996
+        ],
+        "method": "Piecewise-linear interpolation in Web Mercator, bounded by the synthetic sample convex hull; no extrapolation",
+        "display_range_method": "Synthetic sample minimum/maximum; not an observed temperature range",
+        "notice": "SYNTHETIC DEMONSTRATION \u2014 NOT SATELLITE OBSERVATIONS"
+      }
+    }
+  }
+}

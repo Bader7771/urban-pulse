@@ -1,0 +1,23 @@
+Existing listener/log evidence observed 2026-11-01. Log lines have no request timestamps; these are historical responses, not fresh HTTP probes.
+
+COMMAND   PID USER   FD   TYPE DEVICE SIZE/OFF     NODE NAME
+Python  91211  abc  cwd    DIR   1,13      544 12623896 /Users/abc/Desktop/urbanPlase_ai
+Python  91211  abc    1w   REG   1,13    61752 12645693 /private/tmp/urbanpulse-api.log
+Python  91211  abc    2w   REG   1,13    61752 12645693 /private/tmp/urbanpulse-api.log
+node    94894  abc  cwd    DIR   1,13      320 12624482 /Users/abc/Desktop/urbanPlase_ai/frontend
+node    94894  abc    1w   REG   1,13    30559 12674997 /private/tmp/urbanpulse-web.log
+node    94894  abc    2w   REG   1,13    30559 12674997 /private/tmp/urbanpulse-web.log
+
+Selected records from /tmp/urbanpulse-api.log:
+INFO:     Started server process [91211]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62311 - "GET /api/cities HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50595 - "GET /api/system/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50596 - "GET /api/openapi.json HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62312 - "GET /api/geo/catalog?city=meknes HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50600 - "GET /api/geo/catalog?city=fes HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50598 - "GET /api/geo/context?city=meknes HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50601 - "GET /api/geo/context?city=fes HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62317 - "GET /api/geo/context?city=meknes&bbox=-5.602792%2C33.881354%2C-5.505208%2C33.908644&zoom=13.2&limit=2500 HTTP/1.1" 404 Not Found

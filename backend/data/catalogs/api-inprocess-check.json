@@ -1,0 +1,91 @@
+{
+  "in_process": {
+    "expected_source_fingerprint": "7979de2b83f38fc90968f8c96354d76e23e7ea07a2124c7464ba9b1829629c01",
+    "checked_at": "2026-10-31T19:59:03.806390+00:00",
+    "responses": {
+      "/api/system/health": {
+        "http_status": 200,
+        "detail": null,
+        "response_keys": [
+          "status",
+          "application",
+          "api_version",
+          "source_fingerprint",
+          "import_target",
+          "geographic_routes",
+          "mode",
+          "external_sources"
+        ],
+        "data_status": null,
+        "feature_count": null,
+        "application": "urbanpulse-ai",
+        "source_fingerprint": "7979de2b83f38fc90968f8c96354d76e23e7ea07a2124c7464ba9b1829629c01"
+      },
+      "/api/geo/catalog?city=meknes": {
+        "http_status": 200,
+        "detail": null,
+        "response_keys": [
+          "study_area",
+          "geography",
+          "layers",
+          "demo_years",
+          "demo_notice",
+          "terrain",
+          "satellite"
+        ],
+        "data_status": "unavailable",
+        "feature_count": null,
+        "application": null,
+        "source_fingerprint": null
+      },
+      "/api/geo/catalog?city=fes": {
+        "http_status": 200,
+        "detail": null,
+        "response_keys": [
+          "study_area",
+          "geography",
+          "layers",
+          "demo_years",
+          "demo_notice",
+          "terrain",
+          "satellite"
+        ],
+        "data_status": "unavailable",
+        "feature_count": null,
+        "application": null,
+        "source_fingerprint": null
+      },
+      "/api/geo/context?city=meknes&bbox=-5.589,33.86,-5.519,33.93&zoom=13.2&limit=2500": {
+        "http_status": 503,
+        "detail": "No local OpenStreetMap snapshot is connected for meknes. Import genuine OSM data; the external basemap remains independent.",
+        "response_keys": [
+          "type",
+          "features",
+          "detail",
+          "metadata"
+        ],
+        "data_status": "unavailable",
+        "feature_count": 0,
+        "application": null,
+        "source_fingerprint": null
+      },
+      "/api/geo/context?city=fes&bbox=-5.038,34.0,-4.968,34.07&zoom=13.2&limit=2500": {
+        "http_status": 503,
+        "detail": "No local OpenStreetMap snapshot is connected for fes. Import genuine OSM data; the external basemap remains independent.",
+        "response_keys": [
+          "type",
+          "features",
+          "detail",
+          "metadata"
+        ],
+        "data_status": "unavailable",
+        "feature_count": 0,
+        "application": null,
+        "source_fingerprint": null
+      }
+    },
+    "backend_identity_matches": true,
+    "geographic_routes_verified": true,
+    "operational_data_claim": false
+  }
+}

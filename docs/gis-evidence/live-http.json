@@ -1,0 +1,161 @@
+{
+  "verification_mode": "actual_http",
+  "components": {
+    "backend": {
+      "expected_source_fingerprint": "5cecc66a492b53c1d006085fcbaf1844f0094f283d7fbb2b9c3b0b3fc11cd239",
+      "checked_at": "2026-11-01T16:02:47.252412+00:00",
+      "responses": {
+        "/api/system/health": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>",
+          "url": "http://127.0.0.1:8000/api/system/health",
+          "elapsed_ms": 2.18,
+          "response_headers": null
+        },
+        "/api/openapi.json": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>",
+          "url": "http://127.0.0.1:8000/api/openapi.json",
+          "elapsed_ms": 0.11,
+          "response_headers": null
+        },
+        "/api/geo/catalog?city=meknes": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>",
+          "url": "http://127.0.0.1:8000/api/geo/catalog?city=meknes",
+          "elapsed_ms": 0.07,
+          "response_headers": null
+        },
+        "/api/geo/context?city=meknes": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>",
+          "url": "http://127.0.0.1:8000/api/geo/context?city=meknes",
+          "elapsed_ms": 0.05,
+          "response_headers": null
+        },
+        "/api/geo/context?city=meknes&bbox=-5.589,33.86,-5.519,33.93&zoom=13.2&limit=2500": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>",
+          "url": "http://127.0.0.1:8000/api/geo/context?city=meknes&bbox=-5.589,33.86,-5.519,33.93&zoom=13.2&limit=2500",
+          "elapsed_ms": 0.05,
+          "response_headers": null
+        },
+        "/api/geo/catalog?city=fes": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>",
+          "url": "http://127.0.0.1:8000/api/geo/catalog?city=fes",
+          "elapsed_ms": 0.04,
+          "response_headers": null
+        },
+        "/api/geo/context?city=fes": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>",
+          "url": "http://127.0.0.1:8000/api/geo/context?city=fes",
+          "elapsed_ms": 0.04,
+          "response_headers": null
+        },
+        "/api/geo/context?city=fes&bbox=-5.038,34.0,-4.968,34.07&zoom=13.2&limit=2500": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>",
+          "url": "http://127.0.0.1:8000/api/geo/context?city=fes&bbox=-5.038,34.0,-4.968,34.07&zoom=13.2&limit=2500",
+          "elapsed_ms": 0.04,
+          "response_headers": null
+        }
+      },
+      "backend_identity_matches": false,
+      "geographic_routes_verified": false,
+      "context_http_200": false,
+      "diagnoses": [
+        "Transport failure: inspect each URL, status and error. A null HTTP status means no response was received; check process, port and local network permissions."
+      ],
+      "operational_data_claim": false
+    },
+    "frontend_proxy": {
+      "expected_source_fingerprint": "5cecc66a492b53c1d006085fcbaf1844f0094f283d7fbb2b9c3b0b3fc11cd239",
+      "checked_at": "2026-11-01T16:02:47.262032+00:00",
+      "responses": {
+        "/api/system/health": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>",
+          "url": "http://127.0.0.1:5173/api/system/health",
+          "elapsed_ms": 0.14,
+          "response_headers": null
+        },
+        "/api/openapi.json": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>",
+          "url": "http://127.0.0.1:5173/api/openapi.json",
+          "elapsed_ms": 0.09,
+          "response_headers": null
+        },
+        "/api/geo/catalog?city=meknes": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>",
+          "url": "http://127.0.0.1:5173/api/geo/catalog?city=meknes",
+          "elapsed_ms": 0.07,
+          "response_headers": null
+        },
+        "/api/geo/context?city=meknes": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>",
+          "url": "http://127.0.0.1:5173/api/geo/context?city=meknes",
+          "elapsed_ms": 0.05,
+          "response_headers": null
+        },
+        "/api/geo/context?city=meknes&bbox=-5.589,33.86,-5.519,33.93&zoom=13.2&limit=2500": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>",
+          "url": "http://127.0.0.1:5173/api/geo/context?city=meknes&bbox=-5.589,33.86,-5.519,33.93&zoom=13.2&limit=2500",
+          "elapsed_ms": 0.05,
+          "response_headers": null
+        },
+        "/api/geo/catalog?city=fes": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>",
+          "url": "http://127.0.0.1:5173/api/geo/catalog?city=fes",
+          "elapsed_ms": 0.05,
+          "response_headers": null
+        },
+        "/api/geo/context?city=fes": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>",
+          "url": "http://127.0.0.1:5173/api/geo/context?city=fes",
+          "elapsed_ms": 0.04,
+          "response_headers": null
+        },
+        "/api/geo/context?city=fes&bbox=-5.038,34.0,-4.968,34.07&zoom=13.2&limit=2500": {
+          "http_status": null,
+          "result": "connection_error",
+          "error": "<urlopen error [Errno 1] Operation not permitted>",
+          "url": "http://127.0.0.1:5173/api/geo/context?city=fes&bbox=-5.038,34.0,-4.968,34.07&zoom=13.2&limit=2500",
+          "elapsed_ms": 0.04,
+          "response_headers": null
+        }
+      },
+      "backend_identity_matches": false,
+      "geographic_routes_verified": false,
+      "context_http_200": false,
+      "diagnoses": [
+        "Transport failure: inspect each URL, status and error. A null HTTP status means no response was received; check process, port and local network permissions."
+      ],
+      "operational_data_claim": false
+    }
+  },
+  "proxy_matches_backend": false,
+  "summary": "Direct backend failed or could not be verified; proxy correctness cannot be established. Inspect component responses before changing routing. Direct/proxy identity or response checks did not match; validation failed."
+}
