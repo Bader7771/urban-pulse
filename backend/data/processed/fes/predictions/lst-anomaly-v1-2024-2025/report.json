@@ -1,0 +1,115 @@
+{
+  "city": "fes",
+  "model_version": "lst-anomaly-v1",
+  "trained_at": "2026-12-10T19:47:11.692155+00:00",
+  "target": "LST anomaly (\u00b0C) relative to the municipal scene mean",
+  "features": [
+    "ndvi",
+    "ndbi",
+    "elevation_m",
+    "slope_deg",
+    "population_density"
+  ],
+  "train": {
+    "year": 2024,
+    "product_id": "LC09_L2SP_200037_20240630_20240702_02_T1",
+    "acquired_at": "2024-06-30T10:50:32.481555+00:00",
+    "pixels": 107946,
+    "scene_mean_c": 41.439038043489525,
+    "population_year": 2020
+  },
+  "test": {
+    "year": 2025,
+    "product_id": "LC09_L2SP_200036_20250820_20250821_02_T1",
+    "acquired_at": "2025-08-20T10:51:06.046357+00:00",
+    "pixels": 107949,
+    "scene_mean_c": 44.932985886046154,
+    "population_year": 2020
+  },
+  "validation": {
+    "spatial_cv": "GroupKFold k=5 over 1000 m blocks on the 2024 scene",
+    "temporal_holdout": "Model fitted on 2024, evaluated on the unseen 2025 scene",
+    "model_selection": "lowest spatial-CV RMSE (holdout not used for selection)"
+  },
+  "results": {
+    "linear_regression": {
+      "spatial_cv": {
+        "mae": 1.536230100362933,
+        "rmse": 1.9604958613501624,
+        "r2": 0.462975758550072,
+        "bias": 0.0014204619266692667,
+        "n": 107946
+      },
+      "temporal_holdout": {
+        "mae": 1.6684545589105693,
+        "rmse": 2.10129936313109,
+        "r2": 0.40562012174759077,
+        "bias": 0.023213524331503116,
+        "n": 107949
+      }
+    },
+    "random_forest": {
+      "spatial_cv": {
+        "mae": 1.2443584982015503,
+        "rmse": 1.6327600983868724,
+        "r2": 0.6275167159622366,
+        "bias": 0.003673522659805297,
+        "n": 107946
+      },
+      "temporal_holdout": {
+        "mae": 1.2962049489601521,
+        "rmse": 1.6816670353992378,
+        "r2": 0.6193128101182437,
+        "bias": 0.031476579951573075,
+        "n": 107949
+      }
+    },
+    "xgboost": {
+      "spatial_cv": {
+        "mae": 1.2528327377948534,
+        "rmse": 1.640695848882568,
+        "r2": 0.6238871345987066,
+        "bias": 0.020398789562843894,
+        "n": 107946
+      },
+      "temporal_holdout": {
+        "mae": 1.3074583011188055,
+        "rmse": 1.6884320108657829,
+        "r2": 0.6162438083991512,
+        "bias": 0.04697624203026802,
+        "n": 107949
+      }
+    }
+  },
+  "selected_model": "random_forest",
+  "prediction_interval_90_c": 2.632140050923498,
+  "shap": {
+    "model": "random_forest",
+    "mean_abs_shap_c": {
+      "ndvi": 0.6141593453965892,
+      "ndbi": 1.1129133570344243,
+      "elevation_m": 0.3702051733494784,
+      "slope_deg": 0.12120181041802934,
+      "population_density": 0.7106924631051775
+    },
+    "direction_correlation": {
+      "ndvi": 0.464864939491882,
+      "ndbi": 0.8798959324692579,
+      "elevation_m": -0.40621386804476745,
+      "slope_deg": 0.20714320976856845,
+      "population_density": -0.3696581466079547
+    },
+    "sample_size": 2000
+  },
+  "limitations": [
+    "Explains intra-urban LST anomalies on two summer dates; not a forecast of future temperatures.",
+    "Copernicus DEM is a surface model (includes buildings).",
+    "WorldPop is itself a modelled estimate.",
+    "Associations, not causal effects; SHAP describes model behaviour."
+  ],
+  "paths": {
+    "prediction": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/predictions/lst-anomaly-v1-2024-2025/prediction.tif",
+    "uncertainty": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/predictions/lst-anomaly-v1-2024-2025/uncertainty.tif",
+    "residual": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/predictions/lst-anomaly-v1-2024-2025/residual.tif"
+  }
+}

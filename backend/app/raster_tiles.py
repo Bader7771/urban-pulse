@@ -41,8 +41,17 @@ def encode_png(pixels):
     return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack("!2I5B", w, h, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
 
 
-@lru_cache(maxsize=128)
-def render_tile(path, mtime_ns, file_size, z, x, y, limits, colors, band=1, scale=1, offset=0):
+def categorical(values, legend):
+    """Exact class-code colouring; unknown codes and nodata stay transparent."""
+    pixels = np.zeros(values.shape + (4,), dtype="uint8")
+    for value, color in legend:
+        hit = values == value
+        pixels[hit] = [int(color[1:3], 16), int(color[3:5], 16), int(color[5:7], 16), 255]
+    return pixels
+
+
+@lru_cache(maxsize=256)
+def render_tile(path, mtime_ns, file_size, z, x, y, limits, colors, band=1, scale=1, offset=0, legend=None, smooth=False):
     # mtime/size participate in the cache key so replaced products do not retain old tiles.
     from .landsat import require_rasterio
     rasterio = require_rasterio()
@@ -53,8 +62,12 @@ def render_tile(path, mtime_ns, file_size, z, x, y, limits, colors, band=1, scal
     with rasterio.open(path) as src:
         if not src.crs:
             raise ValueError("Raster CRS required")
+        # Nearest keeps the original pixel blocks (inspection); bilinear is a display-only interpolation.
+        method = Resampling.bilinear if smooth and not legend else Resampling.nearest
         with WarpedVRT(src, crs="EPSG:3857", transform=from_bounds(*bounds, 256, 256), width=256, height=256,
-                       resampling=Resampling.nearest, dtype="float32", nodata=np.nan) as vrt:
+                       resampling=method, dtype="float32", nodata=np.nan) as vrt:
             values = vrt.read(band, masked=True).filled(np.nan)
+    if legend:
+        return encode_png(categorical(values, legend))
     values = values.astype(float) * scale + offset
     return encode_png(colorize(values, limits, colors))

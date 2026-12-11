@@ -19,15 +19,57 @@ def parameters(temperature:float=Query(0,ge=-5,le=10), vegetation_deficit:float=
 # FastAPI dependencies keep the same validated parameters on every lab endpoint.
 from fastapi import Depends
 
+@lru_cache(maxsize=4)
+def morphology(city, bounds):
+    """Real drivers on the lab grid: OSM building cover, OSM green/water cover, municipal support.
+
+    These are observed *mapped* geometries used only as spatial structure for the synthetic
+    scenario. Returns (built, green, water, support, source_note)."""
+    import json as _json
+    from pathlib import Path as _Path
+    from rasterio.features import rasterize
+    from rasterio.transform import from_bounds
+    from rasterio.warp import transform_geom
+    from scipy import ndimage
+    data_dir = _Path(__file__).resolve().parents[1] / 'data' / 'processed' / city / 'geographic_features'
+    fine = SIZE * 4
+    transform = from_bounds(*bounds, fine, fine)
+    def cover(geometries):
+        if not geometries: return np.zeros((SIZE, SIZE))
+        raster = rasterize(((g, 1) for g in geometries), out_shape=(fine, fine), transform=transform, fill=0, dtype='uint8')
+        return raster.reshape(SIZE, 4, SIZE, 4).mean(axis=(1, 3))
+    boundary_file = data_dir / 'boundary.geojson'; store_file = data_dir / 'osm_features.sqlite'
+    if not boundary_file.exists() or not store_file.exists():
+        axis = (np.arange(SIZE)+.5)/SIZE*2-1; X, Y = np.meshgrid(axis, -axis)
+        support = (X/.94)**2+(Y/.86)**2 < 1+.10*np.sin(5*np.arctan2(Y, X))
+        return np.zeros((SIZE, SIZE)), np.zeros((SIZE, SIZE)), np.zeros((SIZE, SIZE)), support, 'No OSM snapshot: abstract elliptical support'
+    boundary = transform_geom('EPSG:4326', 'EPSG:3857', _json.loads(boundary_file.read_text())['features'][0]['geometry'])
+    support = cover([boundary]) >= .5
+    from .feature_store import open_store
+    store = open_store(str(store_file), store_file.stat().st_mtime_ns)
+    from rasterio.warp import transform_bounds
+    lon_bounds = transform_bounds('EPSG:3857', 'EPSG:4326', *bounds)
+    buildings, green, water = [], [], []
+    for _, _, kind, category, _, geometry, _ in store._rows(lon_bounds, ('building', 'landcover', 'waterway'), None, order=False):
+        geom = transform_geom('EPSG:4326', 'EPSG:3857', _json.loads(geometry))
+        if geom['type'] not in ('Polygon', 'MultiPolygon'): continue
+        (buildings if kind == 'building' else green if category in ('park', 'green') else water if category == 'water' else []).append(geom)
+    # Building cover is smoothed to a ~200 m neighbourhood intensity (mapped completeness varies by district).
+    built = ndimage.gaussian_filter(cover(buildings), 2.5)
+    built = built / max(float(np.percentile(built[support], 99)) if support.any() else 1.0, 1e-6)
+    return np.clip(built, 0, 1), ndimage.gaussian_filter(cover(green), 1.0), cover(water), support, 'Municipal OSM boundary; OSM building and green-space cover as spatial structure'
+
+
 @lru_cache(maxsize=6)
 def experiment(city, year, params):
     if city not in CITIES or year not in YEARS: raise HTTPException(422, 'Unsupported laboratory city or demonstration year')
-    temperature, deficit, built, variability, count, seed = params
+    temperature, deficit, built_up, variability, count, seed = params
     lon,lat = CITIES[city]
     from rasterio.warp import transform
     cx,cy = (v[0] for v in transform('EPSG:4326','EPSG:3857',[lon],[lat]))
-    # 8 km experimental domain, projected uniformly; not an administrative extent.
-    bounds = (cx-4000,cy-4000,cx+4000,cy+4000)
+    domain = DOMAINS.get(city)
+    bounds = domain or (cx-4000,cy-4000,cx+4000,cy+4000)
+    built, green, water, support, _ = morphology(city, bounds)
     axis = (np.arange(SIZE)+.5)/SIZE*2-1
     X,Y = np.meshgrid(axis,-axis)
     rng = np.random.default_rng(seed + (0 if city=='meknes' else 10000))
@@ -35,23 +77,43 @@ def experiment(city, year, params):
     for frequency, amplitude in [(2,.5),(5,.26),(11,.14),(23,.07)]:
         a,b,phase = rng.uniform(.6,1.4,3)
         noise += amplitude*np.sin(frequency*a*X+phase*5)*np.cos(frequency*b*Y-phase)
+    # Synthetic heat sources are seeded, preferentially placed in densely built cells.
+    weights = (built*support).ravel()+1e-9; weights /= weights.sum()
+    centres = rng.choice(SIZE*SIZE, size=count, replace=False, p=weights)
     concentration = np.zeros_like(X)
-    for _ in range(count):
-        hx,hy = rng.uniform(-.65,.65,2); width = rng.uniform(.09,.24)
-        concentration += np.exp(-((X-hx)**2+(Y-hy)**2)/(2*width**2))
+    for centre in centres:
+        hy, hx = divmod(int(centre), SIZE); width = rng.uniform(.04,.10)
+        concentration += np.exp(-((X-axis[hx])**2+(Y+axis[hy])**2)/(2*width**2))
     concentration /= max(float(concentration.max()),1)
-    vegetation = np.clip(.48+.24*np.sin(4*X+Y)*np.cos(3*Y)-.48*deficit-.22*concentration+.1*noise,0,1)
-    ndbi = np.clip(.15+.65*built+.24*concentration-.35*vegetation+.14*noise,0,1)
-    lst = 24+temperature+.07*(year-2015)+8*ndbi-6*vegetation+7*concentration+(1+4*variability)*noise
-    population = np.clip(600+7000*ndbi+1600*concentration,0,None)
+    vegetation = np.clip(.18+.55*green+.1*noise-.45*deficit*(1-green)+.25*(1-built)*(1-deficit)-.15*concentration,0,1)
+    ndbi = np.clip(.05+.75*built*(.4+built_up)+.2*concentration-.35*vegetation+.12*noise-.3*water,0,1)
+    lst = 24+temperature+.07*(year-2015)+8*ndbi-6*vegetation-4*water+7*concentration+(1+4*variability)*noise
+    population = np.clip(400+9000*built*(.5+built_up)+1600*concentration,0,None)
     risk = np.clip(35*(lst-15)/30+30*(1-vegetation)+20*ndbi+15*population/10000,0,100)
-    # Deliberately irregular experiment support. Never described as a city boundary.
-    support = (X/.94)**2+(Y/.86)**2 < 1+.10*np.sin(5*np.arctan2(Y,X))
     grids = {k:np.where(support,v,np.nan) for k,v in dict(lst=lst,ndvi=vegetation,ndbi=ndbi,population=population,risk=risk).items()}
     for grid in grids.values(): grid.setflags(write=False)
     west,south,east,north = bounds
     lons,lats = transform('EPSG:3857','EPSG:4326',[west,east],[south,north])
     return grids, bounds, [lons[0],lats[0],lons[1],lats[1]]
+
+
+def _domains():
+    """Square Mercator lab domains around each municipal boundary (500 m margin)."""
+    import json as _json
+    from pathlib import Path as _Path
+    from rasterio.warp import transform_bounds
+    result = {}
+    for city in CITIES:
+        path = _Path(__file__).resolve().parents[1]/'data'/'processed'/city/'geographic_features'/'boundary.geojson'
+        if not path.exists(): continue
+        from shapely.geometry import shape as _shape
+        w,s,e,n = transform_bounds('EPSG:4326','EPSG:3857',*_shape(_json.loads(path.read_text())['features'][0]['geometry']).bounds)
+        half = max(e-w, n-s)/2+500; cx, cy = (w+e)/2, (s+n)/2
+        result[city] = (cx-half, cy-half, cx+half, cy+half)
+    return result
+
+DOMAINS = _domains()
+
 
 @lru_cache(maxsize=6)
 def clusters(city,year,params):
@@ -70,7 +132,7 @@ def metadata(city:str='meknes',year:int=2025,theme:str='lst',params:tuple=Depend
     from rasterio.transform import from_bounds
     from .spatial_analysis import polygons,area_m2
     coverage=area_m2(polygons(np.isfinite(grid),from_bounds(*bounds,SIZE,SIZE),'EPSG:3857'))
-    return {'status':'synthetic','origin':'UrbanPulse deterministic spatial simulation v1','year':year,'acquired_at':None,'notice':NOTICE,'unit':UNITS[theme],'colors':COLORS[theme],'range':[lo,hi] if lo<hi else [lo-.5,hi+.5],'data_range':[lo,hi],'bounds':geographic,'display_grid':[SIZE,SIZE],'crs':'EPSG:3857','parameters':dict(zip(['temperature','vegetation_deficit','built_up','variability','hotspots','seed'],params)),'method':'Seeded multiscale spatial field with vegetation cooling, built-up concentration and Gaussian heat sources, sampled on a fixed simulation grid. No observed measurements.','coverage_label':'Irregular experimental support inside an 8 km Mercator domain; not a city boundary','display_range_method':'Actual valid simulation-cell minimum / maximum','statistics':{'minimum':lo,'maximum':hi,'mean':float(valid.mean()),'median':float(np.median(valid)),'standard_deviation':float(valid.std()),'valid_cells':len(valid),'coverage_percent':100*len(valid)/grid.size,'area_m2':coverage,'hotspot_count':sum(f['properties']['kind']=='hotspot' for f in components['features']),'coolspot_count':sum(f['properties']['kind']=='coolspot' for f in components['features'])}}
+    return {'status':'synthetic','origin':'UrbanPulse deterministic spatial simulation v1','year':year,'acquired_at':None,'notice':NOTICE,'unit':UNITS[theme],'colors':COLORS[theme],'range':[lo,hi] if lo<hi else [lo-.5,hi+.5],'data_range':[lo,hi],'bounds':geographic,'display_grid':[SIZE,SIZE],'crs':'EPSG:3857','parameters':dict(zip(['temperature','vegetation_deficit','built_up','variability','hotspots','seed'],params)),'method':'Seeded multiscale synthetic field. Spatial structure borrows mapped OSM building and green-space cover; values (temperature, indices, population) are simulated by fixed formulas with scenario parameters and Gaussian heat sources. No observed measurements.','coverage_label':'Simulation support = OSM municipal boundary (structure only; values are synthetic)','structure_source':morphology(city,bounds)[4],'display_range_method':'Actual valid simulation-cell minimum / maximum','statistics':{'minimum':lo,'maximum':hi,'mean':float(valid.mean()),'median':float(np.median(valid)),'standard_deviation':float(valid.std()),'valid_cells':len(valid),'coverage_percent':100*len(valid)/grid.size,'area_m2':coverage,'hotspot_count':sum(f['properties']['kind']=='hotspot' for f in components['features']),'coolspot_count':sum(f['properties']['kind']=='coolspot' for f in components['features'])}}
 
 @router.get('/clusters')
 def cluster_features(city:str='meknes',year:int=2025,params:tuple=Depends(parameters)):

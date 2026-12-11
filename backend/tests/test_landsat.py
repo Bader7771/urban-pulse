@@ -265,4 +265,4 @@ def test_tile_renderer_transparency_and_values(raster_scene):
         pos+=12+size
     rows=np.frombuffer(zlib.decompress(compressed),dtype='uint8').reshape(256,1025)
     assert not rows[:,4::4].any()
-    assert render_tile.cache_info().maxsize == 128
+    assert render_tile.cache_info().maxsize == 256

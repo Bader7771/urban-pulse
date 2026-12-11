@@ -1,0 +1,214 @@
+{
+  "product_id": "S2A_MSIL2A_20250827T105701_R094_T30STC_20250827T170314",
+  "acquired_at": "2025-08-27T10:57:01.024000Z",
+  "data_kind": "processed-satellite-observation",
+  "satellite": "Sentinel-2A",
+  "processing_baseline": "5.11",
+  "attribution": "Contains modified Copernicus Sentinel data 2025 (ESA), processed by UrbanPulse",
+  "processing_version": "s2-l2a-indices-v1",
+  "city": "meknes",
+  "stac_item": "S2A_MSIL2A_20250827T105701_R094_T30STC_20250827T170314",
+  "collection": "sentinel-2-l2a",
+  "mgrs_tile": "30STC",
+  "provider": "Microsoft Planetary Computer (ESA Copernicus Sentinel-2 L2A COGs)",
+  "crs": "EPSG:32630",
+  "method": "Sentinel-2 L2A BOA reflectance = (DN - 1000)/10000 (processing baseline 5.11); SCL classes 4,5,6,7 retained (clouds, shadows, cirrus, snow, saturated and dark pixels masked); NDVI=(B08-B04)/(B08+B04) at 10 m; NDBI=(B11-B8A)/(B11+B8A) at 20 m; native UTM grid, clipped to the municipal boundary.",
+  "quality": {
+    "ndvi": {
+      "valid_pixels": 724093,
+      "study_pixels": 724093,
+      "valid_percent": 100.0,
+      "missing_pixels": 0,
+      "minimum": -0.169869331283628,
+      "maximum": 0.871862615587847,
+      "mean": 0.18378064759191115,
+      "median": 0.14224598930481291,
+      "p2": 0.018708255832631398,
+      "p98": 0.6945491287641422,
+      "std": 0.1517442617921108
+    },
+    "ndbi": {
+      "valid_pixels": 181043,
+      "study_pixels": 181043,
+      "valid_percent": 100.0,
+      "missing_pixels": 0,
+      "minimum": -0.4864793213149523,
+      "maximum": 0.37527858734784847,
+      "mean": 0.061993351374807236,
+      "median": 0.0801312089971884,
+      "p2": -0.26400505928853757,
+      "p98": 0.2057829496937842,
+      "std": 0.0974993199182108
+    },
+    "clear_fraction_municipality": 1.0,
+    "scene_cloud_cover": 0.000112
+  },
+  "inputs": {
+    "SCL": {
+      "crs": "EPSG:32630",
+      "transform": [
+        20.0,
+        0.0,
+        258160.0,
+        0.0,
+        -20.0,
+        3757900.0
+      ],
+      "window": [
+        2909,
+        2107,
+        735,
+        573
+      ],
+      "source_size": [
+        5490,
+        5490
+      ],
+      "dtype": "uint8",
+      "nodata": 0.0,
+      "bounds_native": [
+        258160.0,
+        3746440.0,
+        272860.0,
+        3757900.0
+      ]
+    },
+    "B11": {
+      "crs": "EPSG:32630",
+      "transform": [
+        20.0,
+        0.0,
+        258160.0,
+        0.0,
+        -20.0,
+        3757900.0
+      ],
+      "window": [
+        2909,
+        2107,
+        735,
+        573
+      ],
+      "source_size": [
+        5490,
+        5490
+      ],
+      "dtype": "uint16",
+      "nodata": 0.0,
+      "bounds_native": [
+        258160.0,
+        3746440.0,
+        272860.0,
+        3757900.0
+      ]
+    },
+    "B8A": {
+      "crs": "EPSG:32630",
+      "transform": [
+        20.0,
+        0.0,
+        258160.0,
+        0.0,
+        -20.0,
+        3757900.0
+      ],
+      "window": [
+        2909,
+        2107,
+        735,
+        573
+      ],
+      "source_size": [
+        5490,
+        5490
+      ],
+      "dtype": "uint16",
+      "nodata": 0.0,
+      "bounds_native": [
+        258160.0,
+        3746440.0,
+        272860.0,
+        3757900.0
+      ]
+    },
+    "B04": {
+      "crs": "EPSG:32630",
+      "transform": [
+        10.0,
+        0.0,
+        258160.0,
+        0.0,
+        -10.0,
+        3757900.0
+      ],
+      "window": [
+        5818,
+        4214,
+        1470,
+        1146
+      ],
+      "source_size": [
+        10980,
+        10980
+      ],
+      "dtype": "uint16",
+      "nodata": 0.0,
+      "bounds_native": [
+        258160.0,
+        3746440.0,
+        272860.0,
+        3757900.0
+      ]
+    },
+    "B08": {
+      "crs": "EPSG:32630",
+      "transform": [
+        10.0,
+        0.0,
+        258160.0,
+        0.0,
+        -10.0,
+        3757900.0
+      ],
+      "window": [
+        5818,
+        4214,
+        1470,
+        1146
+      ],
+      "source_size": [
+        10980,
+        10980
+      ],
+      "dtype": "uint16",
+      "nodata": 0.0,
+      "bounds_native": [
+        258160.0,
+        3746440.0,
+        272860.0,
+        3757900.0
+      ]
+    }
+  },
+  "study_boundary": {
+    "name": "Mekn\u00e8s",
+    "source": "OpenStreetMap relation 2561177 via Geofabrik extract",
+    "license": "ODbL-1.0",
+    "attribution": "\u00a9 OpenStreetMap contributors",
+    "boundary_type": "administrative",
+    "admin_level": "8",
+    "crs": "EPSG:4326",
+    "area_km2": 74.101,
+    "extract": "morocco-261209.osm.pbf",
+    "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+    "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+    "osm_data_date": "2026-12-09",
+    "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+    "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey."
+  },
+  "processed_at": "2026-12-10T19:48:16.894646+00:00",
+  "limitations": [
+    "Optical indices only; Sentinel-2 has no thermal band and provides no land surface temperature",
+    "SCL is a scene-classification heuristic; residual cloud edges are possible"
+  ]
+}

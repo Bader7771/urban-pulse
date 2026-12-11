@@ -1,156 +1,243 @@
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
-import {Layers,LocateFixed,Maximize2,Box,Info,Play,Pause,ArrowLeftRight,ChevronDown,Compass,Download} from 'lucide-react';
-import {MapCanvas} from './MapCanvas.jsx';
-import {contextQuery,createContextLoader} from './contextLoader.js';
-import {DataBadge} from '../components/UI.jsx';
-import {api,downloadJSON} from '../lib/api.js';
-import {EMPTY,FALLBACK_THEMES,availableYears,validCoordinateQuery,layerStatus,comparisonCompatible,samplingGroup,cameraFor,sharedDisplayRange,periodLabel,datasetForMode} from './catalog.js';
-import {MapLegend,MapLayerPanel,MapInspector,MapNotice} from './MapPanels.jsx';
-import {MODES,LAB_DEFAULTS} from './modes.js';
-import {ModeControls} from './ModeControls.jsx';
+import {ArrowLeftRight,Brain,Compass as ExplorerIcon,FlaskConical,Info,Pause,Play,Satellite} from 'lucide-react';
+import {AtlasMap,MapErrorBoundary} from './AtlasMap.jsx';
+import {AtlasLegend,ExplorerPanel,Inspector,LabPanel,ObservationPanel,PredictionPanel,ToolBar,ViewControls} from './AtlasPanels.jsx';
+import {MapNotice} from './MapPanels.jsx';
+import {BASEMAPS,boundsOf} from './mapStyle.js';
+import {LAB_DEFAULTS,LAB_THEMES,MODES,PRODUCT_GROUPS,SYNTHETIC_NOTICE,dateLabel,fmt,kelvinToC,periodsOf} from './atlasConfig.js';
 import {measurementSummary} from './measurements.js';
+import {cameraFor} from './catalog.js';
+import {DataBadge} from '../components/UI.jsx';
+import {api} from '../lib/api.js';
 import './map.css';
-// Preserve bounded responses and city availability across map/city remounts.
-const contextCache={responses:new Map(),unavailable:new Map()};
-export default function UrbanMap({city,place,catalogOverride:catalog,year:dashboardYear,weights,layer,setLayer,onViewChange,onSampleSelect,defaults,initialState}){
- const host=useRef(null),map=useRef(null),sampleRequest=useRef(null),settingsByMode=useRef(initialState?.modeSettings||{});
- const [lab,setLab]=useState(initialState?.lab||{...LAB_DEFAULTS}),[committedLab,setCommittedLab]=useState(initialState?.lab||{...LAB_DEFAULTS}),[clusters,setClusters]=useState(false),[legendVisible,setLegendVisible]=useState(true),[tool,setTool]=useState('identify'),[measurement,setMeasurement]=useState([]),[sourceAnalysis,setSourceAnalysis]=useState(null),[analysisError,setAnalysisError]=useState('');
- useEffect(()=>{const timer=setTimeout(()=>setCommittedLab(lab),280);return()=>clearTimeout(timer)},[lab]);
+import './atlas.css';
+
+const SUPPORTED=['meknes','fes'];
+const MODE_ICONS={explorer:ExplorerIcon,observed:Satellite,predicted:Brain,lab:FlaskConical};
+const LEGACY_MODES={context:'explorer',demo:'lab'};
+
+export default function UrbanMap({city,place,catalogOverride:catalog,onViewChange,defaults,initialState,onRefreshCatalog}){
+ const supported=SUPPORTED.includes(city);
+ const host=useRef(null),inspectRequest=useRef(null);
+ const initialMode=LEGACY_MODES[initialState?.mode]||initialState?.mode;
+ const [mode,setMode]=useState(MODES.some(m=>m.id===initialMode)?initialMode:'explorer');
+ const [basemap,setBasemap]=useState(defaults?.basemap||'light');
+ const [view3d,setView3d]=useState({enabled:!!defaults?.is3d,terrain:true,exaggeration:1.5,hillshade:false,buildings:'mapped'});
+ const [map,setMap]=useState(null),[camera,setCamera]=useState(()=>({...cameraFor(place,city),pitch:defaults?.is3d?55:0,bearing:0}));
+ const initialCamera=useRef(camera);
+ const [osmVisibility,setOsmVisibility]=useState({landcover:true,water:true,roads:true,buildings:true,pois:true,boundary:true});
+ const [dimOutside,setDimOutside]=useState(true),[boundary,setBoundary]=useState(null);
+ const [stats,setStats]=useState(null),[statsError,setStatsError]=useState(''),[results,setResults]=useState([]),[searchError,setSearchError]=useState('');
+ const [obsTheme,setObsTheme]=useState('lst'),[obsYear,setObsYear]=useState(null),[display,setDisplay]=useState({opacity:.82,smooth:false});
+ const [analysis,setAnalysis]=useState(null),[analysisError,setAnalysisError]=useState('');
+ const [hotspot,setHotspot]=useState({enabled:false,method:'gistar',radius:150,z:1.96}),[hotspotData,setHotspotData]=useState(null),[hotspotError,setHotspotError]=useState('');
+ const [compare,setCompare]=useState({enabled:false,year:null,split:50}),[playing,setPlaying]=useState(false);
+ const [model,setModel]=useState(null),[modelError,setModelError]=useState(''),[training,setTraining]=useState(false),[modelLayer,setModelLayer]=useState('predictions'),[modelDisplay,setModelDisplay]=useState({opacity:.85});
+ const [lab,setLab]=useState(LAB_DEFAULTS),[committedLab,setCommittedLab]=useState(LAB_DEFAULTS),[labTheme,setLabTheme]=useState('lst'),[labYear,setLabYear]=useState(2025),[labClusters,setLabClusters]=useState(false);
+ const [labMeta,setLabMeta]=useState(null),[labError,setLabError]=useState(''),[labClusterData,setLabClusterData]=useState(null);
+ const [tool,setTool]=useState('identify'),[measurement,setMeasurement]=useState([]),[legend,setLegend]=useState(true);
+ const [selection,setSelection]=useState(null),[pointer,setPointer]=useState(null),[notices,setNotices]=useState([]);
+ const notify=useCallback(message=>setNotices(list=>list.includes(message)?list:[...list.slice(-2),message]),[]);
+
+ const themes=catalog?.layers||[];
+ const themeById=useMemo(()=>Object.fromEntries(themes.map(t=>[t.id,t])),[themes]);
+ const obsPeriods=periodsOf(themeById[obsTheme]);
+ const year=obsPeriods.some(p=>p.year===obsYear)?obsYear:obsPeriods.at(-1)?.year;
+ const obsDataset=obsPeriods.find(p=>p.year===year)?.dataset||null;
+ const modelPeriods=periodsOf(themeById[modelLayer]);
+ const modelDataset=model?.trained?modelPeriods.at(-1)?.dataset||null:null;
  const labQuery=useMemo(()=>new URLSearchParams(committedLab).toString(),[committedLab]);
- const [year,setYear]=useState(initialState?.year??dashboardYear),[mode,setMode]=useState(initialState?.mode||'context'),[basemap,setBasemap]=useState(initialState?.basemap||defaults?.basemap||'light'),[is3d,setIs3d]=useState(initialState?.is3d??defaults?.is3d??false),[context,setContext]=useState(EMPTY);
- const [layerSettings,setLayerSettings]=useState(()=>initialState?.layerSettings||Object.fromEntries(FALLBACK_THEMES.map(t=>[t.id,{visible:t.id==='lst',opacity:.72}])));
- const [visibility,setVisibility]=useState(initialState?.visibility||{buildings:true,roads:true,landcover:true,boundary:true,pois:true,analytical:true}),[managerOpen,setManagerOpen]=useState(false),[selected,setSelected]=useState(null),[busy,setBusy]=useState(false),[status,setStatus]=useState(''),[pointer,setPointer]=useState(place.center);
- const [query,setQuery]=useState(''),[results,setResults]=useState([]),[searchError,setSearchError]=useState(''),[comparison,setComparison]=useState(false),[beforeYear,setBeforeYear]=useState(2015),[split,setSplit]=useState(50),[playing,setPlaying]=useState(false),[mapInstance,setMapInstance]=useState(null);
- const [camera,setCamera]=useState(initialState?.camera||null),initialCamera=useRef(initialState?.camera||null);
- const [contextError,setContextError]=useState(null);
- const [contextOpacity,setContextOpacity]=useState(initialState?.contextOpacity||{buildings:.45,roads:.55,landcover:.32,pois:.85,boundary:.8});
- const [demoRecords,setDemoRecords]=useState({}),[demoError,setDemoError]=useState('');
- const themes=catalog?.layers||FALLBACK_THEMES,theme=themes[layer]||themes[0],dataset=['observed','predicted'].includes(mode)?datasetForMode(theme,year,mode):null,periods=availableYears(theme,mode,catalog),periodKey=periods.join(',');
- const selectionKey=[city,mode,theme.id,year,labQuery].join('|'),analysisKey=[city,mode,theme.id,year].join('|');
- const currentSelection=selected?.scope===selectionKey?selected:null,activeAnalysis=sourceAnalysis?.key===analysisKey&&sourceAnalysis.dataset===dataset?sourceAnalysis.data:null;
- const supportedDemo=!!catalog?.demo_years?.includes(year)&&MODES.demo.layers.includes(theme.id);
- const beforeDataset=['observed','predicted'].includes(mode)?datasetForMode(theme,beforeYear,mode):null;
- const demoKey=y=>[city,y,theme.id,labQuery].join('|');
- const demoDataset=demoRecords[demoKey(year)]||null,beforeDemo=demoRecords[demoKey(beforeYear)]||null;
- const compatiblePeriods=periods.filter(y=>y!==year&&(mode==='demo'?supportedDemo:['observed','predicted'].includes(mode)&&comparisonCompatible(datasetForMode(theme,y,mode),dataset)));
- const compatibleKey=compatiblePeriods.join(',');
- const canCompare=compatiblePeriods.includes(beforeYear);
- const comparisonRange=useMemo(()=>comparison?(mode==='demo'?sharedDisplayRange(beforeDemo,demoDataset):sharedDisplayRange(beforeDataset,dataset)):null,[comparison,mode,beforeDataset,dataset,beforeDemo,demoDataset]);
- const shownDataset=mode==='demo'?demoDataset:dataset;
- const legendDataset=shownDataset&&comparisonRange?{...shownDataset,range:comparisonRange,display_range_method:'Shared compatible-period display scale'}:shownDataset;
- const activeStatus=mode==='demo'?'synthetic':['observed','predicted'].includes(mode)?layerStatus(dataset):'context';
- const onPointer=useCallback(point=>setPointer(point),[]);
- useEffect(()=>{onViewChange?.({placeId:place.id,mode,year,status:activeStatus,acquiredAt:['observed','predicted'].includes(mode)?dataset?.acquired_at:null,basemap,is3d,layerSettings,visibility,contextOpacity,camera,lab,modeSettings:settingsByMode.current})},[place.id,mode,year,activeStatus,dataset?.acquired_at,basemap,is3d,layerSettings,visibility,contextOpacity,camera,lab,onViewChange]);
- useEffect(()=>{setContext(EMPTY);setSelected(null);setPointer(place.center);setResults([]);setQuery('');setStatus('');setComparison(false);setPlaying(false);if(!['meknes','fes'].includes(place.study_area_id)&&mode==='demo')setMode('context')},[place.id]);
- const contextLoader=useMemo(()=>createContextLoader({store:contextCache,request:api,onData:data=>{setContext(data);setContextError(null)},onError:error=>{setContext(EMPTY);setContextError(error)},onBusy:setBusy}),[]);
- const loadContext=useCallback(m=>{
-  const center=m.getCenter(),next={center:[center.lng,center.lat],zoom:m.getZoom(),bearing:m.getBearing(),pitch:m.getPitch()};
-  setCamera(previous=>previous&&previous.center[0]===next.center[0]&&previous.center[1]===next.center[1]&&previous.zoom===next.zoom&&previous.bearing===next.bearing&&previous.pitch===next.pitch?previous:next);
-  if(!place.study_area_id){contextLoader.cancel();setContext(EMPTY);return}
-  const bounds=m.getBounds();
-  contextLoader.schedule(contextQuery(place.study_area_id,[bounds.getWest(),bounds.getSouth(),bounds.getEast(),bounds.getNorth()],m.getZoom()));
- },[place.study_area_id,contextLoader]);
- useEffect(()=>{if(map.current)loadContext(map.current);return()=>contextLoader.cancel()},[loadContext,contextLoader]);
- useEffect(()=>{if(mode==='context'){setPlaying(false);setComparison(false);return}if(periods.length&&!periods.includes(year))setYear(periods.at(-1));if(compatiblePeriods.length&&!compatiblePeriods.includes(beforeYear))setBeforeYear(compatiblePeriods[0]);if(!canCompare)setComparison(false)},[mode,periodKey,compatibleKey,year,beforeYear,canCompare]);
- useEffect(()=>{if(!playing||!periods.length)return;const id=setInterval(()=>setYear(periods[(periods.indexOf(year)+1)%periods.length]),2400);return()=>clearInterval(id)},[playing,year,periodKey]);
- useEffect(()=>{sampleRequest.current?.abort();setSelected(null)},[city,mode,theme.id,year,labQuery]);
- useEffect(()=>()=>sampleRequest.current?.abort(),[]);
- const inspect=useCallback(async(feature,lngLat)=>{
-  sampleRequest.current?.abort();const controller=new AbortController();sampleRequest.current=controller;
-  const p={...feature.properties};if(typeof p.tags==='string'){try{p.tags=JSON.parse(p.tags)}catch{p.tags={}}}
-  const clicked=themes.find(t=>'up-data-'+t.id===feature.source)||theme,product=['observed','predicted'].includes(mode)?datasetForMode(clicked,year,mode):mode==='demo'?demoDataset:null;
-  const isGeographic=feature.source==='up-context'||feature.source==='up-place';
-  const item={...p,scope:selectionKey,geometryType:feature.geometry?.type,geometry:feature.geometry,id:p.id??feature.id,coordinates:[lngLat.lng,lngLat.lat],metrics:{},theme:clicked,dataset:isGeographic?null:product,loading:!isGeographic&&mode!=='context'&&!!product};
-  if(feature.source==='up-place'){item.name=place.name;item.source=place.boundary_source||place.source;item.kind=place.boundary?.metadata?.boundary_type||'Mapped place boundary'}
-  setSelected(item);
-  if(isGeographic||p.kind==='hotspot'||p.kind==='coolspot'){setSelected({...item,loading:false,dataset:null,metrics:{} });return}
-  if(mode==='demo'&&product&&MODES.demo.layers.includes(clicked.id)){
-   try{const data=await api('geo/lab/sample?'+new URLSearchParams({city,theme:clicked.id,year,...committedLab,lon:lngLat.lng,lat:lngLat.lat}),{signal:controller.signal});if(!controller.signal.aborted)setSelected({...item,loading:false,metrics:{[clicked.id]:data.value},reason:data.reason})}catch(error){if(!controller.signal.aborted)setSelected({...item,loading:false,reason:error.message})}return;
-  }
-  if(!['observed','predicted'].includes(mode)||!product)return;
-  if(product.type==='geojson'){
-   const own=feature.source==='up-data-'+clicked.id;
-   setSelected({...item,loading:false,metrics:own?{[clicked.id]:p[product.value_field||clicked.id]}:{}});return;
-  }
-  const compatible=samplingGroup(themes.filter(t=>datasetForMode(t,year,mode)),clicked,year);
-  if(!compatible.length){setSelected({...item,loading:false,reason:'No scientific sampling source is connected for this product.'});return}
-  const responses=await Promise.allSettled(compatible.map(t=>api('geo/sample?'+new URLSearchParams({city,theme:t.id,year,lon:lngLat.lng,lat:lngLat.lat}),{signal:controller.signal})));
-  if(controller.signal.aborted)return;
-  const metrics={};let reason='';responses.forEach((r,i)=>{metrics[compatible[i].id]=r.status==='fulfilled'?r.value.value:null;if(r.status==='rejected')reason=r.reason.message});
-  setSelected({...item,loading:false,metrics,reason});
- },[themes,theme,year,mode,city,place,onSampleSelect,demoDataset,committedLab,selectionKey]);
+ useEffect(()=>{const t=setTimeout(()=>setCommittedLab(lab),300);return()=>clearTimeout(t)},[lab]);
+
+ // Report state to the application header.
+ const status=mode==='lab'?'synthetic':mode==='predicted'?(modelDataset?'predicted':'unavailable'):mode==='observed'?(obsDataset?.status||'unavailable'):'context';
+ useEffect(()=>{onViewChange?.({placeId:place.id,mode,status,acquiredAt:mode==='observed'?obsDataset?.acquired_at:null,basemap,is3d:view3d.enabled})},[place.id,mode,status,obsDataset?.acquired_at,basemap,view3d.enabled,onViewChange]);
+
+ // Municipal boundary.
+ useEffect(()=>{if(!supported){setBoundary(null);return}const c=new AbortController();api('geo/boundary?city='+city,{signal:c.signal}).then(setBoundary).catch(e=>{if(e.name!=='AbortError')notify('Boundary: '+e.message)});return()=>c.abort()},[city,supported,notify]);
+
+ // Explorer viewport statistics (debounced on camera changes).
+ const bbox=useMemo(()=>{if(!map)return null;const b=map.getBounds();return [b.getWest(),b.getSouth(),b.getEast(),b.getNorth()].map(v=>v.toFixed(5)).join(',')},[map,camera]);
  useEffect(()=>{
-  setDemoError('');
-  if(mode!=='demo'||!supportedDemo)return;
-  const controller=new AbortController();
-  const years=[...new Set([year,...(comparison?[beforeYear]:[])])];
-  Promise.all(years.map(async y=>[demoKey(y),await api('geo/lab/metadata?'+new URLSearchParams({city,year:y,theme:theme.id,...committedLab}),{signal:controller.signal})])).then(records=>{if(!controller.signal.aborted)setDemoRecords(Object.fromEntries(records))}).catch(error=>{if(!controller.signal.aborted)setDemoError(error.message)});
-  return()=>controller.abort();
- },[mode,city,year,beforeYear,comparison,theme.id,supportedDemo,labQuery]);
+  if(mode!=='explorer'||!supported||!bbox)return;
+  const c=new AbortController();const t=setTimeout(()=>api('geo/stats?'+new URLSearchParams({city,bbox}),{signal:c.signal}).then(s=>{setStats(s);setStatsError('')}).catch(e=>{if(e.name!=='AbortError')setStatsError(e.message)}),350);
+  return()=>{clearTimeout(t);c.abort()};
+ },[mode,city,bbox,supported]);
+
+ // Observation statistics + hotspot analysis.
  useEffect(()=>{
-  setSourceAnalysis(null);setAnalysisError('');
-  if(!['observed','predicted'].includes(mode)||!dataset?.sampleable)return;
-  const controller=new AbortController();
-  api('geo/analysis/'+theme.id+'/'+year+'?'+new URLSearchParams({city,mode}),{signal:controller.signal}).then(result=>{if(!controller.signal.aborted)setSourceAnalysis({key:analysisKey,dataset,data:result})}).catch(error=>{if(!controller.signal.aborted)setAnalysisError({key:analysisKey,dataset,message:error.message})});
-  return()=>controller.abort();
- },[city,mode,year,theme.id,dataset]);
- function locate(){
-  if(!navigator.geolocation){setStatus('Geolocation is unavailable in this browser.');return}
-  navigator.geolocation.getCurrentPosition(position=>map.current?.flyTo({center:[position.coords.longitude,position.coords.latitude],zoom:14,duration:700}),error=>setStatus('Location unavailable: '+error.message),{timeout:10000,maximumAge:60000});
+  setAnalysis(null);setAnalysisError('');
+  if(mode!=='observed'||!obsDataset||obsDataset.legend)return;
+  const c=new AbortController();
+  api(`geo/analysis/${obsTheme}/${year}?`+new URLSearchParams({city,mode:'observed'}),{signal:c.signal}).then(setAnalysis).catch(e=>{if(e.name!=='AbortError')setAnalysisError(e.message)});
+  return()=>c.abort();
+ },[mode,obsTheme,year,city,obsDataset]);
+ useEffect(()=>{
+  setHotspotData(null);setHotspotError('');
+  if(mode!=='observed'||obsTheme!=='lst'||!hotspot.enabled||!obsDataset)return;
+  const c=new AbortController();
+  api(`geo/analysis/lst/${year}?`+new URLSearchParams({city,mode:'observed',clusters:true,method:hotspot.method,radius_m:hotspot.radius,z:hotspot.z}),{signal:c.signal}).then(setHotspotData).catch(e=>{if(e.name!=='AbortError')setHotspotError(e.message)});
+  return()=>c.abort();
+ },[mode,obsTheme,year,city,hotspot,obsDataset]);
+
+ // Timeline playback through acquisitions.
+ useEffect(()=>{if(!playing||obsPeriods.length<2)return;const id=setInterval(()=>setObsYear(y=>{const i=obsPeriods.findIndex(p=>p.year===(y??year));return obsPeriods[(i+1)%obsPeriods.length].year}),2200);return()=>clearInterval(id)},[playing,obsPeriods,year]);
+
+ // Model registry (Predictive Analysis).
+ const loadModel=useCallback(signal=>api('models/lst?city='+city,{signal}).then(m=>{setModel(m);setModelError('');return m}).catch(e=>{if(e.name!=='AbortError')setModelError(e.message)}),[city]);
+ useEffect(()=>{if(mode!=='predicted'||!supported)return;const c=new AbortController();loadModel(c.signal);return()=>c.abort()},[mode,supported,loadModel]);
+ useEffect(()=>{
+  if(model?.job?.status!=='running')return;
+  const id=setInterval(async()=>{const m=await loadModel();if(m?.job?.status!=='running'){clearInterval(id);setTraining(false);onRefreshCatalog?.()}},2500);
+  return()=>clearInterval(id);
+ },[model?.job?.status,loadModel,onRefreshCatalog]);
+ async function train(){setTraining(true);setModelError('');try{await api('models/lst/train?city='+city,{method:'POST'});await loadModel()}catch(e){setModelError(e.message);setTraining(false)}}
+
+ // Synthetic laboratory.
+ useEffect(()=>{
+  setLabError('');if(mode!=='lab'||!supported)return;
+  const c=new AbortController();
+  api('geo/lab/metadata?'+new URLSearchParams({city,year:labYear,theme:labTheme,...committedLab}),{signal:c.signal}).then(m=>setLabMeta({...m,theme:labTheme})).catch(e=>{if(e.name!=='AbortError')setLabError(e.message)});
+  return()=>c.abort();
+ },[mode,city,labYear,labTheme,committedLab,supported]);
+ useEffect(()=>{
+  setLabClusterData(null);if(mode!=='lab'||!labClusters||!supported)return;
+  const c=new AbortController();
+  api('geo/lab/clusters?'+new URLSearchParams({city,year:labYear,...committedLab}),{signal:c.signal}).then(setLabClusterData).catch(e=>{if(e.name!=='AbortError')setLabError(e.message)});
+  return()=>c.abort();
+ },[mode,city,labYear,committedLab,labClusters,supported]);
+
+ // What the map draws in each mode.
+ const rasters=useMemo(()=>{
+  if(mode==='observed'&&obsDataset?.tiles)return [{id:'obs',tiles:obsDataset.tiles,bounds:obsDataset.bounds,opacity:display.opacity,smooth:display.smooth&&!obsDataset.legend,attribution:obsDataset.attribution,maxzoom:obsTheme==='s2_ndvi'||obsTheme==='landcover'?16:15}];
+  if(mode==='predicted'&&modelDataset?.tiles)return [{id:'model',tiles:modelDataset.tiles,bounds:modelDataset.bounds,opacity:modelDisplay.opacity,attribution:'Model estimate (UrbanPulse)',maxzoom:15}];
+  if(mode==='lab'&&labMeta)return [{id:'lab',tiles:['/api/geo/lab/tiles/'+labTheme+'/'+labYear+'/{z}/{x}/{y}.png?'+new URLSearchParams({city,...committedLab})],bounds:labMeta.bounds,opacity:.82,attribution:'Synthetic laboratory · not observations',maxzoom:17}];
+  return [];
+ },[mode,obsDataset,obsTheme,display,modelDataset,modelDisplay,labMeta,labTheme,labYear,committedLab,city]);
+ const beforePeriods=obsPeriods.filter(p=>p.year!==year);
+ const beforeYear=beforePeriods.some(p=>p.year===compare.year)?compare.year:beforePeriods[0]?.year;
+ const beforeDataset=obsPeriods.find(p=>p.year===beforeYear)?.dataset;
+ const comparing=mode==='observed'&&compare.enabled&&!!beforeDataset;
+ const shared=comparing&&!obsDataset?.legend?[Math.min(obsDataset.range[0],beforeDataset.range[0]),Math.max(obsDataset.range[1],beforeDataset.range[1])]:null;
+ const withRange=(tiles,range)=>range?tiles.map(t=>t+(t.includes('?')?'&':'?')+`display_min=${range[0]}&display_max=${range[1]}`):tiles;
+ const shownRasters=comparing?rasters.map(r=>({...r,tiles:withRange(r.tiles,shared)})):rasters;
+ const beforeRasters=comparing?[{id:'obs',tiles:withRange(beforeDataset.tiles,shared),bounds:beforeDataset.bounds,opacity:display.opacity,smooth:display.smooth,attribution:beforeDataset.attribution}]:[];
+ // Clusters belong to one acquisition, so they are hidden while two dates are swiped.
+ const hotspots=mode==='observed'&&hotspot.enabled&&!comparing?hotspotData:mode==='lab'&&labClusters?labClusterData:null;
+
+ // Camera / 3D.
+ const previous3d=useRef(view3d.enabled);
+ useEffect(()=>{if(!map||previous3d.current===view3d.enabled)return;previous3d.current=view3d.enabled;map.easeTo({pitch:view3d.enabled?58:0,bearing:view3d.enabled?-18:0,duration:900})},[map,view3d.enabled]);
+ const fitCity=useCallback(()=>{const b=boundsOf(boundary);if(map&&b)map.fitBounds(b,{padding:60,pitch:view3d.enabled?58:0,bearing:view3d.enabled?-18:0,duration:1000});else map?.flyTo({...cameraFor(place,city),duration:900})},[map,boundary,view3d.enabled,place,city]);
+ const fitted=useRef(false);
+ useEffect(()=>{if(map&&boundary&&!fitted.current&&!initialState?.camera){fitted.current=true;const b=boundsOf(boundary);if(b)map.fitBounds(b,{padding:50,duration:0,pitch:view3d.enabled?58:0})}},[map,boundary]);
+ const onMove=useCallback(m=>{const c=m.getCenter();setCamera({center:[c.lng,c.lat],zoom:m.getZoom(),pitch:m.getPitch(),bearing:m.getBearing()})},[]);
+
+ function switchMode(next){setMode(next);setSelection(null);setTool('identify');setMeasurement([]);setCompare(c=>({...c,enabled:false}));setPlaying(false);inspectRequest.current?.abort()}
+
+ // Inspection.
+ const inspect=useCallback(async({features,lngLat})=>{
+  inspectRequest.current?.abort();const controller=new AbortController();inspectRequest.current=controller;const signal=controller.signal;
+  const lon=lngLat.lng,lat=lngLat.lat;
+  const hot=features.find(f=>f.source==='up-hotspots');
+  const rank={building:0,poi:1,road:2,waterway:3,landcover:4,boundary:5};
+  const osm=features.filter(f=>f.source==='up-osm'&&f.properties?.id).sort((a,b)=>(rank[a.sourceLayer]??9)-(rank[b.sourceLayer]??9))[0];
+  const base={lngLat,loading:true,title:mode==='explorer'?'Feature inspection':mode==='observed'?'Pixel inspection':mode==='predicted'?'Model inspection':'Synthetic cell',selectedId:osm?.properties?.id};
+  setSelection(base);
+  const tasks=[];
+  if(supported)tasks.push(api('geo/terrain/sample?'+new URLSearchParams({lon,lat}),{signal}).then(r=>({elevation:r.elevation_m})).catch(()=>({})));
+  if(hot)tasks.push(Promise.resolve({hotspot:hot.properties,title:'Cluster inspection'}));
+  if(osm&&(mode==='explorer'||!hot))tasks.push(api('geo/feature?'+new URLSearchParams({city,id:osm.properties.id}),{signal}).then(f=>({feature:f})).catch(e=>({error:e.message})));
+  if(mode==='observed'&&supported){
+   const wanted=PRODUCT_GROUPS.flatMap(g=>g.themes).map(id=>{const ps=periodsOf(themeById[id]);const p=ps.find(x=>x.year===year)||ps.at(-1);return p&&{id,year:p.year,dataset:p.dataset}}).filter(Boolean);
+   tasks.push(Promise.all(wanted.map(w=>api('geo/sample?'+new URLSearchParams({city,theme:w.id,year:w.year,lon,lat}),{signal}).then(r=>({...w,r})).catch(e=>({...w,error:e.message})))).then(list=>({pixels:list.map(({id,year:y,dataset,r,error})=>({id,label:themeById[id]?.label||id,date:dateLabel(dataset),
+    value:error?'error':r.value==null?(r.reason||'no data'):id==='lst'?fmt(kelvinToC(r.value),1,'°C'):id==='landcover'?(r.class_label||r.value):id==='population'?`${fmt(r.value,0,'people/km²')} · ${fmt(r.people_in_cell,1)} people in cell`:fmt(r.value,3)}))})));
+  }
+  if(mode==='predicted'&&model?.trained){
+   tasks.push(api('models/lst/sample?'+new URLSearchParams({city,lon,lat}),{signal}).then(r=>({prediction:r})).catch(e=>({error:e.message})));
+   tasks.push(api('models/lst/explain?'+new URLSearchParams({city,lon,lat}),{signal}).then(r=>({explanation:r})).catch(e=>({error:e.message})));
+  }
+  if(mode==='lab'&&supported){
+   tasks.push(Promise.all(LAB_THEMES.map(([id,label])=>api('geo/lab/sample?'+new URLSearchParams({city,theme:id,year:labYear,...committedLab,lon,lat}),{signal}).then(r=>({id,label,date:'synthetic '+labYear,value:r.value==null?r.reason:fmt(r.value,2,r.unit)})))).then(pixels=>({pixels})));
+  }
+  const parts=await Promise.all(tasks);
+  if(signal.aborted)return;
+  setSelection(Object.assign({...base,loading:false},...parts));
+ },[mode,city,supported,themeById,year,model?.trained,labYear,committedLab]);
+
+ async function search(query){
+  setSearchError('');setResults([]);
+  if(query.trim().length<2){setSearchError('Type at least two characters.');return}
+  try{const r=await api('geo/search?'+new URLSearchParams({city,q:query}));setResults(r);if(!r.length)setSearchError('No named feature matches in the local OSM snapshot.')}catch(e){setSearchError(e.message)}
  }
- const ready=useCallback(m=>{map.current=m;setMapInstance(m)},[]);
- async function search(event){event.preventDefault();setSearchError('');const coordinate=validCoordinateQuery(query);if(coordinate){map.current?.flyTo({center:coordinate,zoom:15,duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:900});setResults([]);return}if(!place.study_area_id){setSearchError('Use the city search in the header, or enter longitude, latitude.');return}try{const data=await api('geo/search?'+new URLSearchParams({city:place.study_area_id,q:query}));setResults(data);if(!data.length)setSearchError('No named feature in the local snapshot. Try the city search above.')}catch(e){setSearchError(e.message)}}
- function switchMode(next){
-  settingsByMode.current[mode]={layerSettings,layer};
-  const remembered=settingsByMode.current[next];
-  setLayerSettings(remembered?.layerSettings||Object.fromEntries(FALLBACK_THEMES.map(t=>[t.id,{visible:t.id==='lst',opacity:.72}])));
-  setLayer(remembered?.layer??(next==='predicted'?Math.max(0,themes.findIndex(t=>t.id==='predictions')):0));
-  sampleRequest.current?.abort();setSelected(null);setClusters(false);setComparison(false);setPlaying(false);setMeasurement([]);setTool('identify');setMode(next);
+ function goToResult(r){
+  const [w,s,e,n]=r.bbox;
+  if(e-w>1e-5||n-s>1e-5)map?.fitBounds([[w,s],[e,n]],{padding:120,maxZoom:17.5,duration:900});else map?.flyTo({center:r.center,zoom:17,duration:900});
+  setResults([]);inspect({features:[{source:'up-osm',properties:{id:r.id}}],lngLat:{lng:r.center[0],lat:r.center[1]}});
  }
- function setLayerOption(id,patch){setLayerSettings(old=>({...old,[id]:{visible:false,opacity:.72,...old[id],...patch}}))}
- function activate(index){setClusters(false);if(mode==='context')switchMode(themes[index].id==='predictions'?'predicted':'observed');setLayer(index);setLayerOption(themes[index].id,{visible:true})}
- const onMeasure=useCallback(point=>setMeasurement(v=>[...v,point]),[]);
- const shared={labQuery,committedLab,clusters,tool,measurement,onMeasure,city,place,basemap,context,visibility,contextOpacity,mode,theme,catalog,weights,is3d,layerSettings,selectedId:currentSelection?.id,comparisonTheme:comparison?theme.id:null,comparisonRange,initialCamera:initialCamera.current};
- const geographicCount=context.features.length;
- return <section ref={host} className="gis-workspace" aria-label="Environmental intelligence atlas">
-  <div className="gis-command">
-   <div className="gis-tool-group"><button className={managerOpen?'selected':''} aria-label="Toggle map layer panel" aria-expanded={managerOpen} onClick={()=>setManagerOpen(!managerOpen)}><Layers size={15}/>Layers<ChevronDown size={12}/></button>
-    <select aria-label="Map data workspace" value={mode} onChange={e=>switchMode(e.target.value)}><option value="context">Geographic explorer</option><option value="observed">Real observations</option><option value="predicted">Predictive analysis</option><option value="demo" disabled={!catalog?.demo_years?.length}>Synthetic laboratory</option></select>
-    {mode!=='context'&&<select className="dataset-selector" aria-label={mode==='predicted'?'Prediction period':'Dataset and acquisition date'} value={periods.includes(year)?year:''} onChange={e=>setYear(+e.target.value)}>{!periods.length&&<option value="">No validated dataset</option>}{periods.map(y=><option key={y} value={y}>{mode==='demo'?`Synthetic · ${y}`:periodLabel(datasetForMode(theme,y,mode))+' · '+datasetForMode(theme,y,mode)?.origin}</option>)}</select>}
-   </div>
-   <div className="gis-tool-group"><select aria-label="Basemap" value={basemap} onChange={e=>setBasemap(e.target.value)}><option value="light">Light basemap</option><option value="dark">Dark basemap</option><option value="satellite" disabled={!catalog?.satellite?.tiles||!catalog?.satellite?.attribution}>Satellite</option><option value="terrain" disabled={!catalog?.terrain?.url}>Terrain</option></select>
-    <button aria-pressed={is3d} aria-label="Toggle 3D perspective" onClick={()=>setIs3d(!is3d)}><Box size={14}/>{is3d?'3D':'2D'}</button>
-    <button aria-label="Use my location" title="Use my location" onClick={locate}><Compass size={15}/></button>
-    <button aria-label="Reset map camera" title="Reset camera" onClick={()=>map.current?.flyTo({...cameraFor(place,city),pitch:is3d?48:0,bearing:0,duration:700})}><LocateFixed size={15}/></button>
-    <button aria-label={mode==='context'?'Export geographic context':'Export layer metadata'} title={mode==='context'?'Export loaded GeoJSON':'Export metadata and provenance'} disabled={mode==='context'?!context.features.length:!shownDataset} onClick={()=>downloadJSON(mode==='context'?context:{...shownDataset,city,layer:theme.id},mode==='context'?'urbanpulse-context.geojson':'urbanpulse-layer-metadata.json')}><Download size={15}/></button>
-    <button aria-label="Fullscreen map" title="Fullscreen" onClick={()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else host.current?.requestFullscreen?.().catch(()=>setStatus('Fullscreen is unavailable in this browser.'))}}><Maximize2 size={15}/></button>
-   </div>
+ function exportPng(){
+  try{
+   const source=map.getCanvas(),canvas=document.createElement('canvas');canvas.width=source.width;canvas.height=source.height+64;
+   const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,64);ctx.drawImage(source,0,64);
+   const m=MODES.find(x=>x.id===mode);const label=mode==='lab'?SYNTHETIC_NOTICE:m.title+' · '+(mode==='observed'?(themeById[obsTheme]?.label+' · '+dateLabel(obsDataset)):mode==='predicted'?(modelDataset?.origin||'no model'):'OpenStreetMap snapshot');
+   ctx.fillStyle='#1d2a33';ctx.font='600 15px sans-serif';ctx.fillText(place.name+' — '+label,14,26,canvas.width-28);
+   ctx.font='11px sans-serif';ctx.fillStyle='#55626b';ctx.fillText((mode==='observed'?obsDataset?.attribution:mode==='predicted'?'Model estimate; not an observation':'© OpenStreetMap contributors')+' · Basemap © CARTO / OpenStreetMap',14,48,canvas.width-28);
+   const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download=`urbanpulse-${city}-${mode}.png`;a.click();
+  }catch(e){notify('Map export failed: '+e.message)}
+ }
+
+ const modeInfo=MODES.find(m=>m.id===mode);
+ const legendTheme=mode==='observed'?themeById[obsTheme]:themeById[modelLayer];
+ const legendDataset=mode==='observed'?(shared?{...obsDataset,range:shared,display_range_method:'Shared scale of the compared acquisitions'}:obsDataset):modelDataset;
+ const terrainAvailable=catalog?.terrain?.status==='available';
+ const satellite=catalog?.satellite;
+
+ return <section ref={host} className={'atlas mode-'+mode} aria-label="UrbanPulse environmental atlas">
+  <nav className="atlas-modes" aria-label="Map modes">
+   {MODES.map(m=>{const Icon=MODE_ICONS[m.id];return <button key={m.id} className={mode===m.id?'active':''} aria-pressed={mode===m.id} disabled={!supported&&m.id!=='explorer'} onClick={()=>switchMode(m.id)}><Icon size={15}/><span>{m.title}</span></button>})}
+   <div className="atlas-basemap"><select aria-label="Basemap" value={basemap} onChange={e=>setBasemap(e.target.value)}>{Object.entries(BASEMAPS).map(([id,b])=><option key={id} value={id} disabled={id==='satellite'&&!satellite?.tiles}>{b.label} basemap</option>)}</select></div>
+  </nav>
+  <div className="atlas-stage">
+   <MapErrorBoundary><AtlasMap city={supported?city:null} camera={initialCamera.current} basemap={basemap} satellite={satellite} terrain={catalog?.terrain} view3d={view3d} mode={mode}
+    osmVisibility={osmVisibility} boundary={boundary} dimOutside={dimOutside&&mode!=='lab'} rasters={shownRasters} hotspots={hotspots} selectedId={selection?.selectedId}
+    measurement={measurement} tool={tool} onReady={setMap} onMove={onMove} onInspect={inspect} onPointer={setPointer} onMeasure={p=>setMeasurement(v=>[...v,p])} onError={notify}/></MapErrorBoundary>
+   {comparing&&map&&<div className="atlas-before" style={{clipPath:`inset(0 ${100-compare.split}% 0 0)`}}>
+    <AtlasMap city={city} camera={initialCamera.current} basemap={basemap} satellite={satellite} terrain={catalog?.terrain} view3d={view3d} mode={mode} osmVisibility={osmVisibility} boundary={boundary} dimOutside={dimOutside} rasters={beforeRasters} referenceMap={map} interactive={false} onError={notify}/>
+   </div>}
+   {comparing&&<><div className="atlas-split" style={{left:compare.split+'%'}}><ArrowLeftRight size={14}/></div>
+    <span className="atlas-compare-label before">{dateLabel(beforeDataset)}<small>{beforeDataset.satellite||beforeDataset.origin}</small></span><span className="atlas-compare-label after">{dateLabel(obsDataset)}<small>{obsDataset.satellite||obsDataset.origin}</small></span></>}
+
+   <aside className="atlas-panel" aria-label={modeInfo.title}>
+    <header><div><strong>{modeInfo.title}</strong><DataBadge status={status}/></div><p>{modeInfo.purpose}</p></header>
+    {!supported?<div className="atlas-panel-body"><div className="atlas-unavailable"><strong>No local datasets for {place.name}</strong><span>Only the external basemap is available here. Genuine OSM, Landsat, Sentinel-2, DEM and population data have been acquired for Meknes and Fes.</span></div></div>:
+     mode==='explorer'?<ExplorerPanel catalog={catalog} boundary={boundary} visibility={osmVisibility} setVisibility={setOsmVisibility} stats={stats} statsError={statsError} onSearch={search} results={results} onResult={goToResult} searchError={searchError} dimOutside={dimOutside} setDimOutside={setDimOutside}/>:
+     mode==='observed'?<ObservationPanel themes={themes} themeId={obsTheme} setThemeId={id=>{setObsTheme(id);setObsYear(null);setCompare(c=>({...c,enabled:false}));setSelection(null)}} year={year} setYear={setObsYear} dataset={obsDataset} analysis={analysis} analysisError={analysisError} display={display} setDisplay={setDisplay} hotspot={hotspot} setHotspot={setHotspot} hotspotData={hotspotData} hotspotError={hotspotError}/>:
+     mode==='predicted'?<PredictionPanel model={model} modelError={modelError} onTrain={train} training={training} layerId={modelLayer} setLayerId={setModelLayer} display={modelDisplay} setDisplay={setModelDisplay} themes={themes}/>:
+     <LabPanel lab={lab} setLab={setLab} themeId={labTheme} setThemeId={setLabTheme} year={labYear} setYear={setLabYear} clusters={labClusters} setClusters={setLabClusters} metadata={labMeta} error={labError}/>}
+   </aside>
+
+   <Inspector selection={selection} mode={mode} onClose={()=>{inspectRequest.current?.abort();setSelection(null)}}/>
+   <ViewControls map={map} view3d={view3d} setView3d={setView3d} terrainAvailable={terrainAvailable} camera={camera} onReset={fitCity} showCard={!selection} onFullscreen={()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else host.current?.requestFullscreen?.().catch(()=>notify('Fullscreen is unavailable in this browser.'))}}/>
+   <ToolBar tool={tool} setTool={t=>{setTool(t);setMeasurement([])}} measurementText={measurementSummary(measurement,tool)} onClear={()=>setMeasurement([])} onExport={exportPng} legend={legend} setLegend={setLegend}/>
+   {legend&&!selection&&<AtlasLegend mode={mode} theme={legendTheme} dataset={legendDataset} labMetadata={labMeta} view3d={view3d}/>}
+   {mode==='lab'&&<div className="atlas-synthetic-banner">{SYNTHETIC_NOTICE} · {labYear}</div>}
+   {mode==='predicted'&&modelDataset&&<div className="atlas-model-banner">MODEL ESTIMATE — {modelDataset.prediction_period} · not an observation</div>}
+   {mode==='observed'&&!obsDataset&&supported&&<div className="atlas-floating-note"><Info size={14}/>No validated acquisition for this product.</div>}
+   {view3d.enabled&&view3d.terrain&&!terrainAvailable&&<div className="atlas-floating-note"><Info size={14}/>Terrain elevation unavailable — showing the flat map.</div>}
+   {notices.length>0&&<MapNotice error={{message:notices.at(-1)}} additional={notices.slice(0,-1).map(message=>({message}))} onDismiss={()=>setNotices([])}/>}
   </div>
-  <ModeControls {...{mode,lab,setLab,themes,layer,activate,clusters,setClusters,catalog}} dataset={shownDataset} statistics={mode==='demo'?demoDataset?.statistics:activeAnalysis?.statistics} analysisError={analysisError?.key===analysisKey&&analysisError.dataset===dataset?analysisError.message:''} analysisUnit={activeAnalysis?.unit||demoDataset?.unit}/>
-  <div className="gis-map-tools" aria-label="Map analysis tools"><label>Tool <select aria-label="Map tool" value={tool} onChange={e=>{setTool(e.target.value);setMeasurement([]);setSelected(null)}}><option value="identify">Identify</option><option value="distance">Distance</option><option value="area">Area</option></select></label>{tool!=='identify'&&<><span>Click vertices · {measurementSummary(measurement,tool)}</span><button onClick={()=>setMeasurement([])}>Clear measurement</button></>}<button aria-pressed={legendVisible} onClick={()=>setLegendVisible(!legendVisible)}>Legend</button><button onClick={()=>{try{
-    const source=map.current.getCanvas(),canvas=document.createElement('canvas');canvas.width=source.width;canvas.height=source.height;const ctx=canvas.getContext('2d');ctx.drawImage(source,0,0);
-    const label=mode==='demo'?'SYNTHETIC DEMONSTRATION — NOT SATELLITE OBSERVATIONS':MODES[mode].title+' · '+(shownDataset?.origin||'No environmental dataset');
-    ctx.fillStyle='#fffffff0';ctx.fillRect(0,0,canvas.width,70);ctx.fillStyle='#244454';ctx.font='13px sans-serif';ctx.fillText(label,12,22,canvas.width-24);ctx.fillText(place.name+' · '+(shownDataset?.acquired_at||shownDataset?.prediction_period||(mode==='demo'?'Laboratory '+year:'')),12,43,canvas.width-24);
-    ctx.font='10px sans-serif';ctx.fillText(['light','dark'].includes(basemap)?'Basemap © OpenStreetMap contributors · © CARTO':(catalog?.satellite?.attribution||catalog?.terrain?.attribution||'Configured basemap'),12,60,canvas.width-24);
-    const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download='urbanpulse-map.png';a.click();
-   }catch(e){setStatus('Map image export failed: '+e.message)}}}>Export map PNG</button></div>
-  <div className={'gis-stage '+(managerOpen?'has-layer-panel ':'')+((contextError||status||demoError)?'has-notice':'')}>
-   <MapCanvas {...shared} year={year} onReady={ready} onMove={loadContext} onInspect={inspect} onStatus={setStatus} onPointer={onPointer}/>
-   {comparison&&mapInstance&&<div className="gis-before" style={{clipPath:`inset(0 ${100-split}% 0 0)`}}><MapCanvas {...shared} year={beforeYear} referenceMap={mapInstance}/></div>}
-   <div className="map-caption"><DataBadge status={activeStatus}/><strong>{place.name}</strong><span>{mode==='demo'?'Controlled simulation':mode==='predicted'?'Model output':mode==='observed'?'Acquired products':'Geographic exploration'}</span></div>
-   {managerOpen&&<MapLayerPanel {...{themes,layer,year,mode,catalog,layerSettings,setLayerOption,activate,visibility,setVisibility,contextOpacity,setContextOpacity,context,query,setQuery,search,results,searchError}} syntheticDataset={demoDataset} onClose={()=>setManagerOpen(false)} onResult={r=>{map.current?.flyTo({center:r.center,zoom:16,duration:700});setResults([])}}/>}
-   {currentSelection&&!managerOpen&&<MapInspector {...{mode,context,themes,year}} selected={currentSelection} onClose={()=>{sampleRequest.current?.abort();setSelected(null)}}/>}
-   {!managerOpen&&['observed','predicted'].includes(mode)&&!dataset&&<div className="map-availability"><Info size={15}/><div><strong>{mode==='predicted'?'No validated prediction':'No observation'} for this layer</strong><span>{place.name} · {theme.label}. {mode==='predicted'?'A trained and validated model with valid inputs is required.':'A sourced acquisition or derived product is required.'}</span></div><button onClick={()=>setManagerOpen(true)}>Sources</button></div>}
-   {mode==='demo'&&<div className="map-synthetic-label">SYNTHETIC DEMONSTRATION — NOT SATELLITE OBSERVATIONS · {year}</div>}
-   {legendVisible&&!currentSelection&&!managerOpen&&mode!=='context'&&legendDataset&&<div className="gis-legend"><MapLegend theme={theme} dataset={legendDataset} synthetic={mode==='demo'}/></div>}
-   {!managerOpen&&mode==='predicted'&&dataset&&<div className="map-model-note"><strong>Prediction · {dataset.model_id||dataset.model_version}</strong><span>{dataset.prediction_period||periodLabel(dataset)} · {dataset.method}</span></div>}
-   {comparison&&<><div className="gis-split-line" style={{left:split+'%'}}><ArrowLeftRight size={15}/></div><span className="gis-compare-label before">{mode==='demo'?'Synthetic '+beforeYear:periodLabel(beforeDataset)}<small>{mode==='demo'?'Controlled simulation':beforeDataset?.origin}</small></span><span className="gis-compare-label after">{mode==='demo'?'Synthetic '+year:periodLabel(dataset)}<small>Shared display scale · {mode==='demo'?'simulation':dataset?.status}</small></span></>}
-   {(contextError||status||demoError)&&<MapNotice error={contextError||{message:status||demoError}} additional={(contextError?[status,demoError]:status?[demoError]:[]).filter(Boolean).map(message=>({message}))} onRetry={contextError?()=>{contextLoader.reset();if(map.current)loadContext(map.current)}:undefined} onDismiss={()=>{setContextError(null);setStatus('');setDemoError('')}}/>}
+
+  {mode==='observed'&&obsPeriods.length>0&&<div className="atlas-timeline">
+   <span className="atlas-timeline-label">ACQUISITIONS</span>
+   <button aria-label={playing?'Pause':'Play acquisitions'} disabled={obsPeriods.length<2} onClick={()=>setPlaying(!playing)}>{playing?<Pause size={13}/>:<Play size={13}/>}</button>
+   <div className="atlas-periods">{obsPeriods.map(p=><button key={p.year} className={p.year===year?'current':''} onClick={()=>{setObsYear(p.year);setPlaying(false)}}>{dateLabel(p.dataset)}<small>{p.dataset.satellite?.replace('LANDSAT_','Landsat ')||p.dataset.origin?.split(' ')[0]}</small></button>)}</div>
+   <button className={comparing?'on':''} disabled={beforePeriods.length===0} onClick={()=>{setCompare(c=>({...c,enabled:!c.enabled}));setPlaying(false)}}><ArrowLeftRight size={13}/>Compare</button>
+   {comparing&&<><select aria-label="Before acquisition" value={beforeYear} onChange={e=>setCompare(c=>({...c,year:+e.target.value}))}>{beforePeriods.map(p=><option key={p.year} value={p.year}>{dateLabel(p.dataset)}</option>)}</select>
+    <input aria-label="Swipe position" type="range" min="5" max="95" value={compare.split} onChange={e=>setCompare(c=>({...c,split:+e.target.value}))}/></>}
+  </div>}
+  <div className="atlas-statusbar">
+   <span>{pointer?`${pointer.lat.toFixed(5)}, ${pointer.lng.toFixed(5)}`:'—'} · EPSG:4326{pointer?.elevation!=null?` · ${Math.round(pointer.elevation)} m (DEM)`:''}</span>
+   <span>z {camera.zoom?.toFixed(1)} · pitch {Math.round(camera.pitch||0)}° · bearing {Math.round(camera.bearing||0)}°{view3d.enabled&&view3d.terrain&&terrainAvailable?` · terrain ×${view3d.exaggeration}`:''}</span>
   </div>
-  <div className="gis-timebar"><div className="timebar-label"><span className="timeline-dot"/>{mode==='demo'?'LABORATORY YEARS':mode==='predicted'?'PREDICTION PERIODS':mode==='observed'?'ACQUISITION DATES':'GEOGRAPHIC EXPLORER'}</div>
-   {periods.length>0&&mode!=='context'?<><button className="time-play" aria-label={playing?'Pause acquisition playback':'Play acquisition periods'} onClick={()=>setPlaying(!playing)}>{playing?<Pause size={13}/>:<Play size={13}/>}</button><div className="gis-periods">{periods.map(y=><button key={y} className={year===y?'current':''} onClick={()=>{setYear(y);setPlaying(false)}}>{mode==='demo'?y:periodLabel(datasetForMode(theme,y,mode))}</button>)}</div><button className={comparison?'selected':''} disabled={!canCompare} title={canCompare?'Compare compatible products on a shared scale':'Two products with compatible status, units and grids are required'} onClick={()=>{setComparison(!comparison);setPlaying(false)}}><ArrowLeftRight size={14}/>Compare</button></>:<span className="no-periods">{mode==='context'?'Explore the basemap. Local features depend on a connected OSM snapshot.':'No validated periods available for this mode.'}</span>}
-  </div>
-  {comparison&&<div className="gis-comparison-controls"><label>Before<select aria-label="Before acquisition year" value={beforeYear} onChange={e=>setBeforeYear(+e.target.value)}>{compatiblePeriods.map(y=><option key={y} value={y}>{mode==='demo'?y:periodLabel(datasetForMode(theme,y,mode))}</option>)}</select></label><label>Swipe<input aria-label="Before after comparison divider" type="range" min="5" max="95" value={split} onChange={e=>setSplit(+e.target.value)}/></label><span>Synchronized cameras · shared scale</span></div>}
-  <div className="gis-statusbar"><span>{busy?'Loading viewport…':geographicCount?geographicCount.toLocaleString()+' local OSM features':'External basemap · local OSM '+(place.study_area_id?'unavailable':'not registered')}{context.metadata?.truncated?' · zoom for detail':''}</span><span>{pointer.map(v=>v.toFixed(4)).join(', ')} · EPSG:4326</span></div>
  </section>;
 }

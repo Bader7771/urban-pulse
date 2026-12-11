@@ -35,7 +35,7 @@ def test_registered_routes_and_runtime_identity():
 @pytest.mark.parametrize('city',['meknes','fes'])
 def test_exact_missing_data_contract(empty_data,city):
     catalog=client.get('/api/geo/catalog',params={'city':city})
-    assert catalog.status_code==200 and len(catalog.json()['layers'])==8
+    assert catalog.status_code==200 and len(catalog.json()['layers'])==len(geo.THEMES)
     response=client.get('/api/geo/context',params={'city':city,'bbox':'-5.6,33.8,-4.9,34.2','zoom':13.2,'limit':2500})
     assert response.status_code==503
     assert response.json()['type']=='FeatureCollection'
@@ -142,7 +142,7 @@ def test_catalog_and_plain_context_http_contract_with_snapshot(empty_data,city,l
     catalog=client.get('/api/geo/catalog',params={'city':city})
     assert catalog.status_code==200 and catalog.headers['content-type'].startswith('application/json')
     assert catalog.json()['study_area']['study_area_id']==city
-    assert len(catalog.json()['layers'])==8
+    assert len(catalog.json()['layers'])==len(geo.THEMES)
     context=client.get('/api/geo/context',params={'city':city})
     assert context.status_code==200 and context.headers['content-type'].startswith('application/json')
     assert context.json()['type']=='FeatureCollection'

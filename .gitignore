@@ -46,3 +46,10 @@ coverage/
 Thumbs.db
 *.swp
 *.swo
+
+# Large reproducible data (rebuild with scripts/extract_osm_pbf.py, scripts/acquire_data.py and
+# POST /api/models/lst/train; see README "Data acquisition"). Manifests, reports and boundaries stay tracked.
+backend/data/raw/
+*.osm.pbf
+*.joblib
+backend/data/processed/*/context.geojson

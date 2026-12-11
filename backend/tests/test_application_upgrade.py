@@ -5,6 +5,7 @@ import pytest
 from fastapi import HTTPException
 from fastapi.testclient import TestClient
 from app.main import app
+from app import geography as geo
 from app import geocoding, geography
 from app.study_areas import study_areas
 from app.catalog_metadata import public_dataset
@@ -83,7 +84,7 @@ def test_custom_study_area_has_geography_but_no_implied_analytics(tmp_path,monke
     monkeypatch.setenv('STUDY_AREA_REGISTRY',str(path))
     result=client.get('/api/geo/catalog?city=rabat').json()
     assert result['study_area']['name']=='Rabat' and result['demo_years']==[]
-    assert len(result['layers'])==8
+    assert len(result['layers'])==len(geo.THEMES)
     assert client.get('/api/geo/context?city=rabat').json()['metadata']['status']=='unavailable'
     assert client.get('/api/models?city=rabat').status_code==404
 

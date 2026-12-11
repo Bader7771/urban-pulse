@@ -154,3 +154,7 @@ from .simulation import router as simulation_router
 app.include_router(simulation_router)
 from .spatial_analysis import router as spatial_analysis_router
 app.include_router(spatial_analysis_router)
+from .terrain import router as terrain_router
+app.include_router(terrain_router)
+from .prediction import router as prediction_router
+app.include_router(prediction_router)

@@ -1,0 +1,23 @@
+{
+  "kind": "dataset-rejection-audit",
+  "dataset": "WorldPop Global2 R2025A v1 constrained 100 m (2020, 2025), MAR",
+  "files": [
+    "raw/worldpop/mar_pop_2020_CN_100m_R2025A_v1.tif",
+    "raw/worldpop/mar_pop_2025_CN_100m_R2025A_v1.tif"
+  ],
+  "decision": "rejected for publication",
+  "checked_at": "2026-12-10",
+  "evidence": {
+    "meknes_municipality_total_2020": {
+      "R2025A": 62449,
+      "BSGM_2020_constrained": 540949
+    },
+    "fes_municipality_total_2020": {
+      "R2025A": 647186,
+      "BSGM_2020_constrained": 1178938
+    },
+    "reference": "Morocco RGPH 2014 census: Mekn\u00e8s commune \u2248 520k, F\u00e8s \u2248 1.11M (approximate public figures)"
+  },
+  "reason": "R2025A allocates ~12% of the expected population to Meknes municipality; processing was verified faithful (raw window sums agree), so the discrepancy is in the source product.",
+  "replacement": "WorldPop Global 2000-2020 constrained (BSGM) 2020"
+}

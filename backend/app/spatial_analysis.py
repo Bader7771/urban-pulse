@@ -45,10 +45,59 @@ def temperature_clusters(values,transform,crs,source,status):
             if counts[label]<9:continue
             window=objects[label-1]; cells=labels[window]==label
             from affine import Affine
-            geometry=polygons(cells,transform*Affine.translation(window[1].start,window[0].start),crs)
+            geometry=polygons(cells,transform@Affine.translation(window[1].start,window[0].start),crs)
             sample=values[window][cells];identifier=f'{kind}-{label}'
             features.append({'type':'Feature','id':identifier,'geometry':geometry,'properties':{'id':identifier,'kind':kind,'source':source,'status':status,'lst':float(sample.mean()),'minimum':float(sample.min()),'maximum':float(sample.max()),'deviation':float(sample.mean()-mean),'area_m2':area_m2(geometry),'cell_count':int(counts[label]),'method':METHOD,'unit':'°C'}})
     return {'type':'FeatureCollection','features':features,'metadata':{'status':status,'mean':mean,'std':std,'method':METHOD,'source':source}}
+
+
+GISTAR_METHOD=('Getis-Ord Gi* local statistic with binary distance-band weights (radius {radius:.0f} m, self included) over valid pixels; '
+               'hot/cold spots where |z| ≥ {z:.2f} (two-sided {confidence}% confidence, no multiple-testing correction); contiguous significant cells '
+               '(8-connected, minimum 9) form each cluster polygon.')
+
+
+def gi_star(values,pixel_size,radius_m=150.0):
+    """Gi* z-scores computed with convolutions; NaN cells are excluded from every sum."""
+    valid=np.isfinite(values);x=np.where(valid,values,0.0);n=int(valid.sum())
+    r=max(1,int(round(radius_m/pixel_size)))
+    yy,xx=np.mgrid[-r:r+1,-r:r+1];kernel=((yy**2+xx**2)<=r*r).astype(float)
+    sum_wx=ndimage.convolve(x,kernel,mode='constant',cval=0.0)
+    w=ndimage.convolve(valid.astype(float),kernel,mode='constant',cval=0.0)  # binary weights => sum w = sum w^2
+    mean=x[valid].mean();s=np.sqrt((x[valid]**2).mean()-mean**2)
+    with np.errstate(invalid='ignore',divide='ignore'):
+        z=(sum_wx-mean*w)/(s*np.sqrt((n*w-w**2)/(n-1)))
+    return np.where(valid,z,np.nan),r
+
+
+def gistar_clusters(values,transform,crs,source,status,radius_m=150.0,z_threshold=1.96):
+    pixel=abs(transform.a);z,r=gi_star(values,pixel,radius_m)
+    confidence={1.645:'90',1.96:'95',2.576:'99'}.get(round(z_threshold,3),f'|z|≥{z_threshold}')
+    method=GISTAR_METHOD.format(radius=r*pixel,z=z_threshold,confidence=confidence)
+    mean=float(np.nanmean(values));features=[]
+    for kind,mask in [('hotspot',z>=z_threshold),('coolspot',z<=-z_threshold)]:
+        labels,total=ndimage.label(mask,structure=np.ones((3,3)))
+        objects=ndimage.find_objects(labels);counts=np.bincount(labels.ravel())
+        for label in range(1,total+1):
+            if counts[label]<9:continue
+            window=objects[label-1];cells=labels[window]==label
+            from affine import Affine
+            geometry=polygons(cells,transform@Affine.translation(window[1].start,window[0].start),crs)
+            sample=values[window][cells];zs=z[window][cells];identifier=f'gi-{kind}-{label}'
+            features.append({'type':'Feature','id':identifier,'geometry':geometry,'properties':{'id':identifier,'kind':kind,'source':source,'status':status,
+                'lst':float(sample.mean()),'minimum':float(sample.min()),'maximum':float(sample.max()),'deviation':float(sample.mean()-mean),
+                'mean_z':float(zs.mean()),'max_abs_z':float(np.abs(zs).max()),'area_m2':area_m2(geometry),'cell_count':int(counts[label]),'method':method,'unit':'°C'}})
+    return {'type':'FeatureCollection','features':features,'metadata':{'status':status,'mean':mean,'std':float(np.nanstd(values)),'method':method,'source':source,
+            'algorithm':'getis-ord-gi-star','parameters':{'radius_m':r*pixel,'z_threshold':z_threshold,'min_cells':9,'connectivity':8}}}
+
+
+@lru_cache(maxsize=8)
+def gistar_analysis(path,mtime,band,radius_m,z_threshold,source,status):
+    import rasterio
+    with rasterio.open(path) as src:
+        if src.width*src.height>MAX_CELLS:raise HTTPException(413,'Source exceeds the interactive analysis limit')
+        values=src.read(band,masked=True).astype('float64').filled(np.nan)
+        if (src.units[band-1] or '')=='K' or src.tags().get('units')=='K':values-=273.15
+        return gistar_clusters(values,src.transform,src.crs,source,status,radius_m,z_threshold)
 
 
 @lru_cache(maxsize=4)
@@ -71,7 +120,8 @@ def source_analysis(path,mtime,size,band,scale,offset,unit,source,status,thermal
 
 
 @router.get('/{theme}/{year}')
-def analyze(theme:str,year:int,city:str='meknes',mode:str=Query('observed',pattern='^(observed|predicted)$'),clusters:bool=False):
+def analyze(theme:str,year:int,city:str='meknes',mode:str=Query('observed',pattern='^(observed|predicted)$'),clusters:bool=False,
+            method:str=Query('threshold',pattern='^(threshold|gistar)$'),radius_m:float=Query(150,ge=30,le=1000),z:float=Query(1.96,ge=1.0,le=4.0)):
     from .geography import period_dataset
     from .catalog_metadata import declared_status
     dataset=period_dataset(city,theme,year);status=declared_status(dataset)
@@ -85,6 +135,10 @@ def analyze(theme:str,year:int,city:str='meknes',mode:str=Query('observed',patte
     except ImportError:raise HTTPException(503,'Source-grid analysis requires Rasterio')
     try:
         path=Path(dataset['sample_path']);stat=path.stat()
+        if clusters and method=='gistar':
+            detected=gistar_analysis(str(path),stat.st_mtime_ns,dataset.get('band',1),radius_m,z,dataset['origin'],status)
+            return {**detected,'metadata':{**detected['metadata'],'acquired_at':dataset.get('acquired_at'),'product_id':dataset.get('product_id'),
+                    'analysis_domain':'Valid pixels inside the municipal boundary'}}
         result=source_analysis(str(path),stat.st_mtime_ns,stat.st_size,dataset.get('band',1),dataset.get('scale',1),dataset.get('offset',0),dataset['unit'],dataset['origin'],status,thermal)
     except (OSError,ValueError,KeyError,rasterio.errors.RasterioError) as exc:raise HTTPException(422,'Source-grid analysis failed: '+str(exc))
     provenance={'acquired_at':dataset.get('acquired_at'),'prediction_period':dataset.get('prediction_period'),'product_id':dataset.get('product_id')}

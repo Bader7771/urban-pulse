@@ -26,7 +26,8 @@ from .analytics import CITIES, YEARS, demo, risk
 from .study_areas import study_areas, public_area
 from .catalog_metadata import public_dataset, metadata_errors, declared_status, raster_access_errors, prediction_errors
 from .osm_context import validate_snapshot
-from .palettes import THERMAL_COLORS
+from .palettes import THERMAL_COLORS, NDVI_COLORS, NDBI_COLORS, POPULATION_COLORS
+from .feature_store import open_store, cached_tile
 logger=logging.getLogger(__name__)
 router=APIRouter(prefix="/api/geo",tags=["Geographic workspace"])
 DATA_DIR=pathlib.Path(__file__).resolve().parents[1]/"data"
@@ -35,6 +36,37 @@ def snapshot(path,mtime,size):
     data=validate_features(json.loads(pathlib.Path(path).read_text()))
     geometries=[shape(f["geometry"]) for f in data["features"]]
     return data,STRtree(geometries)
+def store_path(city):
+    return DATA_DIR/"processed"/city/"geographic_features"/"osm_features.sqlite"
+
+def feature_store(city):
+    """Indexed OSM store for a registered city, or None (custom registries use GeoJSON paths)."""
+    area=study_areas().get(city)
+    if not area:raise HTTPException(404,"Unknown study area")
+    path=store_path(city)
+    if area.get("context_path") or not path.exists():return None
+    snapshot_file=DATA_DIR/"processed"/city/"context.geojson"
+    # The store is derived from the snapshot; a newer snapshot is re-validated through the GeoJSON path.
+    if snapshot_file.exists() and snapshot_file.stat().st_mtime_ns>path.stat().st_mtime_ns:return None
+    try:return open_store(str(path),path.stat().st_mtime_ns)
+    except Exception as exc:
+        logger.exception("OSM feature store could not be opened for %s",city)
+        raise HTTPException(503,"Geographic feature store could not be read: "+type(exc).__name__) from exc
+
+def unavailable_context(city):
+    logger.warning("OSM context unavailable for study area %s: no snapshot connected",city)
+    return JSONResponse(status_code=503,content={"type":"FeatureCollection","features":[],
+        "detail":"No local OpenStreetMap snapshot is connected for "+city+". Import genuine OSM data; the external basemap remains independent.",
+        "metadata":{"status":"unavailable","source":"OpenStreetMap","city":city,"reason":"snapshot_missing","limitations":"Run scripts/extract_osm_pbf.py (Geofabrik) or scripts/ingest_osm.py (Overpass) for this city; basemap remains available."}})
+
+def parse_bbox(bbox):
+    if not bbox:return None
+    try:
+        bounds=[float(x) for x in bbox.split(",")]
+        if len(bounds)!=4 or not all(math.isfinite(x) for x in bounds) or not (-180<=bounds[0]<bounds[2]<=180 and -90<=bounds[1]<bounds[3]<=90):raise ValueError()
+        return bounds
+    except ValueError:raise HTTPException(422,"bbox must be west,south,east,north in WGS84")
+
 def load(city):
     area=study_areas().get(city)
     if not area:raise HTTPException(404,"Unknown study area")
@@ -57,19 +89,18 @@ def validate_context(path,mtime,size,city,center):
     data,_=snapshot(path,mtime,size)
     return validate_snapshot(data,city,center)
 @router.get("/context")
-def context(city:str="meknes",bbox:str|None=None,zoom:float=Query(14,ge=0,le=24),limit:int=Query(3500,ge=1,le=6000)):
-    bounds=None
-    if bbox:
-        try:
-            bounds=[float(x) for x in bbox.split(",")]
-            if len(bounds)!=4 or not all(math.isfinite(x) for x in bounds) or not (-180<=bounds[0]<bounds[2]<=180 and -90<=bounds[1]<bounds[3]<=90):raise ValueError()
-        except ValueError:raise HTTPException(422,"bbox must be west,south,east,north in WGS84")
+def context(city:str="meknes",bbox:str|None=None,zoom:float=Query(14,ge=0,le=24),limit:int=Query(2500,ge=1,le=6000),kinds:str|None=None):
+    bounds=parse_bbox(bbox)
+    requested=[k for k in (kinds or "").split(",") if k] or None
+    store=feature_store(city)
+    if store:
+        selected=[k for k in (requested or ["boundary","landcover","waterway","road","poi","building"]) if not (zoom<13 and k=="building")]
+        features,matched=store.features(bounds or store.metadata["bbox"],selected,limit)
+        metadata={k:v for k,v in store.metadata.items() if k!="store"}
+        return {"type":"FeatureCollection","features":features,"metadata":{**metadata,"status":"available","returned":len(features),"matched":matched,"truncated":matched>len(features),
+                "viewport_feature_counts":dict(Counter(f["properties"]["kind"] for f in features)),"query_bbox":bounds,"storage":"sqlite-rtree"}}
     data,index=load(city)
-    if data is None:
-        logger.warning("OSM context unavailable for study area %s: no snapshot connected",city)
-        return JSONResponse(status_code=503,content={"type":"FeatureCollection","features":[],
-            "detail":"No local OpenStreetMap snapshot is connected for "+city+". Import genuine OSM data; the external basemap remains independent.",
-            "metadata":{"status":"unavailable","source":"OpenStreetMap","city":city,"reason":"snapshot_missing","limitations":"Run scripts/ingest_osm.py for this city; basemap remains available."}})
+    if data is None:return unavailable_context(city)
     indices=index.query(box(*bounds),predicate="intersects") if bounds else range(len(data["features"]))
     features=[data["features"][int(i)] for i in indices]
     if zoom<13:features=[f for f in features if f["properties"]["kind"]!="building"]
@@ -81,17 +112,25 @@ def search(city:str="meknes",q:str=Query("",max_length=100),scope:str=Query("loc
     if scope=="places":
         from .geocoding import search_places
         return search_places(q)
+    if len(q.strip())<2:return []
+    store=feature_store(city)
+    if store:return store.search(q.strip())
     data,_=load(city)
-    if not data or len(q.strip())<2:return []
+    if not data:return []
     return [{"id":f.get("id",f["properties"]["id"]),"name":f["properties"]["name"],"center":list(shape(f["geometry"]).representative_point().coords)[0],"kind":f["properties"]["kind"]} for f in data["features"] if q.casefold() in (f["properties"].get("name") or "").casefold()][:12]
 THEMES={
- "lst":{"label":"Surface temperature","unit":"°C","range":[20,40],"colors":THERMAL_COLORS},
- "ndvi":{"label":"Vegetation / NDVI","unit":"NDVI","range":[0,1],"colors":["#e5eac3","#87c47f","#279966","#08634c"]},
- "ndbi":{"label":"Built-up index","unit":"NDBI","range":[0,1],"colors":["#e6def3","#a995cc","#7152a3","#402866"]},
+ "lst":{"label":"Land surface temperature (Landsat)","unit":"°C","range":[20,40],"colors":THERMAL_COLORS,"source_family":"landsat"},
+ "ndvi":{"label":"NDVI (Landsat)","unit":"NDVI","range":[-0.1,0.8],"colors":NDVI_COLORS,"source_family":"landsat"},
+ "ndbi":{"label":"NDBI built-up index (Landsat)","unit":"NDBI","range":[-0.4,0.4],"colors":NDBI_COLORS,"source_family":"landsat"},
+ "s2_ndvi":{"label":"NDVI 10 m (Sentinel-2)","unit":"NDVI","range":[-0.1,0.8],"colors":NDVI_COLORS,"source_family":"sentinel2"},
+ "s2_ndbi":{"label":"NDBI 20 m (Sentinel-2)","unit":"NDBI","range":[-0.4,0.4],"colors":NDBI_COLORS,"source_family":"sentinel2"},
+ "landcover":{"label":"Land cover (ESA WorldCover)","unit":"class","range":[0,100],"colors":["#006400","#fa0000"],"source_family":"worldcover","categorical":True},
  "risk":{"label":"Environmental vulnerability","unit":"/100","range":[0,100],"colors":["#57b59a","#e6ce70","#e5944a","#ce5159"]},
- "population":{"label":"Population","unit":"synthetic indicator","range":[0,10000],"colors":["#dae9ef","#88c1d3","#337da9","#19395c"]},
+ "population":{"label":"Population density (WorldPop)","unit":"people/km²","range":[0,30000],"colors":POPULATION_COLORS,"source_family":"worldpop"},
  "clusters":{"label":"Urban clusters","unit":"class","range":[0,1],"colors":["#8ca8b6","#a6bba2","#b4a4bd"]},
- "predictions":{"label":"Predictions","unit":"Dataset units","range":[0,1],"colors":["#c2cde0","#7a87b2","#554c7e"]},
+ "predictions":{"label":"Predicted LST anomaly","unit":"°C","range":[-6,6],"colors":["#2166ac","#f7f7f7","#b2182b"],"source_family":"model"},
+ "prediction_uncertainty":{"label":"Model disagreement (uncertainty)","unit":"°C","range":[0,3],"colors":["#f7fcf5","#74c476","#00441b"],"source_family":"model"},
+ "prediction_residual":{"label":"Holdout residual (observed − predicted)","unit":"°C","range":[-5,5],"colors":["#2166ac","#f7f7f7","#b2182b"],"source_family":"model"},
  "anomaly":{"label":"Detected anomalies","unit":"Isolation Forest decision score","range":[-0.2,0.2],"colors":["#de7770","#f3cb91"]}}
 def external_layers():
     preferred=DATA_DIR/"catalogs"/"environmental.json"
@@ -113,7 +152,9 @@ def external_layers():
 def catalog(city:str="meknes"):
     area=study_areas().get(city)
     geographic_error=None
-    try:data,_=load(city) if area else (None,None)
+    try:
+        store=feature_store(city) if area else None
+        data={"metadata":{k:v for k,v in store.metadata.items() if k!="store"}|{"store":store.metadata.get("store")}} if store else (load(city)[0] if area else None)
     except HTTPException as exc:
         if exc.status_code not in (422,503):raise
         data=None
@@ -127,8 +168,9 @@ def catalog(city:str="meknes"):
         result.append({"id":key,**theme,"dataset":{"periods":periods} if periods else None,"status":"connected" if ready else "unavailable"})
     return {"study_area":public_area(area,True) if area else None,"geography":{**data["metadata"],"status":"available"} if data else geographic_error or {"status":"unavailable","reason":"snapshot_missing" if area else "study_area_unregistered","city":city},"layers":result,
         "demo_years":YEARS if city in CITIES else [],"demo_notice":"Deterministic spatial simulation, not satellite observations. Experimental support is not an administrative boundary.",
-        "terrain":{"url":os.getenv("TERRAIN_TILEJSON_URL"),"encoding":os.getenv("TERRAIN_ENCODING","mapbox"),"attribution":os.getenv("TERRAIN_ATTRIBUTION","Configured DEM provider")},
-        "satellite":{"tiles":os.getenv("SATELLITE_TILES_URL"),"attribution":os.getenv("SATELLITE_ATTRIBUTION","")}}
+        "terrain":terrain_descriptor(),
+        "satellite":{"tiles":os.getenv("SATELLITE_TILES_URL",DEFAULT_SATELLITE[0]),"attribution":os.getenv("SATELLITE_ATTRIBUTION",DEFAULT_SATELLITE[1]),"maxzoom":15},
+        "boundary_available":(DATA_DIR/"processed"/city/"geographic_features"/"boundary.geojson").exists() if area else False}
 
 def demo_frame(city,year,weights):
     if city not in CITIES or year not in YEARS:raise HTTPException(422,"Unsupported demonstration city or year")
@@ -259,12 +301,22 @@ def sample(city:str="meknes",theme:str="lst",year:int=2025,lon:float=Query(...,g
                 if not np.ma.is_masked(raw) and np.isfinite(raw):
                     scaled=float(raw)*dataset.get("scale",1)+dataset.get("offset",0)
                     if math.isfinite(scaled):value=scaled
-            return {"value":value,"unit":dataset.get("unit"),"origin":dataset["origin"],"acquired_at":dataset.get("acquired_at"),"reference_year":dataset.get("reference_year"),"temporal_type":dataset.get("temporal_type"),"crs":str(src.crs),"product_id":dataset.get("product_id"),"satellite":dataset.get("satellite"),"processing_version":dataset.get("processing_version"),"resolution":list(src.res),"data_kind":dataset.get("data_kind"),"reason":None if value is not None else "Outside coverage or masked/nodata pixel"}
+            extra={}
+            if value is not None and dataset.get("legend"):
+                extra["class_label"]=next((item["label"] for item in dataset["legend"] if item["value"]==int(value)),None)
+            if dataset.get("count_path"):
+                with rasterio.open(dataset["count_path"]) as counts:
+                    cx,cy=transform("EPSG:4326",counts.crs,[lon],[lat])
+                    if counts.bounds.left<=cx[0]<counts.bounds.right and counts.bounds.bottom<cy[0]<=counts.bounds.top:
+                        raw_count=next(counts.sample([(cx[0],cy[0])],masked=True))[0]
+                        extra["people_in_cell"]=None if np.ma.is_masked(raw_count) or not np.isfinite(raw_count) else float(raw_count)
+            if value is not None and dataset.get("unit")=="K":extra["celsius"]=value-273.15
+            return {**extra,"value":value,"unit":dataset.get("unit"),"origin":dataset["origin"],"acquired_at":dataset.get("acquired_at"),"reference_year":dataset.get("reference_year"),"temporal_type":dataset.get("temporal_type"),"crs":str(src.crs),"product_id":dataset.get("product_id"),"satellite":dataset.get("satellite"),"processing_version":dataset.get("processing_version"),"resolution":list(src.res),"data_kind":dataset.get("data_kind"),"reason":None if value is not None else "Outside coverage or masked/nodata pixel"}
     except (OSError,ValueError,rasterio.errors.RasterioError) as exc:raise HTTPException(422,"Raster sampling failed: "+str(exc))
 
 
 @router.get("/tiles/{theme}/{year}/{z}/{x}/{y}.png")
-def local_raster_tile(theme:str,year:int,z:int,x:int,y:int,city:str="meknes",display_min:float|None=None,display_max:float|None=None):
+def local_raster_tile(theme:str,year:int,z:int,x:int,y:int,city:str="meknes",display_min:float|None=None,display_max:float|None=None,smooth:bool=False):
     """Only serve files explicitly registered by local catalog configuration."""
     from .raster_tiles import render_tile, tile_bounds
     dataset=period_dataset(city,theme,year)
@@ -279,10 +331,63 @@ def local_raster_tile(theme:str,year:int,z:int,x:int,y:int,city:str="meknes",dis
             if display_min is None or display_max is None or not math.isfinite(display_min) or not math.isfinite(display_max) or display_min>=display_max:
                 raise ValueError("Display scale requires two finite increasing bounds")
             limits=[display_min,display_max]
+        legend=tuple((item["value"],item["color"]) for item in dataset["legend"]) if dataset.get("legend") else None
         pixels=render_tile(str(path),stat.st_mtime_ns,stat.st_size,z,x,y,
-                           tuple(limits),tuple(dataset["colors"]),dataset.get("band",1),dataset.get("scale",1),dataset.get("offset",0))
+                           tuple(limits),tuple(dataset["colors"]),dataset.get("band",1),dataset.get("scale",1),dataset.get("offset",0),legend,smooth)
         # Revalidate on every request; the process cache is keyed by source mtime/size.
         return Response(pixels,media_type="image/png",headers={"Cache-Control":"no-cache","X-Data-Provenance":dataset.get("data_kind","configured-dataset")})
     except RuntimeError as exc:raise HTTPException(503,str(exc))
     except (OSError,ValueError,KeyError,TypeError) as exc:raise HTTPException(422,"Raster tile unavailable: "+str(exc))
 
+
+
+# ---------------------------------------------------------------------------
+# Indexed OSM access: vector tiles, feature detail, statistics, boundary
+# ---------------------------------------------------------------------------
+DEFAULT_SATELLITE=("https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2023_3857/default/g/{z}/{y}/{x}.jpg",
+                   "Sentinel-2 cloudless 2023 by EOX IT Services GmbH (CC BY-NC-SA 4.0; contains modified Copernicus Sentinel data 2023)")
+
+def terrain_descriptor():
+    from .terrain import dem_path, ATTRIBUTION as DEM_ATTRIBUTION, region_bounds
+    if os.getenv("TERRAIN_TILEJSON_URL"):
+        return {"url":os.getenv("TERRAIN_TILEJSON_URL"),"encoding":os.getenv("TERRAIN_ENCODING","mapbox"),"attribution":os.getenv("TERRAIN_ATTRIBUTION","Configured DEM provider"),"source":"configured"}
+    if not dem_path().exists():
+        return {"url":None,"tiles":None,"status":"unavailable","reason":"No local DEM. Run scripts/acquire_data.py dem."}
+    return {"tiles":["/api/geo/terrain/{z}/{x}/{y}.png"],"encoding":"terrarium","tileSize":256,"maxzoom":14,"bounds":region_bounds(),
+            "attribution":DEM_ATTRIBUTION,"status":"available","vertical_datum":"EGM2008","source":"Copernicus DEM GLO-30 (local)",
+            "note":"Digital surface model (includes buildings and canopy). Outside the DEM extent the map is flat (no elevation invented)."}
+
+@router.get("/vt/{city}/{z}/{x}/{y}.pbf")
+def vector_tile(city:str,z:int,x:int,y:int):
+    if not (0<=z<=18 and 0<=x<2**z and 0<=y<2**z):raise HTTPException(422,"Invalid tile address")
+    store=feature_store(city)
+    if not store:raise HTTPException(404,"No indexed OSM snapshot for this study area")
+    path=store_path(city)
+    payload=cached_tile(str(path),path.stat().st_mtime_ns,z,x,y)
+    return Response(payload,media_type="application/vnd.mapbox-vector-tile",status_code=200 if payload else 204,
+                    headers={"Cache-Control":"public, max-age=86400","X-Data-Provenance":"OpenStreetMap snapshot"})
+
+@router.get("/feature")
+def feature_detail(city:str="meknes",id:str=Query(...,max_length=64)):
+    store=feature_store(city)
+    if not store:raise HTTPException(404,"No indexed OSM snapshot for this study area")
+    feature=store.get(id)
+    if not feature:raise HTTPException(404,"Feature not found in this snapshot")
+    return {**feature,"metadata":{"source":"OpenStreetMap contributors","license":"ODbL-1.0","osm_data_date":store.metadata.get("osm_base_timestamp"),
+            "url":"https://www.openstreetmap.org/"+id}}
+
+@router.get("/stats")
+def geographic_statistics(city:str="meknes",bbox:str|None=None):
+    store=feature_store(city)
+    if not store:raise HTTPException(404,"No indexed OSM snapshot for this study area")
+    bounds=parse_bbox(bbox)
+    result=store.statistics(bounds)
+    return {**result,"city":city,"scope":"viewport" if bounds else "snapshot","source":"OpenStreetMap contributors (ODbL)",
+            "completeness_note":"OSM completeness varies; counts describe mapped features, not ground truth."}
+
+@router.get("/boundary")
+def city_boundary(city:str="meknes"):
+    if city not in study_areas():raise HTTPException(404,"Unknown study area")
+    path=DATA_DIR/"processed"/city/"geographic_features"/"boundary.geojson"
+    if not path.exists():raise HTTPException(404,"No boundary acquired for this study area")
+    return json.loads(path.read_text())

@@ -112,7 +112,7 @@ Press **Ctrl+C** in both terminals to stop the servers. On later runs, repeat st
 
 ### What you should see
 
-The application opens on the Urban Intelligence Map. Dashboard analytics use clearly labelled synthetic demonstration data. Real environmental observations and detailed local OSM geometry are not bundled, so their unavailable-data messages are expected until you connect datasets. Dark/light basemaps need internet access; satellite and terrain require configured providers.
+The application opens on the Urban Intelligence Map. Dashboard analytics use clearly labelled synthetic demonstration data. The real OSM, satellite, terrain and model files are git-ignored. In a fresh clone, run the acquisition commands under *Connect geographic and environmental data*; until then, the map shows each product as unavailable. Dark/light and satellite basemaps need internet access; terrain is served locally from the Copernicus DEM.
 
 To download actual OSM context for Meknes, run this from the project root in a third terminal, then refresh the app:
 
@@ -179,12 +179,12 @@ GeoPandas, PyProj, SciPy and XGBoost are also listed in the backend requirements
 
 ## What the app currently does
 
-The application has ten navigation sections in a compact responsive sidebar. The atlas is the opening view; analytical pages have their own layouts and charts load lazily. Available functionality must be distinguished from connected data: **dashboard analytics currently use synthetic demonstrations; real environmental products are not bundled.**
+The application has ten navigation sections in a compact responsive sidebar. The atlas is the opening view; analytical pages have their own layouts and charts load lazily. Available functionality must be distinguished from connected data. **The Intelligence Map runs on genuine downloaded data for Meknès and Fès** (OSM, Landsat 8/9, Sentinel-2, Copernicus DEM, ESA WorldCover, WorldPop, plus validated LST-anomaly models); **the analytical dashboard pages still use synthetic demonstration records.** See [the real-data atlas report](docs/REAL_DATA_ATLAS.md).
 
 | Workspace | What it does | How it works and current scope |
 | --- | --- | --- |
 | Overview | Summarizes temperature, vegetation, built-up indicators and vulnerability; shows historical charts. | FastAPI calculates city/year statistics from deterministic demonstration records. |
-| Urban Intelligence Map | Explores geographic context and environmental layers with inspection and camera controls. | MapLibre reads basemaps, bounded OSM snapshots and explicitly configured dated datasets. Missing sources stay unavailable. |
+| Urban Intelligence Map | Four distinct modes (Geographic Explorer, Real Observations, Predictive Analysis, Synthetic Laboratory) with 3D terrain, inspection, measurement, hotspots, swipe comparison and export. | MapLibre draws OSM vector tiles, server-rendered GeoTIFF tiles and Copernicus DEM terrain served by the backend. Missing sources stay unavailable. |
 | Heat Intelligence | Shows temperature history and the relationship between vegetation and temperature. | Uses synthetic records for charts. The API also calculates hotspots above mean temperature plus 1.5 standard deviations and LST/NDVI correlation. |
 | Urban Expansion | Compares built-up and vegetation indicator trends over time. | Uses synthetic NDBI/NDVI means. It does not classify satellite images or calculate observed urban expansion area. |
 | Environmental Risk | Lets users adjust weights for heat, vegetation deficit, built-up intensity and population. | The backend normalizes weights and computes a custom 0–100 demonstration index. It is not an official risk assessment. |
@@ -198,17 +198,19 @@ The interface also supports city selection and JSON export of the current analyt
 
 ### Geographic atlas
 
-The map separates three data workspaces:
+The map has four modes, each with its own panel, legend and inspector:
 
-1. **Geographic context:** mapped streets, buildings, land use and administrative features from a local OSM snapshot, with an external basemap underneath.
-2. **Environmental observations:** dated rasters or analytical GeoJSON configured in the backend catalog.
-3. **Synthetic analytical lab:** explicitly labelled demonstration surfaces and anomaly samples; these are not satellite observations.
+1. **Geographic Explorer:** OSM buildings, roads, land use, green space, water and POIs as coloured vector tiles, with layer toggles and counts, search, live viewport statistics, a full-tag feature inspector and the municipal boundary. No heatmap.
+2. **Real Observations:** Landsat LST/NDVI/NDBI, Sentinel-2 NDVI/NDBI, ESA WorldCover and WorldPop, grouped by source with acquisition date, product ID, quality and method. Includes source-pixel statistics, Getis-Ord Gi\* or threshold hotspots with their parameters shown, a multi-product pixel inspector, a timeline and a before/after swipe. No synthetic values.
+3. **Predictive Analysis:** hidden until a model is trained and validated. Then it shows linear regression, random forest and XGBoost with MAE/RMSE/R² (spatial block CV and temporal holdout), prediction, uncertainty and residual layers, and global and per-pixel SHAP.
+4. **Synthetic Laboratory:** seeded simulations inside the real municipal boundary, always labelled *SYNTHETIC DEMONSTRATION — NOT SATELLITE OBSERVATIONS*.
 
-Map controls include independent layer visibility/opacity, source/status information, dataset-specific legends, dark/light basemap selection, zoom, rotation, pitch, camera reset, fullscreen and a 2D/3D toggle. Header search provides debounced Photon city/place suggestions; registered places remain selectable during provider outages. Local map search supports longitude/latitude or names in the loaded OSM snapshot. Searching a place does not imply environmental dataset coverage. Available acquisition years can be selected or played as a sequence; before/after comparison uses synchronized cameras and a draggable divider when compatible products exist. Local rasters can share comparison display limits without changing scientific values.
+Shared tools:
+- a 2D/3D toggle, with Copernicus DEM terrain (exaggeration 1–4×), hillshade, sky, and pitch and bearing controls;
+- a compass and north reset, fit-to-city, fullscreen, and identify, distance and area tools;
+- PNG export with a title and attribution, cursor coordinates with DEM elevation, and light, dark or satellite (EOX) basemaps.
 
-Satellite imagery and terrain are selectable only when their providers are configured. Buildings are extruded only when an actual usable height tag is present. Buildings without heights remain flat; floor counts are not converted into invented heights.
-
-Observation visibility can independently toggle configured LST, NDVI and NDBI rasters. Click inspection shows a feature identifier, click coordinates, available source attributes and provenance. For observed data it reports the selected product's value; it does not automatically join every environmental product or calculate area-wide raster statistics. Unsupported metrics appear as unavailable.
+Buildings are extruded only from OSM `height` or `building:levels` tags; levels × 3 m is labelled as an assumption. A separate *illustrative* mode extrudes untagged buildings at a uniform 7 m and is labelled as not measured.
 
 ### Environmental layers
 
@@ -274,22 +276,23 @@ Most research tables are schema foundations rather than connected persistence se
 
 ### OpenStreetMap context
 
-From the repository root:
+The working route uses the Geofabrik Morocco extract; overpass-api.de has banned this machine's IP. From the repository root:
 
 ```sh
-.venv/bin/python scripts/ingest_osm.py meknes
-.venv/bin/python scripts/ingest_osm.py fes
+.venv/bin/python scripts/extract_osm_pbf.py --pbf backend/data/raw/osm/geofabrik/morocco-YYMMDD.osm.pbf meknes fes
 ```
 
-The script downloads bounded Overpass extracts and writes `backend/data/<city>.geojson`. It records source/license attribution, the query, response hash, retrieval time, OSM base timestamp and WGS84 extent. It excludes invalid/incomplete geometry and does not invent official neighborhood boundaries. A bounded extract is not a municipal boundary.
+This writes, per city, the municipal boundary, a validated `context.geojson` snapshot, an SQLite R-tree feature store (used for vector tiles, search and statistics) and an acquisition record. Invalid geometries are rejected, not repaired. `scripts/ingest_osm.py` (Overpass) is still available where Overpass access is allowed.
 
-For an offline raw Overpass JSON export:
+### Satellite, terrain, land-cover and population data
 
 ```sh
-.venv/bin/python scripts/ingest_osm.py meknes --input /absolute/path/meknes-overpass.json
+.venv/bin/python scripts/acquire_data.py all   # landsat | sentinel2 | dem | worldcover | worldpop
 ```
 
-### Environmental observations
+No credentials are needed. Rasters are read as study-area windows of Cloud-Optimized GeoTIFFs from the Microsoft Planetary Computer, and WorldPop is downloaded from data.worldpop.org. Each product is processed and recorded in `backend/data/manifest.json` with checksums. Exact formulas, dates and reproduction steps are in [docs/REAL_DATA_ATLAS.md](docs/REAL_DATA_ATLAS.md).
+
+### Custom environmental catalogs
 
 Prepare a catalog using [the example configuration](docs/map-catalog.example.json), replace all placeholders with actual data and metadata, and export its path before starting the backend:
 
@@ -411,25 +414,33 @@ Last recorded validation (2026-11-01, installed Python 3.14 / Node.js 24 environ
 
 ## Current data status and limitations
 
-No real OSM snapshot, environmental scene, population product or DEM is bundled. OSM acquisition was attempted but failed DNS resolution in the development environment. CARTO dark/light basemaps are external resources; their availability depends on network/provider access. No satellite or terrain provider has been verified here.
+Genuine data was downloaded and validated for **Meknès and Fès**. The large files are git-ignored and must be rebuilt with the commands above; the manifests, catalogs and model reports are tracked.
 
-Landsat, Sentinel-2, WorldPop, NASA Earthdata and Earth Engine are not connected acquisition services. A local Landsat 8/9 L2SP ingestion, preprocessing and catalog workflow is implemented; automatic satellite acquisition, older sensors and broader classification pipelines are not.
+| Data | Status |
+| --- | --- |
+| OSM features and municipal boundaries | Acquired from Geofabrik (2026-12-09). Meknès: 24,764 features; Fès: 31,557 features. |
+| Landsat 8/9 C2 L2 LST/NDVI/NDBI | 4 dated scenes per city (2015, 2020, 2024, 2025), 100 % clear inside each municipality |
+| Sentinel-2 L2A NDVI/NDBI | 2018 and 2025 per city |
+| Copernicus DEM GLO-30 | Regional mosaic; terrain tiles, elevation and slope |
+| ESA WorldCover 2021, WorldPop 2020 (BSGM) | Clipped per city. WorldPop R2025A was rejected as implausible (audit file kept). |
+| LST-anomaly models | Trained and validated per city. Holdout RMSE: 2.12 °C (Meknès), 1.68 °C (Fès). |
 
-The following work remains:
+Limitations:
+- OSM building heights are very sparse.
+- The DEM is a surface model, and terrain exists only inside its mosaic.
+- The EOX satellite basemap is non-commercial (CC BY-NC-SA).
+- LST is land surface temperature from a single overpass, not air temperature.
+- Model results are associations, not forecasts.
+- The dashboard analytics pages still use synthetic records.
+- PostGIS, authentication and production hosting are not implemented.
 
-- Acquire and validate real geographic/environmental datasets, masking, CRS alignment, provenance and uncertainty.
-- Validate the local Landsat processor on real acquisitions; extend to older sensors, automatic acquisition, land-cover classification and validated expansion analysis.
-- Connect real observations to analytical engines and train/evaluate models against suitable reference data.
-- Add multi-product inspection joins and multiple acquisitions within a year.
-- Extend the explicit synthetic sample linkage to real-data IDs once validated models use real observations; add richer SHAP visualizations.
-- Persist models, experiments and analysis jobs; add versioned database migrations and background processing.
-- Validate real 3D/terrain/satellite providers, browser appearance and performance on target devices.
-- Add authentication, production hosting configuration and broader browser/component tests.
+Browser verification used headless Chrome (SwiftShader WebGL) for both cities and all modes; see the report.
 
-Synthetic results must not be presented as satellite observations, official neighborhood measurements, real-world model accuracy or forecasts. This is a research implementation with working analytical demonstrations and configurable geographic rendering, not a verified production release.
+Synthetic results must not be presented as satellite observations, official neighborhood measurements, real-world model accuracy or forecasts.
 
 ## Further documentation
 
+- [Real-data atlas: datasets, pipeline, 3D map, models and verification](docs/REAL_DATA_ATLAS.md)
 - [Premium UI, city registration, provider usage and A–E verification](docs/PREMIUM_UPGRADE.md)
 - [Local Landsat processing commands and scientific policy](docs/LANDSAT_PIPELINE.md)
 - [Map setup, catalog format and geographic constraints](docs/MAP_WORKSPACE.md)

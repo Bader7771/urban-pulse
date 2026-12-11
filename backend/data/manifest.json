@@ -1,0 +1,2133 @@
+{
+  "manifest_version": 1,
+  "description": "UrbanPulse AI genuine dataset manifest (paths relative to backend/data)",
+  "datasets": {
+    "landsat-lst-meknes-2025-09-04": {
+      "id": "landsat-lst-meknes-2025-09-04",
+      "source": "USGS Landsat Collection 2 Level-2 (via Microsoft Planetary Computer)",
+      "dataset": "LC08_L2SP_201037_20250904_20250912_02_T1",
+      "satellite": "LANDSAT_8",
+      "acquisition_date": "2025-09-04T10:57:41.333632+00:00",
+      "city": "meknes",
+      "theme": "lst",
+      "crs": "EPSG:32630",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "units": "K (stored; displayed in °C)",
+      "bounds": [
+        -5.6033202,
+        33.8438652,
+        -5.4675763,
+        33.9238384
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+      "paths": [
+        {
+          "path": "processed/meknes/landsat/LC08_L2SP_201037_20250904_20250912_02_T1/lst.tif",
+          "bytes": 267544,
+          "sha256": "5f6f896ce115fc52ff9a5f075e67db990be35f1a9c5c54590ca7bdb321d9c173"
+        },
+        {
+          "path": "processed/meknes/landsat/LC08_L2SP_201037_20250904_20250912_02_T1/manifest.json",
+          "bytes": 28050,
+          "sha256": "5939a7888fc82a5f97875a59b5a90bb84c7797170c0b6c3404b74bff56d575cd"
+        },
+        {
+          "path": "raw/landsat/meknes/LC08_L2SP_201037_20250904_20250912_02_T1/LC08_L2SP_201037_20250904_20250912_02_T1_MTL.txt",
+          "bytes": 15441,
+          "sha256": "6f94a7f60d31e416fef6946b69293ffae31e579aeaa8e3594ced0b372b1ef288"
+        }
+      ],
+      "quality": {
+        "study_pixels": 80460,
+        "scene_covered_pixels": 80460,
+        "valid_pixels": 80460,
+        "missing_pixels": 0,
+        "valid_percent": 100.0,
+        "missing_percent": 0.0,
+        "minimum": 302.5579528808594,
+        "maximum": 328.121337890625,
+        "mean": 315.8100891113281,
+        "clear_fraction_municipality": 1.0,
+        "scene_cloud_cover": 0.0
+      },
+      "license": "Public domain (USGS)",
+      "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+      "recorded_at": "2026-12-10T19:36:33.996852+00:00"
+    },
+    "landsat-ndvi-meknes-2025-09-04": {
+      "id": "landsat-ndvi-meknes-2025-09-04",
+      "source": "USGS Landsat Collection 2 Level-2 (via Microsoft Planetary Computer)",
+      "dataset": "LC08_L2SP_201037_20250904_20250912_02_T1",
+      "satellite": "LANDSAT_8",
+      "acquisition_date": "2025-09-04T10:57:41.333632+00:00",
+      "city": "meknes",
+      "theme": "ndvi",
+      "crs": "EPSG:32630",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "units": "dimensionless index",
+      "bounds": [
+        -5.6033202,
+        33.8438652,
+        -5.4675763,
+        33.9238384
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+      "paths": [
+        {
+          "path": "processed/meknes/landsat/LC08_L2SP_201037_20250904_20250912_02_T1/ndvi.tif",
+          "bytes": 387678,
+          "sha256": "69dcae47248617947fd0df96323a36a05d0a3702769eb56cb3ef89ac7239c273"
+        },
+        {
+          "path": "processed/meknes/landsat/LC08_L2SP_201037_20250904_20250912_02_T1/manifest.json",
+          "bytes": 28050,
+          "sha256": "5939a7888fc82a5f97875a59b5a90bb84c7797170c0b6c3404b74bff56d575cd"
+        },
+        {
+          "path": "raw/landsat/meknes/LC08_L2SP_201037_20250904_20250912_02_T1/LC08_L2SP_201037_20250904_20250912_02_T1_MTL.txt",
+          "bytes": 15441,
+          "sha256": "6f94a7f60d31e416fef6946b69293ffae31e579aeaa8e3594ced0b372b1ef288"
+        }
+      ],
+      "quality": {
+        "study_pixels": 80460,
+        "scene_covered_pixels": 80460,
+        "valid_pixels": 80460,
+        "missing_pixels": 0,
+        "valid_percent": 100.0,
+        "missing_percent": 0.0,
+        "minimum": -0.17603066563606262,
+        "maximum": 0.8878575563430786,
+        "mean": 0.2229977399110794,
+        "clear_fraction_municipality": 1.0,
+        "scene_cloud_cover": 0.0
+      },
+      "license": "Public domain (USGS)",
+      "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+      "recorded_at": "2026-12-10T19:36:33.997577+00:00"
+    },
+    "landsat-ndbi-meknes-2025-09-04": {
+      "id": "landsat-ndbi-meknes-2025-09-04",
+      "source": "USGS Landsat Collection 2 Level-2 (via Microsoft Planetary Computer)",
+      "dataset": "LC08_L2SP_201037_20250904_20250912_02_T1",
+      "satellite": "LANDSAT_8",
+      "acquisition_date": "2025-09-04T10:57:41.333632+00:00",
+      "city": "meknes",
+      "theme": "ndbi",
+      "crs": "EPSG:32630",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "units": "dimensionless index",
+      "bounds": [
+        -5.6033202,
+        33.8438652,
+        -5.4675763,
+        33.9238384
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+      "paths": [
+        {
+          "path": "processed/meknes/landsat/LC08_L2SP_201037_20250904_20250912_02_T1/ndbi.tif",
+          "bytes": 413036,
+          "sha256": "1914b63c2f841fd714d096e9e05a6440a479e028ab545613153243ffeb37d365"
+        },
+        {
+          "path": "processed/meknes/landsat/LC08_L2SP_201037_20250904_20250912_02_T1/manifest.json",
+          "bytes": 28050,
+          "sha256": "5939a7888fc82a5f97875a59b5a90bb84c7797170c0b6c3404b74bff56d575cd"
+        },
+        {
+          "path": "raw/landsat/meknes/LC08_L2SP_201037_20250904_20250912_02_T1/LC08_L2SP_201037_20250904_20250912_02_T1_MTL.txt",
+          "bytes": 15441,
+          "sha256": "6f94a7f60d31e416fef6946b69293ffae31e579aeaa8e3594ced0b372b1ef288"
+        }
+      ],
+      "quality": {
+        "study_pixels": 80460,
+        "scene_covered_pixels": 80460,
+        "valid_pixels": 80460,
+        "missing_pixels": 0,
+        "valid_percent": 100.0,
+        "missing_percent": 0.0,
+        "minimum": -0.5326436758041382,
+        "maximum": 0.3478906750679016,
+        "mean": 0.046473391354084015,
+        "clear_fraction_municipality": 1.0,
+        "scene_cloud_cover": 0.0
+      },
+      "license": "Public domain (USGS)",
+      "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+      "recorded_at": "2026-12-10T19:36:33.998431+00:00"
+    },
+    "landsat-lst-meknes-2015-07-23": {
+      "id": "landsat-lst-meknes-2015-07-23",
+      "source": "USGS Landsat Collection 2 Level-2 (via Microsoft Planetary Computer)",
+      "dataset": "LC08_L2SP_201037_20150723_20200908_02_T1",
+      "satellite": "LANDSAT_8",
+      "acquisition_date": "2015-07-23T10:57:09.842525+00:00",
+      "city": "meknes",
+      "theme": "lst",
+      "crs": "EPSG:32630",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "units": "K (stored; displayed in °C)",
+      "bounds": [
+        -5.6033202,
+        33.8438652,
+        -5.4675763,
+        33.9238384
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+      "paths": [
+        {
+          "path": "processed/meknes/landsat/LC08_L2SP_201037_20150723_20200908_02_T1/lst.tif",
+          "bytes": 265740,
+          "sha256": "bbc610fe24c2b3b79f024870cdf28216c7c359a0a80521a7512ed26e3efec932"
+        },
+        {
+          "path": "processed/meknes/landsat/LC08_L2SP_201037_20150723_20200908_02_T1/manifest.json",
+          "bytes": 27994,
+          "sha256": "cb0d5c9a67d73c14912ae475e365c7ca246df96fcef24a445c2e964b9a0965ef"
+        },
+        {
+          "path": "raw/landsat/meknes/LC08_L2SP_201037_20150723_20200908_02_T1/LC08_L2SP_201037_20150723_20200908_02_T1_MTL.txt",
+          "bytes": 15389,
+          "sha256": "8ca4641d90a9edaef0c0f14b3fbf8074af0dad1afa3bb91fad45717d99981414"
+        }
+      ],
+      "quality": {
+        "study_pixels": 80460,
+        "scene_covered_pixels": 80460,
+        "valid_pixels": 80460,
+        "missing_pixels": 0,
+        "valid_percent": 100.0,
+        "missing_percent": 0.0,
+        "minimum": 305.2855529785156,
+        "maximum": 331.0198059082031,
+        "mean": 320.7080383300781,
+        "clear_fraction_municipality": 1.0,
+        "scene_cloud_cover": 0.02
+      },
+      "license": "Public domain (USGS)",
+      "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+      "recorded_at": "2026-12-10T19:36:47.695068+00:00"
+    },
+    "landsat-ndvi-meknes-2015-07-23": {
+      "id": "landsat-ndvi-meknes-2015-07-23",
+      "source": "USGS Landsat Collection 2 Level-2 (via Microsoft Planetary Computer)",
+      "dataset": "LC08_L2SP_201037_20150723_20200908_02_T1",
+      "satellite": "LANDSAT_8",
+      "acquisition_date": "2015-07-23T10:57:09.842525+00:00",
+      "city": "meknes",
+      "theme": "ndvi",
+      "crs": "EPSG:32630",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "units": "dimensionless index",
+      "bounds": [
+        -5.6033202,
+        33.8438652,
+        -5.4675763,
+        33.9238384
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+      "paths": [
+        {
+          "path": "processed/meknes/landsat/LC08_L2SP_201037_20150723_20200908_02_T1/ndvi.tif",
+          "bytes": 380610,
+          "sha256": "96b3e737dc88e35ad1533615b113713ae46262dbfb35df01826ec2b5e47ed750"
+        },
+        {
+          "path": "processed/meknes/landsat/LC08_L2SP_201037_20150723_20200908_02_T1/manifest.json",
+          "bytes": 27994,
+          "sha256": "cb0d5c9a67d73c14912ae475e365c7ca246df96fcef24a445c2e964b9a0965ef"
+        },
+        {
+          "path": "raw/landsat/meknes/LC08_L2SP_201037_20150723_20200908_02_T1/LC08_L2SP_201037_20150723_20200908_02_T1_MTL.txt",
+          "bytes": 15389,
+          "sha256": "8ca4641d90a9edaef0c0f14b3fbf8074af0dad1afa3bb91fad45717d99981414"
+        }
+      ],
+      "quality": {
+        "study_pixels": 80460,
+        "scene_covered_pixels": 80460,
+        "valid_pixels": 80460,
+        "missing_pixels": 0,
+        "valid_percent": 100.0,
+        "missing_percent": 0.0,
+        "minimum": 0.0006702510290779173,
+        "maximum": 0.7501978874206543,
+        "mean": 0.22965769469738007,
+        "clear_fraction_municipality": 1.0,
+        "scene_cloud_cover": 0.02
+      },
+      "license": "Public domain (USGS)",
+      "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+      "recorded_at": "2026-12-10T19:36:47.696138+00:00"
+    },
+    "landsat-ndbi-meknes-2015-07-23": {
+      "id": "landsat-ndbi-meknes-2015-07-23",
+      "source": "USGS Landsat Collection 2 Level-2 (via Microsoft Planetary Computer)",
+      "dataset": "LC08_L2SP_201037_20150723_20200908_02_T1",
+      "satellite": "LANDSAT_8",
+      "acquisition_date": "2015-07-23T10:57:09.842525+00:00",
+      "city": "meknes",
+      "theme": "ndbi",
+      "crs": "EPSG:32630",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "units": "dimensionless index",
+      "bounds": [
+        -5.6033202,
+        33.8438652,
+        -5.4675763,
+        33.9238384
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+      "paths": [
+        {
+          "path": "processed/meknes/landsat/LC08_L2SP_201037_20150723_20200908_02_T1/ndbi.tif",
+          "bytes": 408610,
+          "sha256": "399d54959d4d34de95763e37c6cd63b0e93510aabce9e6a870b554926be7878e"
+        },
+        {
+          "path": "processed/meknes/landsat/LC08_L2SP_201037_20150723_20200908_02_T1/manifest.json",
+          "bytes": 27994,
+          "sha256": "cb0d5c9a67d73c14912ae475e365c7ca246df96fcef24a445c2e964b9a0965ef"
+        },
+        {
+          "path": "raw/landsat/meknes/LC08_L2SP_201037_20150723_20200908_02_T1/LC08_L2SP_201037_20150723_20200908_02_T1_MTL.txt",
+          "bytes": 15389,
+          "sha256": "8ca4641d90a9edaef0c0f14b3fbf8074af0dad1afa3bb91fad45717d99981414"
+        }
+      ],
+      "quality": {
+        "study_pixels": 80460,
+        "scene_covered_pixels": 80460,
+        "valid_pixels": 80460,
+        "missing_pixels": 0,
+        "valid_percent": 100.0,
+        "missing_percent": 0.0,
+        "minimum": -0.4289357662200928,
+        "maximum": 0.3736143112182617,
+        "mean": 0.042930085211992264,
+        "clear_fraction_municipality": 1.0,
+        "scene_cloud_cover": 0.02
+      },
+      "license": "Public domain (USGS)",
+      "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+      "recorded_at": "2026-12-10T19:36:47.697382+00:00"
+    },
+    "landsat-lst-meknes-2020-08-05": {
+      "id": "landsat-lst-meknes-2020-08-05",
+      "source": "USGS Landsat Collection 2 Level-2 (via Microsoft Planetary Computer)",
+      "dataset": "LC08_L2SP_201037_20200805_20200916_02_T1",
+      "satellite": "LANDSAT_8",
+      "acquisition_date": "2020-08-05T10:57:31.938684+00:00",
+      "city": "meknes",
+      "theme": "lst",
+      "crs": "EPSG:32630",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "units": "K (stored; displayed in °C)",
+      "bounds": [
+        -5.6033202,
+        33.8438652,
+        -5.4675763,
+        33.9238384
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+      "paths": [
+        {
+          "path": "processed/meknes/landsat/LC08_L2SP_201037_20200805_20200916_02_T1/lst.tif",
+          "bytes": 267064,
+          "sha256": "ed243bc6d3b2c29183e757155575c99053e98ea574a0cd43ebce40c88e867a83"
+        },
+        {
+          "path": "processed/meknes/landsat/LC08_L2SP_201037_20200805_20200916_02_T1/manifest.json",
+          "bytes": 28057,
+          "sha256": "22503b8f9a4567d58edf809e27a1f9b7fa71a14f03e011847dfadaacc51a9b1c"
+        },
+        {
+          "path": "raw/landsat/meknes/LC08_L2SP_201037_20200805_20200916_02_T1/LC08_L2SP_201037_20200805_20200916_02_T1_MTL.txt",
+          "bytes": 15422,
+          "sha256": "2167213107318f95e8dcd05c58ea0cda9257b26b911160df2db89bb8485bb420"
+        }
+      ],
+      "quality": {
+        "study_pixels": 80460,
+        "scene_covered_pixels": 80460,
+        "valid_pixels": 80460,
+        "missing_pixels": 0,
+        "valid_percent": 100.0,
+        "missing_percent": 0.0,
+        "minimum": 305.2821350097656,
+        "maximum": 330.9719543457031,
+        "mean": 320.06658935546875,
+        "clear_fraction_municipality": 1.0,
+        "scene_cloud_cover": 0.14
+      },
+      "license": "Public domain (USGS)",
+      "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+      "recorded_at": "2026-12-10T19:36:50.972447+00:00"
+    },
+    "landsat-ndvi-meknes-2020-08-05": {
+      "id": "landsat-ndvi-meknes-2020-08-05",
+      "source": "USGS Landsat Collection 2 Level-2 (via Microsoft Planetary Computer)",
+      "dataset": "LC08_L2SP_201037_20200805_20200916_02_T1",
+      "satellite": "LANDSAT_8",
+      "acquisition_date": "2020-08-05T10:57:31.938684+00:00",
+      "city": "meknes",
+      "theme": "ndvi",
+      "crs": "EPSG:32630",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "units": "dimensionless index",
+      "bounds": [
+        -5.6033202,
+        33.8438652,
+        -5.4675763,
+        33.9238384
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+      "paths": [
+        {
+          "path": "processed/meknes/landsat/LC08_L2SP_201037_20200805_20200916_02_T1/ndvi.tif",
+          "bytes": 385322,
+          "sha256": "200f920ba9d038b7fbbf4e681eb3f0b6581b6fe1759ae43a191b9f981c7a7e8e"
+        },
+        {
+          "path": "processed/meknes/landsat/LC08_L2SP_201037_20200805_20200916_02_T1/manifest.json",
+          "bytes": 28057,
+          "sha256": "22503b8f9a4567d58edf809e27a1f9b7fa71a14f03e011847dfadaacc51a9b1c"
+        },
+        {
+          "path": "raw/landsat/meknes/LC08_L2SP_201037_20200805_20200916_02_T1/LC08_L2SP_201037_20200805_20200916_02_T1_MTL.txt",
+          "bytes": 15422,
+          "sha256": "2167213107318f95e8dcd05c58ea0cda9257b26b911160df2db89bb8485bb420"
+        }
+      ],
+      "quality": {
+        "study_pixels": 80460,
+        "scene_covered_pixels": 80460,
+        "valid_pixels": 80460,
+        "missing_pixels": 0,
+        "valid_percent": 100.0,
+        "missing_percent": 0.0,
+        "minimum": -0.043637435883283615,
+        "maximum": 0.8252818584442139,
+        "mean": 0.22501444816589355,
+        "clear_fraction_municipality": 1.0,
+        "scene_cloud_cover": 0.14
+      },
+      "license": "Public domain (USGS)",
+      "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+      "recorded_at": "2026-12-10T19:36:50.973587+00:00"
+    },
+    "landsat-ndbi-meknes-2020-08-05": {
+      "id": "landsat-ndbi-meknes-2020-08-05",
+      "source": "USGS Landsat Collection 2 Level-2 (via Microsoft Planetary Computer)",
+      "dataset": "LC08_L2SP_201037_20200805_20200916_02_T1",
+      "satellite": "LANDSAT_8",
+      "acquisition_date": "2020-08-05T10:57:31.938684+00:00",
+      "city": "meknes",
+      "theme": "ndbi",
+      "crs": "EPSG:32630",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "units": "dimensionless index",
+      "bounds": [
+        -5.6033202,
+        33.8438652,
+        -5.4675763,
+        33.9238384
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+      "paths": [
+        {
+          "path": "processed/meknes/landsat/LC08_L2SP_201037_20200805_20200916_02_T1/ndbi.tif",
+          "bytes": 409556,
+          "sha256": "593a93199e171a77a5831ff1424ca006d2d99a0e894f10294c21ed0b9e13fb78"
+        },
+        {
+          "path": "processed/meknes/landsat/LC08_L2SP_201037_20200805_20200916_02_T1/manifest.json",
+          "bytes": 28057,
+          "sha256": "22503b8f9a4567d58edf809e27a1f9b7fa71a14f03e011847dfadaacc51a9b1c"
+        },
+        {
+          "path": "raw/landsat/meknes/LC08_L2SP_201037_20200805_20200916_02_T1/LC08_L2SP_201037_20200805_20200916_02_T1_MTL.txt",
+          "bytes": 15422,
+          "sha256": "2167213107318f95e8dcd05c58ea0cda9257b26b911160df2db89bb8485bb420"
+        }
+      ],
+      "quality": {
+        "study_pixels": 80460,
+        "scene_covered_pixels": 80460,
+        "valid_pixels": 80458,
+        "missing_pixels": 2,
+        "valid_percent": 99.9975142928163,
+        "missing_percent": 0.002485707183693761,
+        "minimum": -0.4712366759777069,
+        "maximum": 0.44411998987197876,
+        "mean": 0.05501685291528702,
+        "clear_fraction_municipality": 1.0,
+        "scene_cloud_cover": 0.14
+      },
+      "license": "Public domain (USGS)",
+      "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+      "recorded_at": "2026-12-10T19:36:50.974762+00:00"
+    },
+    "landsat-lst-meknes-2024-08-16": {
+      "id": "landsat-lst-meknes-2024-08-16",
+      "source": "USGS Landsat Collection 2 Level-2 (via Microsoft Planetary Computer)",
+      "dataset": "LC08_L2SP_201037_20240816_20240822_02_T1",
+      "satellite": "LANDSAT_8",
+      "acquisition_date": "2024-08-16T10:57:15.908579+00:00",
+      "city": "meknes",
+      "theme": "lst",
+      "crs": "EPSG:32630",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "units": "K (stored; displayed in °C)",
+      "bounds": [
+        -5.6033202,
+        33.8438652,
+        -5.4675763,
+        33.9238384
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+      "paths": [
+        {
+          "path": "processed/meknes/landsat/LC08_L2SP_201037_20240816_20240822_02_T1/lst.tif",
+          "bytes": 263066,
+          "sha256": "89823a72b8132ecbcf001d9b34d619657a23237e3a343a11a7113f65b76d8a67"
+        },
+        {
+          "path": "processed/meknes/landsat/LC08_L2SP_201037_20240816_20240822_02_T1/manifest.json",
+          "bytes": 28012,
+          "sha256": "3316ef65ab167e55c9b254d5051e339919909cb59ffa52e9988959fa9fee39e9"
+        },
+        {
+          "path": "raw/landsat/meknes/LC08_L2SP_201037_20240816_20240822_02_T1/LC08_L2SP_201037_20240816_20240822_02_T1_MTL.txt",
+          "bytes": 15407,
+          "sha256": "c822f010a8f6e551f162b59b01a2612ca128c5c44b18c34e181fcf6304ca62b9"
+        }
+      ],
+      "quality": {
+        "study_pixels": 80460,
+        "scene_covered_pixels": 80460,
+        "valid_pixels": 80460,
+        "missing_pixels": 0,
+        "valid_percent": 100.0,
+        "missing_percent": 0.0,
+        "minimum": 307.59613037109375,
+        "maximum": 329.061279296875,
+        "mean": 319.4721374511719,
+        "clear_fraction_municipality": 1.0,
+        "scene_cloud_cover": 0.0
+      },
+      "license": "Public domain (USGS)",
+      "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+      "recorded_at": "2026-12-10T19:36:54.034716+00:00"
+    },
+    "landsat-ndvi-meknes-2024-08-16": {
+      "id": "landsat-ndvi-meknes-2024-08-16",
+      "source": "USGS Landsat Collection 2 Level-2 (via Microsoft Planetary Computer)",
+      "dataset": "LC08_L2SP_201037_20240816_20240822_02_T1",
+      "satellite": "LANDSAT_8",
+      "acquisition_date": "2024-08-16T10:57:15.908579+00:00",
+      "city": "meknes",
+      "theme": "ndvi",
+      "crs": "EPSG:32630",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "units": "dimensionless index",
+      "bounds": [
+        -5.6033202,
+        33.8438652,
+        -5.4675763,
+        33.9238384
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+      "paths": [
+        {
+          "path": "processed/meknes/landsat/LC08_L2SP_201037_20240816_20240822_02_T1/ndvi.tif",
+          "bytes": 387486,
+          "sha256": "d5d159f993e51ec517ad515de3403f02ef8adbc87f06697ee94ee7c1d3340d79"
+        },
+        {
+          "path": "processed/meknes/landsat/LC08_L2SP_201037_20240816_20240822_02_T1/manifest.json",
+          "bytes": 28012,
+          "sha256": "3316ef65ab167e55c9b254d5051e339919909cb59ffa52e9988959fa9fee39e9"
+        },
+        {
+          "path": "raw/landsat/meknes/LC08_L2SP_201037_20240816_20240822_02_T1/LC08_L2SP_201037_20240816_20240822_02_T1_MTL.txt",
+          "bytes": 15407,
+          "sha256": "c822f010a8f6e551f162b59b01a2612ca128c5c44b18c34e181fcf6304ca62b9"
+        }
+      ],
+      "quality": {
+        "study_pixels": 80460,
+        "scene_covered_pixels": 80460,
+        "valid_pixels": 80460,
+        "missing_pixels": 0,
+        "valid_percent": 100.0,
+        "missing_percent": 0.0,
+        "minimum": -0.027048075571656227,
+        "maximum": 0.893900454044342,
+        "mean": 0.21812602877616882,
+        "clear_fraction_municipality": 1.0,
+        "scene_cloud_cover": 0.0
+      },
+      "license": "Public domain (USGS)",
+      "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+      "recorded_at": "2026-12-10T19:36:54.036064+00:00"
+    },
+    "landsat-ndbi-meknes-2024-08-16": {
+      "id": "landsat-ndbi-meknes-2024-08-16",
+      "source": "USGS Landsat Collection 2 Level-2 (via Microsoft Planetary Computer)",
+      "dataset": "LC08_L2SP_201037_20240816_20240822_02_T1",
+      "satellite": "LANDSAT_8",
+      "acquisition_date": "2024-08-16T10:57:15.908579+00:00",
+      "city": "meknes",
+      "theme": "ndbi",
+      "crs": "EPSG:32630",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "units": "dimensionless index",
+      "bounds": [
+        -5.6033202,
+        33.8438652,
+        -5.4675763,
+        33.9238384
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+      "paths": [
+        {
+          "path": "processed/meknes/landsat/LC08_L2SP_201037_20240816_20240822_02_T1/ndbi.tif",
+          "bytes": 412946,
+          "sha256": "be3109f931e14a1808e8ce4719e48092a693cf3bb8d71b14d7089e25a6c3f58e"
+        },
+        {
+          "path": "processed/meknes/landsat/LC08_L2SP_201037_20240816_20240822_02_T1/manifest.json",
+          "bytes": 28012,
+          "sha256": "3316ef65ab167e55c9b254d5051e339919909cb59ffa52e9988959fa9fee39e9"
+        },
+        {
+          "path": "raw/landsat/meknes/LC08_L2SP_201037_20240816_20240822_02_T1/LC08_L2SP_201037_20240816_20240822_02_T1_MTL.txt",
+          "bytes": 15407,
+          "sha256": "c822f010a8f6e551f162b59b01a2612ca128c5c44b18c34e181fcf6304ca62b9"
+        }
+      ],
+      "quality": {
+        "study_pixels": 80460,
+        "scene_covered_pixels": 80460,
+        "valid_pixels": 80460,
+        "missing_pixels": 0,
+        "valid_percent": 100.0,
+        "missing_percent": 0.0,
+        "minimum": -0.5322760939598083,
+        "maximum": 0.3910795748233795,
+        "mean": 0.04418756812810898,
+        "clear_fraction_municipality": 1.0,
+        "scene_cloud_cover": 0.0
+      },
+      "license": "Public domain (USGS)",
+      "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+      "recorded_at": "2026-12-10T19:36:54.037434+00:00"
+    },
+    "landsat-lst-fes-2015-08-17": {
+      "id": "landsat-lst-fes-2015-08-17",
+      "source": "USGS Landsat Collection 2 Level-2 (via Microsoft Planetary Computer)",
+      "dataset": "LC08_L2SP_200037_20150817_20200908_02_T1",
+      "satellite": "LANDSAT_8",
+      "acquisition_date": "2015-08-17T10:51:07.210286+00:00",
+      "city": "fes",
+      "theme": "lst",
+      "crs": "EPSG:32630",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "units": "K (stored; displayed in °C)",
+      "bounds": [
+        -5.0781791,
+        33.9764285,
+        -4.9377101,
+        34.0755055
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+      "paths": [
+        {
+          "path": "processed/fes/landsat/LC08_L2SP_200037_20150817_20200908_02_T1/lst.tif",
+          "bytes": 345934,
+          "sha256": "e5a2adecea456f6d850f5d38595a351944ba99f39d9b6c891bba3f69efc686c8"
+        },
+        {
+          "path": "processed/fes/landsat/LC08_L2SP_200037_20150817_20200908_02_T1/manifest.json",
+          "bytes": 28030,
+          "sha256": "2ad6849cdc263f9e3b47e5a426f48753d216773d418c7d2510dbf1b13d2fb71d"
+        },
+        {
+          "path": "raw/landsat/fes/LC08_L2SP_200037_20150817_20200908_02_T1/LC08_L2SP_200037_20150817_20200908_02_T1_MTL.txt",
+          "bytes": 15390,
+          "sha256": "13a4e27a82fbf826c7556c9f300de87c5e9c37a12cf7329dbee377e18545f56c"
+        }
+      ],
+      "quality": {
+        "study_pixels": 108563,
+        "scene_covered_pixels": 108563,
+        "valid_pixels": 108563,
+        "missing_pixels": 0,
+        "valid_percent": 100.0,
+        "missing_percent": 0.0,
+        "minimum": 305.4803771972656,
+        "maximum": 328.637451171875,
+        "mean": 317.62554931640625,
+        "clear_fraction_municipality": 1.0,
+        "scene_cloud_cover": 0.0
+      },
+      "license": "Public domain (USGS)",
+      "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+      "recorded_at": "2026-12-10T19:36:57.297783+00:00"
+    },
+    "landsat-ndvi-fes-2015-08-17": {
+      "id": "landsat-ndvi-fes-2015-08-17",
+      "source": "USGS Landsat Collection 2 Level-2 (via Microsoft Planetary Computer)",
+      "dataset": "LC08_L2SP_200037_20150817_20200908_02_T1",
+      "satellite": "LANDSAT_8",
+      "acquisition_date": "2015-08-17T10:51:07.210286+00:00",
+      "city": "fes",
+      "theme": "ndvi",
+      "crs": "EPSG:32630",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "units": "dimensionless index",
+      "bounds": [
+        -5.0781791,
+        33.9764285,
+        -4.9377101,
+        34.0755055
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+      "paths": [
+        {
+          "path": "processed/fes/landsat/LC08_L2SP_200037_20150817_20200908_02_T1/ndvi.tif",
+          "bytes": 515608,
+          "sha256": "9091678dfd78c51afeb82af9b104af7d3a86cb5f89c0ac83eda3aafd3685387b"
+        },
+        {
+          "path": "processed/fes/landsat/LC08_L2SP_200037_20150817_20200908_02_T1/manifest.json",
+          "bytes": 28030,
+          "sha256": "2ad6849cdc263f9e3b47e5a426f48753d216773d418c7d2510dbf1b13d2fb71d"
+        },
+        {
+          "path": "raw/landsat/fes/LC08_L2SP_200037_20150817_20200908_02_T1/LC08_L2SP_200037_20150817_20200908_02_T1_MTL.txt",
+          "bytes": 15390,
+          "sha256": "13a4e27a82fbf826c7556c9f300de87c5e9c37a12cf7329dbee377e18545f56c"
+        }
+      ],
+      "quality": {
+        "study_pixels": 108563,
+        "scene_covered_pixels": 108563,
+        "valid_pixels": 108563,
+        "missing_pixels": 0,
+        "valid_percent": 100.0,
+        "missing_percent": 0.0,
+        "minimum": -0.3095897436141968,
+        "maximum": 0.9165791273117065,
+        "mean": 0.19189347326755524,
+        "clear_fraction_municipality": 1.0,
+        "scene_cloud_cover": 0.0
+      },
+      "license": "Public domain (USGS)",
+      "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+      "recorded_at": "2026-12-10T19:36:57.299555+00:00"
+    },
+    "landsat-ndbi-fes-2015-08-17": {
+      "id": "landsat-ndbi-fes-2015-08-17",
+      "source": "USGS Landsat Collection 2 Level-2 (via Microsoft Planetary Computer)",
+      "dataset": "LC08_L2SP_200037_20150817_20200908_02_T1",
+      "satellite": "LANDSAT_8",
+      "acquisition_date": "2015-08-17T10:51:07.210286+00:00",
+      "city": "fes",
+      "theme": "ndbi",
+      "crs": "EPSG:32630",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "units": "dimensionless index",
+      "bounds": [
+        -5.0781791,
+        33.9764285,
+        -4.9377101,
+        34.0755055
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+      "paths": [
+        {
+          "path": "processed/fes/landsat/LC08_L2SP_200037_20150817_20200908_02_T1/ndbi.tif",
+          "bytes": 550696,
+          "sha256": "5d77e7b945a7d6debab48e06acb2db853cda9fccd0f1fb77431bc01892f575f6"
+        },
+        {
+          "path": "processed/fes/landsat/LC08_L2SP_200037_20150817_20200908_02_T1/manifest.json",
+          "bytes": 28030,
+          "sha256": "2ad6849cdc263f9e3b47e5a426f48753d216773d418c7d2510dbf1b13d2fb71d"
+        },
+        {
+          "path": "raw/landsat/fes/LC08_L2SP_200037_20150817_20200908_02_T1/LC08_L2SP_200037_20150817_20200908_02_T1_MTL.txt",
+          "bytes": 15390,
+          "sha256": "13a4e27a82fbf826c7556c9f300de87c5e9c37a12cf7329dbee377e18545f56c"
+        }
+      ],
+      "quality": {
+        "study_pixels": 108563,
+        "scene_covered_pixels": 108563,
+        "valid_pixels": 108560,
+        "missing_pixels": 3,
+        "valid_percent": 99.99723662758029,
+        "missing_percent": 0.002763372419701003,
+        "minimum": -0.4845915138721466,
+        "maximum": 0.47022485733032227,
+        "mean": 0.046105679124593735,
+        "clear_fraction_municipality": 1.0,
+        "scene_cloud_cover": 0.0
+      },
+      "license": "Public domain (USGS)",
+      "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+      "recorded_at": "2026-12-10T19:36:57.301487+00:00"
+    },
+    "landsat-lst-fes-2020-09-15": {
+      "id": "landsat-lst-fes-2020-09-15",
+      "source": "USGS Landsat Collection 2 Level-2 (via Microsoft Planetary Computer)",
+      "dataset": "LC08_L2SP_200037_20200915_20200919_02_T1",
+      "satellite": "LANDSAT_8",
+      "acquisition_date": "2020-09-15T10:51:38.238561+00:00",
+      "city": "fes",
+      "theme": "lst",
+      "crs": "EPSG:32630",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "units": "K (stored; displayed in °C)",
+      "bounds": [
+        -5.0781791,
+        33.9764285,
+        -4.9377101,
+        34.0755055
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+      "paths": [
+        {
+          "path": "processed/fes/landsat/LC08_L2SP_200037_20200915_20200919_02_T1/lst.tif",
+          "bytes": 344754,
+          "sha256": "b6e5653f7ecca04181769252012c51e61a304a15eadbc8c79c9c665e73a1c35c"
+        },
+        {
+          "path": "processed/fes/landsat/LC08_L2SP_200037_20200915_20200919_02_T1/manifest.json",
+          "bytes": 28061,
+          "sha256": "adcddb92000d9358b04835d4a4f77b6c7ed1f5524922921498d5833758cea2c0"
+        },
+        {
+          "path": "raw/landsat/fes/LC08_L2SP_200037_20200915_20200919_02_T1/LC08_L2SP_200037_20200915_20200919_02_T1_MTL.txt",
+          "bytes": 15423,
+          "sha256": "f71056b3587c62322969d2bac17c68041fbf8e69ea4fce15307e86c40e18856e"
+        }
+      ],
+      "quality": {
+        "study_pixels": 108563,
+        "scene_covered_pixels": 108563,
+        "valid_pixels": 108563,
+        "missing_pixels": 0,
+        "valid_percent": 100.0,
+        "missing_percent": 0.0,
+        "minimum": 304.4276123046875,
+        "maximum": 325.3766784667969,
+        "mean": 314.149169921875,
+        "clear_fraction_municipality": 1.0,
+        "scene_cloud_cover": 0.02
+      },
+      "license": "Public domain (USGS)",
+      "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+      "recorded_at": "2026-12-10T19:37:00.207277+00:00"
+    },
+    "landsat-ndvi-fes-2020-09-15": {
+      "id": "landsat-ndvi-fes-2020-09-15",
+      "source": "USGS Landsat Collection 2 Level-2 (via Microsoft Planetary Computer)",
+      "dataset": "LC08_L2SP_200037_20200915_20200919_02_T1",
+      "satellite": "LANDSAT_8",
+      "acquisition_date": "2020-09-15T10:51:38.238561+00:00",
+      "city": "fes",
+      "theme": "ndvi",
+      "crs": "EPSG:32630",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "units": "dimensionless index",
+      "bounds": [
+        -5.0781791,
+        33.9764285,
+        -4.9377101,
+        34.0755055
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+      "paths": [
+        {
+          "path": "processed/fes/landsat/LC08_L2SP_200037_20200915_20200919_02_T1/ndvi.tif",
+          "bytes": 515352,
+          "sha256": "a51a5b724bc5e2ace04630852b46a4de71fb813f149900fd7df294b37dd27448"
+        },
+        {
+          "path": "processed/fes/landsat/LC08_L2SP_200037_20200915_20200919_02_T1/manifest.json",
+          "bytes": 28061,
+          "sha256": "adcddb92000d9358b04835d4a4f77b6c7ed1f5524922921498d5833758cea2c0"
+        },
+        {
+          "path": "raw/landsat/fes/LC08_L2SP_200037_20200915_20200919_02_T1/LC08_L2SP_200037_20200915_20200919_02_T1_MTL.txt",
+          "bytes": 15423,
+          "sha256": "f71056b3587c62322969d2bac17c68041fbf8e69ea4fce15307e86c40e18856e"
+        }
+      ],
+      "quality": {
+        "study_pixels": 108563,
+        "scene_covered_pixels": 108563,
+        "valid_pixels": 108562,
+        "missing_pixels": 1,
+        "valid_percent": 99.99907887586009,
+        "missing_percent": 0.0009211241399003343,
+        "minimum": -0.2444796860218048,
+        "maximum": 0.8930985331535339,
+        "mean": 0.18311013281345367,
+        "clear_fraction_municipality": 1.0,
+        "scene_cloud_cover": 0.02
+      },
+      "license": "Public domain (USGS)",
+      "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+      "recorded_at": "2026-12-10T19:37:00.209022+00:00"
+    },
+    "landsat-ndbi-fes-2020-09-15": {
+      "id": "landsat-ndbi-fes-2020-09-15",
+      "source": "USGS Landsat Collection 2 Level-2 (via Microsoft Planetary Computer)",
+      "dataset": "LC08_L2SP_200037_20200915_20200919_02_T1",
+      "satellite": "LANDSAT_8",
+      "acquisition_date": "2020-09-15T10:51:38.238561+00:00",
+      "city": "fes",
+      "theme": "ndbi",
+      "crs": "EPSG:32630",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "units": "dimensionless index",
+      "bounds": [
+        -5.0781791,
+        33.9764285,
+        -4.9377101,
+        34.0755055
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+      "paths": [
+        {
+          "path": "processed/fes/landsat/LC08_L2SP_200037_20200915_20200919_02_T1/ndbi.tif",
+          "bytes": 548320,
+          "sha256": "817f5ca3ddb302864960309e6b0f804e676bcc0fa79ab56c3fd4815db11cd5a4"
+        },
+        {
+          "path": "processed/fes/landsat/LC08_L2SP_200037_20200915_20200919_02_T1/manifest.json",
+          "bytes": 28061,
+          "sha256": "adcddb92000d9358b04835d4a4f77b6c7ed1f5524922921498d5833758cea2c0"
+        },
+        {
+          "path": "raw/landsat/fes/LC08_L2SP_200037_20200915_20200919_02_T1/LC08_L2SP_200037_20200915_20200919_02_T1_MTL.txt",
+          "bytes": 15423,
+          "sha256": "f71056b3587c62322969d2bac17c68041fbf8e69ea4fce15307e86c40e18856e"
+        }
+      ],
+      "quality": {
+        "study_pixels": 108563,
+        "scene_covered_pixels": 108563,
+        "valid_pixels": 108563,
+        "missing_pixels": 0,
+        "valid_percent": 100.0,
+        "missing_percent": 0.0,
+        "minimum": -0.47938233613967896,
+        "maximum": 0.3621358871459961,
+        "mean": 0.05992911756038666,
+        "clear_fraction_municipality": 1.0,
+        "scene_cloud_cover": 0.02
+      },
+      "license": "Public domain (USGS)",
+      "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+      "recorded_at": "2026-12-10T19:37:00.210890+00:00"
+    },
+    "landsat-lst-fes-2024-06-30": {
+      "id": "landsat-lst-fes-2024-06-30",
+      "source": "USGS Landsat Collection 2 Level-2 (via Microsoft Planetary Computer)",
+      "dataset": "LC09_L2SP_200037_20240630_20240702_02_T1",
+      "satellite": "LANDSAT_9",
+      "acquisition_date": "2024-06-30T10:50:32.481555+00:00",
+      "city": "fes",
+      "theme": "lst",
+      "crs": "EPSG:32630",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "units": "K (stored; displayed in °C)",
+      "bounds": [
+        -5.0781791,
+        33.9764285,
+        -4.9377101,
+        34.0755055
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+      "paths": [
+        {
+          "path": "processed/fes/landsat/LC09_L2SP_200037_20240630_20240702_02_T1/lst.tif",
+          "bytes": 343450,
+          "sha256": "087a56a7e752111f19d68f9f8e1a814e68e9d5c4cfd1be182a0a9cd5705abc23"
+        },
+        {
+          "path": "processed/fes/landsat/LC09_L2SP_200037_20240630_20240702_02_T1/manifest.json",
+          "bytes": 27933,
+          "sha256": "8cbd6e67954d163c3c8350b1ef4b390859778b3fa39581b8b3bcc26a4a25b702"
+        },
+        {
+          "path": "raw/landsat/fes/LC09_L2SP_200037_20240630_20240702_02_T1/LC09_L2SP_200037_20240630_20240702_02_T1_MTL.txt",
+          "bytes": 15254,
+          "sha256": "5eae8f1ce610083c1d8df3d77a97f6f8aa67fd3a414dfbc7375be178f279321f"
+        }
+      ],
+      "quality": {
+        "study_pixels": 108563,
+        "scene_covered_pixels": 108563,
+        "valid_pixels": 108560,
+        "missing_pixels": 3,
+        "valid_percent": 99.99723662758029,
+        "missing_percent": 0.002763372419701003,
+        "minimum": 302.3186950683594,
+        "maximum": 325.7834167480469,
+        "mean": 314.5890197753906,
+        "clear_fraction_municipality": 0.9999723609294098,
+        "scene_cloud_cover": 0.0
+      },
+      "license": "Public domain (USGS)",
+      "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+      "recorded_at": "2026-12-10T19:37:03.124697+00:00"
+    },
+    "landsat-ndvi-fes-2024-06-30": {
+      "id": "landsat-ndvi-fes-2024-06-30",
+      "source": "USGS Landsat Collection 2 Level-2 (via Microsoft Planetary Computer)",
+      "dataset": "LC09_L2SP_200037_20240630_20240702_02_T1",
+      "satellite": "LANDSAT_9",
+      "acquisition_date": "2024-06-30T10:50:32.481555+00:00",
+      "city": "fes",
+      "theme": "ndvi",
+      "crs": "EPSG:32630",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "units": "dimensionless index",
+      "bounds": [
+        -5.0781791,
+        33.9764285,
+        -4.9377101,
+        34.0755055
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+      "paths": [
+        {
+          "path": "processed/fes/landsat/LC09_L2SP_200037_20240630_20240702_02_T1/ndvi.tif",
+          "bytes": 517144,
+          "sha256": "267f7ba4a4a5090fa57657afd385cb974b24744c8eab906630cf7ab9278acecb"
+        },
+        {
+          "path": "processed/fes/landsat/LC09_L2SP_200037_20240630_20240702_02_T1/manifest.json",
+          "bytes": 27933,
+          "sha256": "8cbd6e67954d163c3c8350b1ef4b390859778b3fa39581b8b3bcc26a4a25b702"
+        },
+        {
+          "path": "raw/landsat/fes/LC09_L2SP_200037_20240630_20240702_02_T1/LC09_L2SP_200037_20240630_20240702_02_T1_MTL.txt",
+          "bytes": 15254,
+          "sha256": "5eae8f1ce610083c1d8df3d77a97f6f8aa67fd3a414dfbc7375be178f279321f"
+        }
+      ],
+      "quality": {
+        "study_pixels": 108563,
+        "scene_covered_pixels": 108563,
+        "valid_pixels": 108560,
+        "missing_pixels": 3,
+        "valid_percent": 99.99723662758029,
+        "missing_percent": 0.002763372419701003,
+        "minimum": -0.699368417263031,
+        "maximum": 0.9025934338569641,
+        "mean": 0.18304181098937988,
+        "clear_fraction_municipality": 0.9999723609294098,
+        "scene_cloud_cover": 0.0
+      },
+      "license": "Public domain (USGS)",
+      "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+      "recorded_at": "2026-12-10T19:37:03.126714+00:00"
+    },
+    "landsat-ndbi-fes-2024-06-30": {
+      "id": "landsat-ndbi-fes-2024-06-30",
+      "source": "USGS Landsat Collection 2 Level-2 (via Microsoft Planetary Computer)",
+      "dataset": "LC09_L2SP_200037_20240630_20240702_02_T1",
+      "satellite": "LANDSAT_9",
+      "acquisition_date": "2024-06-30T10:50:32.481555+00:00",
+      "city": "fes",
+      "theme": "ndbi",
+      "crs": "EPSG:32630",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "units": "dimensionless index",
+      "bounds": [
+        -5.0781791,
+        33.9764285,
+        -4.9377101,
+        34.0755055
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+      "paths": [
+        {
+          "path": "processed/fes/landsat/LC09_L2SP_200037_20240630_20240702_02_T1/ndbi.tif",
+          "bytes": 547280,
+          "sha256": "9f2acd9d0e4670479fe692d1927767b00848acb1bd0c33b9a61f1c40f017e027"
+        },
+        {
+          "path": "processed/fes/landsat/LC09_L2SP_200037_20240630_20240702_02_T1/manifest.json",
+          "bytes": 27933,
+          "sha256": "8cbd6e67954d163c3c8350b1ef4b390859778b3fa39581b8b3bcc26a4a25b702"
+        },
+        {
+          "path": "raw/landsat/fes/LC09_L2SP_200037_20240630_20240702_02_T1/LC09_L2SP_200037_20240630_20240702_02_T1_MTL.txt",
+          "bytes": 15254,
+          "sha256": "5eae8f1ce610083c1d8df3d77a97f6f8aa67fd3a414dfbc7375be178f279321f"
+        }
+      ],
+      "quality": {
+        "study_pixels": 108563,
+        "scene_covered_pixels": 108563,
+        "valid_pixels": 108560,
+        "missing_pixels": 3,
+        "valid_percent": 99.99723662758029,
+        "missing_percent": 0.002763372419701003,
+        "minimum": -0.5226035714149475,
+        "maximum": 0.5026469826698303,
+        "mean": 0.043682388961315155,
+        "clear_fraction_municipality": 0.9999723609294098,
+        "scene_cloud_cover": 0.0
+      },
+      "license": "Public domain (USGS)",
+      "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+      "recorded_at": "2026-12-10T19:37:03.128877+00:00"
+    },
+    "landsat-lst-fes-2025-08-20": {
+      "id": "landsat-lst-fes-2025-08-20",
+      "source": "USGS Landsat Collection 2 Level-2 (via Microsoft Planetary Computer)",
+      "dataset": "LC09_L2SP_200036_20250820_20250821_02_T1",
+      "satellite": "LANDSAT_9",
+      "acquisition_date": "2025-08-20T10:51:06.046357+00:00",
+      "city": "fes",
+      "theme": "lst",
+      "crs": "EPSG:32630",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "units": "K (stored; displayed in °C)",
+      "bounds": [
+        -5.0781791,
+        33.9764285,
+        -4.9377101,
+        34.0755055
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+      "paths": [
+        {
+          "path": "processed/fes/landsat/LC09_L2SP_200036_20250820_20250821_02_T1/lst.tif",
+          "bytes": 346314,
+          "sha256": "30c24050cad1829d888488c17a30ae19d5aaadcc3dc6a0ae6e3df3b7d9ee1890"
+        },
+        {
+          "path": "processed/fes/landsat/LC09_L2SP_200036_20250820_20250821_02_T1/manifest.json",
+          "bytes": 27884,
+          "sha256": "9a0ca9414aa1e3bad657857c4749a2f2bf792a3800bb143dbd473681d43917df"
+        },
+        {
+          "path": "raw/landsat/fes/LC09_L2SP_200036_20250820_20250821_02_T1/LC09_L2SP_200036_20250820_20250821_02_T1_MTL.txt",
+          "bytes": 15288,
+          "sha256": "c5db7917a5368e2bb20774b5482e3e4ee484528ddd2871a27807e9c9692bd27f"
+        }
+      ],
+      "quality": {
+        "study_pixels": 108563,
+        "scene_covered_pixels": 108563,
+        "valid_pixels": 108563,
+        "missing_pixels": 0,
+        "valid_percent": 100.0,
+        "missing_percent": 0.0,
+        "minimum": 305.2035217285156,
+        "maximum": 327.724853515625,
+        "mean": 318.08294677734375,
+        "clear_fraction_municipality": 1.0,
+        "scene_cloud_cover": 0.0
+      },
+      "license": "Public domain (USGS)",
+      "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+      "recorded_at": "2026-12-10T19:37:07.145764+00:00"
+    },
+    "landsat-ndvi-fes-2025-08-20": {
+      "id": "landsat-ndvi-fes-2025-08-20",
+      "source": "USGS Landsat Collection 2 Level-2 (via Microsoft Planetary Computer)",
+      "dataset": "LC09_L2SP_200036_20250820_20250821_02_T1",
+      "satellite": "LANDSAT_9",
+      "acquisition_date": "2025-08-20T10:51:06.046357+00:00",
+      "city": "fes",
+      "theme": "ndvi",
+      "crs": "EPSG:32630",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "units": "dimensionless index",
+      "bounds": [
+        -5.0781791,
+        33.9764285,
+        -4.9377101,
+        34.0755055
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+      "paths": [
+        {
+          "path": "processed/fes/landsat/LC09_L2SP_200036_20250820_20250821_02_T1/ndvi.tif",
+          "bytes": 519258,
+          "sha256": "879420d78cdba3d584804cac174828cf853f3ad5157eff862a77ce92c58ff4a0"
+        },
+        {
+          "path": "processed/fes/landsat/LC09_L2SP_200036_20250820_20250821_02_T1/manifest.json",
+          "bytes": 27884,
+          "sha256": "9a0ca9414aa1e3bad657857c4749a2f2bf792a3800bb143dbd473681d43917df"
+        },
+        {
+          "path": "raw/landsat/fes/LC09_L2SP_200036_20250820_20250821_02_T1/LC09_L2SP_200036_20250820_20250821_02_T1_MTL.txt",
+          "bytes": 15288,
+          "sha256": "c5db7917a5368e2bb20774b5482e3e4ee484528ddd2871a27807e9c9692bd27f"
+        }
+      ],
+      "quality": {
+        "study_pixels": 108563,
+        "scene_covered_pixels": 108563,
+        "valid_pixels": 108563,
+        "missing_pixels": 0,
+        "valid_percent": 100.0,
+        "missing_percent": 0.0,
+        "minimum": -0.5378941297531128,
+        "maximum": 0.8781251311302185,
+        "mean": 0.16826505959033966,
+        "clear_fraction_municipality": 1.0,
+        "scene_cloud_cover": 0.0
+      },
+      "license": "Public domain (USGS)",
+      "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+      "recorded_at": "2026-12-10T19:37:07.147871+00:00"
+    },
+    "landsat-ndbi-fes-2025-08-20": {
+      "id": "landsat-ndbi-fes-2025-08-20",
+      "source": "USGS Landsat Collection 2 Level-2 (via Microsoft Planetary Computer)",
+      "dataset": "LC09_L2SP_200036_20250820_20250821_02_T1",
+      "satellite": "LANDSAT_9",
+      "acquisition_date": "2025-08-20T10:51:06.046357+00:00",
+      "city": "fes",
+      "theme": "ndbi",
+      "crs": "EPSG:32630",
+      "resolution": [
+        30.0,
+        30.0
+      ],
+      "units": "dimensionless index",
+      "bounds": [
+        -5.0781791,
+        33.9764285,
+        -4.9377101,
+        34.0755055
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+      "paths": [
+        {
+          "path": "processed/fes/landsat/LC09_L2SP_200036_20250820_20250821_02_T1/ndbi.tif",
+          "bytes": 549052,
+          "sha256": "9beea93d4936b44b769981b6be30f0888738edc3d9f6ede7f9eed7aa990c034b"
+        },
+        {
+          "path": "processed/fes/landsat/LC09_L2SP_200036_20250820_20250821_02_T1/manifest.json",
+          "bytes": 27884,
+          "sha256": "9a0ca9414aa1e3bad657857c4749a2f2bf792a3800bb143dbd473681d43917df"
+        },
+        {
+          "path": "raw/landsat/fes/LC09_L2SP_200036_20250820_20250821_02_T1/LC09_L2SP_200036_20250820_20250821_02_T1_MTL.txt",
+          "bytes": 15288,
+          "sha256": "c5db7917a5368e2bb20774b5482e3e4ee484528ddd2871a27807e9c9692bd27f"
+        }
+      ],
+      "quality": {
+        "study_pixels": 108563,
+        "scene_covered_pixels": 108563,
+        "valid_pixels": 108563,
+        "missing_pixels": 0,
+        "valid_percent": 100.0,
+        "missing_percent": 0.0,
+        "minimum": -0.8683519959449768,
+        "maximum": 0.628652036190033,
+        "mean": 0.05045711249113083,
+        "clear_fraction_municipality": 1.0,
+        "scene_cloud_cover": 0.0
+      },
+      "license": "Public domain (USGS)",
+      "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+      "recorded_at": "2026-12-10T19:37:07.149986+00:00"
+    },
+    "sentinel2-ndvi-meknes-2018-07-08": {
+      "id": "sentinel2-ndvi-meknes-2018-07-08",
+      "source": "ESA Copernicus Sentinel-2 L2A (via Microsoft Planetary Computer)",
+      "dataset": "S2B_MSIL2A_20180708T105619_R094_T30STC_20201011T133121",
+      "acquisition_date": "2018-07-08T10:56:19.024000Z",
+      "city": "meknes",
+      "theme": "ndvi",
+      "crs": "EPSG:32630",
+      "resolution": [
+        10,
+        10
+      ],
+      "units": "dimensionless index",
+      "bounds": [
+        -5.6164211091513945,
+        33.830552256831,
+        -5.454556044115345,
+        33.937079252728765
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Sentinel-2 L2A BOA reflectance = (DN)/10000 (processing baseline 2.12); SCL classes 4,5,6,7 retained (clouds, shadows, cirrus, snow, saturated and dark pixels masked); NDVI=(B08-B04)/(B08+B04) at 10 m; NDBI=(B11-B8A)/(B11+B8A) at 20 m; native UTM grid, clipped to the municipal boundary.",
+      "paths": [
+        {
+          "path": "processed/meknes/sentinel2/S2B_MSIL2A_20180708T105619_R094_T30STC_20201011T133121/ndvi.tif",
+          "bytes": 3143131,
+          "sha256": "0dd0c50cd38531f068337fe093feb009e6dd9edae83a2dca855dc6af1d187781"
+        },
+        {
+          "path": "processed/meknes/sentinel2/S2B_MSIL2A_20180708T105619_R094_T30STC_20201011T133121/manifest.json",
+          "bytes": 5138,
+          "sha256": "442fe86f2d4efeabdcbb31ee27c9932814c13d29f913f8dece9cfad5efd9d076"
+        }
+      ],
+      "quality": {
+        "valid_pixels": 720669,
+        "study_pixels": 724093,
+        "valid_percent": 99.5271325644634,
+        "missing_pixels": 3424,
+        "minimum": -0.037492677211482146,
+        "maximum": 0.7846153846153846,
+        "mean": 0.22613268392545488,
+        "median": 0.2,
+        "p2": 0.055577297185510854,
+        "p98": 0.6374571951812289,
+        "std": 0.1358329225344655
+      },
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "attribution": "Contains modified Copernicus Sentinel data 2018 (ESA), processed by UrbanPulse",
+      "recorded_at": "2026-12-10T19:48:12.472250+00:00"
+    },
+    "sentinel2-ndbi-meknes-2018-07-08": {
+      "id": "sentinel2-ndbi-meknes-2018-07-08",
+      "source": "ESA Copernicus Sentinel-2 L2A (via Microsoft Planetary Computer)",
+      "dataset": "S2B_MSIL2A_20180708T105619_R094_T30STC_20201011T133121",
+      "acquisition_date": "2018-07-08T10:56:19.024000Z",
+      "city": "meknes",
+      "theme": "ndbi",
+      "crs": "EPSG:32630",
+      "resolution": [
+        20,
+        20
+      ],
+      "units": "dimensionless index",
+      "bounds": [
+        -5.6164211091513945,
+        33.830552256831,
+        -5.454556044115345,
+        33.937079252728765
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Sentinel-2 L2A BOA reflectance = (DN)/10000 (processing baseline 2.12); SCL classes 4,5,6,7 retained (clouds, shadows, cirrus, snow, saturated and dark pixels masked); NDVI=(B08-B04)/(B08+B04) at 10 m; NDBI=(B11-B8A)/(B11+B8A) at 20 m; native UTM grid, clipped to the municipal boundary.",
+      "paths": [
+        {
+          "path": "processed/meknes/sentinel2/S2B_MSIL2A_20180708T105619_R094_T30STC_20201011T133121/ndbi.tif",
+          "bytes": 859643,
+          "sha256": "672f45f9691980978a4364ae66f101f47a8ad59ebaae62f717280e5fb6ab562a"
+        },
+        {
+          "path": "processed/meknes/sentinel2/S2B_MSIL2A_20180708T105619_R094_T30STC_20201011T133121/manifest.json",
+          "bytes": 5138,
+          "sha256": "442fe86f2d4efeabdcbb31ee27c9932814c13d29f913f8dece9cfad5efd9d076"
+        }
+      ],
+      "quality": {
+        "valid_pixels": 180187,
+        "study_pixels": 181043,
+        "valid_percent": 99.52718414962192,
+        "missing_pixels": 856,
+        "minimum": -0.4097867687260799,
+        "maximum": 0.2942699902881191,
+        "mean": 0.04461153392785925,
+        "median": 0.06750392464678182,
+        "p2": -0.2442156404103633,
+        "p98": 0.15429656591232793,
+        "std": 0.08597167198676649
+      },
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "attribution": "Contains modified Copernicus Sentinel data 2018 (ESA), processed by UrbanPulse",
+      "recorded_at": "2026-12-10T19:48:12.476090+00:00"
+    },
+    "sentinel2-ndvi-meknes-2025-08-27": {
+      "id": "sentinel2-ndvi-meknes-2025-08-27",
+      "source": "ESA Copernicus Sentinel-2 L2A (via Microsoft Planetary Computer)",
+      "dataset": "S2A_MSIL2A_20250827T105701_R094_T30STC_20250827T170314",
+      "acquisition_date": "2025-08-27T10:57:01.024000Z",
+      "city": "meknes",
+      "theme": "ndvi",
+      "crs": "EPSG:32630",
+      "resolution": [
+        10,
+        10
+      ],
+      "units": "dimensionless index",
+      "bounds": [
+        -5.6164211091513945,
+        33.830552256831,
+        -5.454556044115345,
+        33.937079252728765
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Sentinel-2 L2A BOA reflectance = (DN - 1000)/10000 (processing baseline 5.11); SCL classes 4,5,6,7 retained (clouds, shadows, cirrus, snow, saturated and dark pixels masked); NDVI=(B08-B04)/(B08+B04) at 10 m; NDBI=(B11-B8A)/(B11+B8A) at 20 m; native UTM grid, clipped to the municipal boundary.",
+      "paths": [
+        {
+          "path": "processed/meknes/sentinel2/S2A_MSIL2A_20250827T105701_R094_T30STC_20250827T170314/ndvi.tif",
+          "bytes": 3231655,
+          "sha256": "1ea4191b27943e1d62a4b1343c2a3aad457e182f43428bfbc6ae339c18f7bde5"
+        },
+        {
+          "path": "processed/meknes/sentinel2/S2A_MSIL2A_20250827T105701_R094_T30STC_20250827T170314/manifest.json",
+          "bytes": 5110,
+          "sha256": "d499992188c981fcaa39ffbe26d7aa490fd9ed1116670ab75a16ec1d39a2159b"
+        }
+      ],
+      "quality": {
+        "valid_pixels": 724093,
+        "study_pixels": 724093,
+        "valid_percent": 100.0,
+        "missing_pixels": 0,
+        "minimum": -0.169869331283628,
+        "maximum": 0.871862615587847,
+        "mean": 0.18378064759191115,
+        "median": 0.14224598930481291,
+        "p2": 0.018708255832631398,
+        "p98": 0.6945491287641422,
+        "std": 0.1517442617921108
+      },
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "attribution": "Contains modified Copernicus Sentinel data 2025 (ESA), processed by UrbanPulse",
+      "recorded_at": "2026-12-10T19:48:16.901065+00:00"
+    },
+    "sentinel2-ndbi-meknes-2025-08-27": {
+      "id": "sentinel2-ndbi-meknes-2025-08-27",
+      "source": "ESA Copernicus Sentinel-2 L2A (via Microsoft Planetary Computer)",
+      "dataset": "S2A_MSIL2A_20250827T105701_R094_T30STC_20250827T170314",
+      "acquisition_date": "2025-08-27T10:57:01.024000Z",
+      "city": "meknes",
+      "theme": "ndbi",
+      "crs": "EPSG:32630",
+      "resolution": [
+        20,
+        20
+      ],
+      "units": "dimensionless index",
+      "bounds": [
+        -5.6164211091513945,
+        33.830552256831,
+        -5.454556044115345,
+        33.937079252728765
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Sentinel-2 L2A BOA reflectance = (DN - 1000)/10000 (processing baseline 5.11); SCL classes 4,5,6,7 retained (clouds, shadows, cirrus, snow, saturated and dark pixels masked); NDVI=(B08-B04)/(B08+B04) at 10 m; NDBI=(B11-B8A)/(B11+B8A) at 20 m; native UTM grid, clipped to the municipal boundary.",
+      "paths": [
+        {
+          "path": "processed/meknes/sentinel2/S2A_MSIL2A_20250827T105701_R094_T30STC_20250827T170314/ndbi.tif",
+          "bytes": 862371,
+          "sha256": "74ed8e2cf3e94ff52ad313a1bb003991c065e6ab112faa23736508313c4faacf"
+        },
+        {
+          "path": "processed/meknes/sentinel2/S2A_MSIL2A_20250827T105701_R094_T30STC_20250827T170314/manifest.json",
+          "bytes": 5110,
+          "sha256": "d499992188c981fcaa39ffbe26d7aa490fd9ed1116670ab75a16ec1d39a2159b"
+        }
+      ],
+      "quality": {
+        "valid_pixels": 181043,
+        "study_pixels": 181043,
+        "valid_percent": 100.0,
+        "missing_pixels": 0,
+        "minimum": -0.4864793213149523,
+        "maximum": 0.37527858734784847,
+        "mean": 0.061993351374807236,
+        "median": 0.0801312089971884,
+        "p2": -0.26400505928853757,
+        "p98": 0.2057829496937842,
+        "std": 0.0974993199182108
+      },
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "attribution": "Contains modified Copernicus Sentinel data 2025 (ESA), processed by UrbanPulse",
+      "recorded_at": "2026-12-10T19:48:16.904524+00:00"
+    },
+    "sentinel2-ndvi-fes-2018-07-13": {
+      "id": "sentinel2-ndvi-fes-2018-07-13",
+      "source": "ESA Copernicus Sentinel-2 L2A (via Microsoft Planetary Computer)",
+      "dataset": "S2A_MSIL2A_20180713T105621_R094_T30SUC_20201011T151524",
+      "acquisition_date": "2018-07-13T10:56:21.024000Z",
+      "city": "fes",
+      "theme": "ndvi",
+      "crs": "EPSG:32630",
+      "resolution": [
+        10,
+        10
+      ],
+      "units": "dimensionless index",
+      "bounds": [
+        -5.09120066017135,
+        33.963737016441016,
+        -4.924867853191071,
+        34.088267192154404
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Sentinel-2 L2A BOA reflectance = (DN)/10000 (processing baseline 2.12); SCL classes 4,5,6,7 retained (clouds, shadows, cirrus, snow, saturated and dark pixels masked); NDVI=(B08-B04)/(B08+B04) at 10 m; NDBI=(B11-B8A)/(B11+B8A) at 20 m; native UTM grid, clipped to the municipal boundary.",
+      "paths": [
+        {
+          "path": "processed/fes/sentinel2/S2A_MSIL2A_20180713T105621_R094_T30SUC_20201011T151524/ndvi.tif",
+          "bytes": 4395103,
+          "sha256": "68d085d05fcaa4b979a73b033c676030c0305adf20b6a5da3fb137212df1fbd1"
+        },
+        {
+          "path": "processed/fes/sentinel2/S2A_MSIL2A_20180713T105621_R094_T30SUC_20201011T151524/manifest.json",
+          "bytes": 5146,
+          "sha256": "c712b43abd07cecce137d5d7db6573f6ff09ac4f2cc76dcfe502d0b8a4293e67"
+        }
+      ],
+      "quality": {
+        "valid_pixels": 964556,
+        "study_pixels": 977129,
+        "valid_percent": 98.71327122621476,
+        "missing_pixels": 12573,
+        "minimum": -0.9741935483870967,
+        "maximum": 0.9317683881064162,
+        "mean": 0.18159871252074317,
+        "median": 0.15049951659684174,
+        "p2": 0.008979103181013037,
+        "p98": 0.6319633630056501,
+        "std": 0.1438264959251939
+      },
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "attribution": "Contains modified Copernicus Sentinel data 2018 (ESA), processed by UrbanPulse",
+      "recorded_at": "2026-12-10T19:48:21.589457+00:00"
+    },
+    "sentinel2-ndbi-fes-2018-07-13": {
+      "id": "sentinel2-ndbi-fes-2018-07-13",
+      "source": "ESA Copernicus Sentinel-2 L2A (via Microsoft Planetary Computer)",
+      "dataset": "S2A_MSIL2A_20180713T105621_R094_T30SUC_20201011T151524",
+      "acquisition_date": "2018-07-13T10:56:21.024000Z",
+      "city": "fes",
+      "theme": "ndbi",
+      "crs": "EPSG:32630",
+      "resolution": [
+        20,
+        20
+      ],
+      "units": "dimensionless index",
+      "bounds": [
+        -5.09120066017135,
+        33.963737016441016,
+        -4.924867853191071,
+        34.088267192154404
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Sentinel-2 L2A BOA reflectance = (DN)/10000 (processing baseline 2.12); SCL classes 4,5,6,7 retained (clouds, shadows, cirrus, snow, saturated and dark pixels masked); NDVI=(B08-B04)/(B08+B04) at 10 m; NDBI=(B11-B8A)/(B11+B8A) at 20 m; native UTM grid, clipped to the municipal boundary.",
+      "paths": [
+        {
+          "path": "processed/fes/sentinel2/S2A_MSIL2A_20180713T105621_R094_T30SUC_20201011T151524/ndbi.tif",
+          "bytes": 1166496,
+          "sha256": "a3bcb1aa5c215a73cbcb3e6631eaa52d369cb6e321e24eff1dda36169f17129b"
+        },
+        {
+          "path": "processed/fes/sentinel2/S2A_MSIL2A_20180713T105621_R094_T30SUC_20201011T151524/manifest.json",
+          "bytes": 5146,
+          "sha256": "c712b43abd07cecce137d5d7db6573f6ff09ac4f2cc76dcfe502d0b8a4293e67"
+        }
+      ],
+      "quality": {
+        "valid_pixels": 241145,
+        "study_pixels": 244289,
+        "valid_percent": 98.71299976666981,
+        "missing_pixels": 3144,
+        "minimum": -0.5973360655737705,
+        "maximum": 0.9917695473251029,
+        "mean": 0.05841774664374283,
+        "median": 0.07061819865709655,
+        "p2": -0.16506335181709322,
+        "p98": 0.18353417409568706,
+        "std": 0.0766604854872281
+      },
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "attribution": "Contains modified Copernicus Sentinel data 2018 (ESA), processed by UrbanPulse",
+      "recorded_at": "2026-12-10T19:48:21.592956+00:00"
+    },
+    "sentinel2-ndvi-fes-2025-08-20": {
+      "id": "sentinel2-ndvi-fes-2025-08-20",
+      "source": "ESA Copernicus Sentinel-2 L2A (via Microsoft Planetary Computer)",
+      "dataset": "S2B_MSIL2A_20250820T105619_R094_T30SUC_20250820T134811",
+      "acquisition_date": "2025-08-20T10:56:19.024000Z",
+      "city": "fes",
+      "theme": "ndvi",
+      "crs": "EPSG:32630",
+      "resolution": [
+        10,
+        10
+      ],
+      "units": "dimensionless index",
+      "bounds": [
+        -5.09120066017135,
+        33.963737016441016,
+        -4.924867853191071,
+        34.088267192154404
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Sentinel-2 L2A BOA reflectance = (DN - 1000)/10000 (processing baseline 5.11); SCL classes 4,5,6,7 retained (clouds, shadows, cirrus, snow, saturated and dark pixels masked); NDVI=(B08-B04)/(B08+B04) at 10 m; NDBI=(B11-B8A)/(B11+B8A) at 20 m; native UTM grid, clipped to the municipal boundary.",
+      "paths": [
+        {
+          "path": "processed/fes/sentinel2/S2B_MSIL2A_20250820T105619_R094_T30SUC_20250820T134811/ndvi.tif",
+          "bytes": 4454775,
+          "sha256": "2b335f0dc36f33b775201ca2a3b768f9af305abd94a63f0e2ed8685288903483"
+        },
+        {
+          "path": "processed/fes/sentinel2/S2B_MSIL2A_20250820T105619_R094_T30SUC_20250820T134811/manifest.json",
+          "bytes": 5114,
+          "sha256": "192541bf9425bd9c69658663b187eff7c9270e746799dedc9e7756996b73ccaf"
+        }
+      ],
+      "quality": {
+        "valid_pixels": 977068,
+        "study_pixels": 977129,
+        "valid_percent": 99.99375722141089,
+        "missing_pixels": 61,
+        "minimum": -1.0,
+        "maximum": 0.998997493734336,
+        "mean": 0.15437794836794397,
+        "median": 0.12376710149538662,
+        "p2": -0.002461194194266938,
+        "p98": 0.6031509904753706,
+        "std": 0.13601501840380115
+      },
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "attribution": "Contains modified Copernicus Sentinel data 2025 (ESA), processed by UrbanPulse",
+      "recorded_at": "2026-12-10T19:48:26.188441+00:00"
+    },
+    "sentinel2-ndbi-fes-2025-08-20": {
+      "id": "sentinel2-ndbi-fes-2025-08-20",
+      "source": "ESA Copernicus Sentinel-2 L2A (via Microsoft Planetary Computer)",
+      "dataset": "S2B_MSIL2A_20250820T105619_R094_T30SUC_20250820T134811",
+      "acquisition_date": "2025-08-20T10:56:19.024000Z",
+      "city": "fes",
+      "theme": "ndbi",
+      "crs": "EPSG:32630",
+      "resolution": [
+        20,
+        20
+      ],
+      "units": "dimensionless index",
+      "bounds": [
+        -5.09120066017135,
+        33.963737016441016,
+        -4.924867853191071,
+        34.088267192154404
+      ],
+      "processing_status": "processed-validated",
+      "processing": "Sentinel-2 L2A BOA reflectance = (DN - 1000)/10000 (processing baseline 5.11); SCL classes 4,5,6,7 retained (clouds, shadows, cirrus, snow, saturated and dark pixels masked); NDVI=(B08-B04)/(B08+B04) at 10 m; NDBI=(B11-B8A)/(B11+B8A) at 20 m; native UTM grid, clipped to the municipal boundary.",
+      "paths": [
+        {
+          "path": "processed/fes/sentinel2/S2B_MSIL2A_20250820T105619_R094_T30SUC_20250820T134811/ndbi.tif",
+          "bytes": 1163866,
+          "sha256": "500e7393f78f2a5ef74af966ccaf21e7329b0d91b2cc52e55a3ce0fd6da49268"
+        },
+        {
+          "path": "processed/fes/sentinel2/S2B_MSIL2A_20250820T105619_R094_T30SUC_20250820T134811/manifest.json",
+          "bytes": 5114,
+          "sha256": "192541bf9425bd9c69658663b187eff7c9270e746799dedc9e7756996b73ccaf"
+        }
+      ],
+      "quality": {
+        "valid_pixels": 244056,
+        "study_pixels": 244289,
+        "valid_percent": 99.90462116591414,
+        "missing_pixels": 233,
+        "minimum": -0.5488283723875871,
+        "maximum": 0.9918032786885247,
+        "mean": 0.0654829607756302,
+        "median": 0.07368071602495302,
+        "p2": -0.14018691588785043,
+        "p98": 0.19344007196848204,
+        "std": 0.07358583484533232
+      },
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "attribution": "Contains modified Copernicus Sentinel data 2025 (ESA), processed by UrbanPulse",
+      "recorded_at": "2026-12-10T19:48:26.192124+00:00"
+    },
+    "copernicus-dem-glo30-region": {
+      "id": "copernicus-dem-glo30-region",
+      "source": "Copernicus DEM GLO-30 (ESA/Airbus) via Microsoft Planetary Computer",
+      "dataset": "Copernicus_DSM_COG_10_N34_00_W006_00_DEM, Copernicus_DSM_COG_10_N34_00_W005_00_DEM, Copernicus_DSM_COG_10_N33_00_W006_00_DEM, Copernicus_DSM_COG_10_N33_00_W005_00_DEM",
+      "acquisition_date": "2011-2015 (TanDEM-X acquisitions; GLO-30 release 2021)",
+      "city": "meknes,fes",
+      "crs": "EPSG:4326 horizontal; EGM2008 vertical",
+      "resolution": [
+        0.0002777777777777778,
+        0.0002777777777777778
+      ],
+      "units": "m",
+      "bounds": [
+        -6.0,
+        33.55,
+        -4.6,
+        34.4
+      ],
+      "processing_status": "mosaicked-clipped",
+      "processing": "Tiles mosaicked and clipped to region; values unchanged",
+      "paths": [
+        {
+          "path": "raw/dem/copernicus_glo30_meknes_fes_region.tif",
+          "bytes": 51415001,
+          "sha256": "83abf044be53d572f707ac785c6472fa18d08900dc6586cb3c0fd1b82e81b8c2"
+        }
+      ],
+      "quality": {
+        "minimum_m": 13.913429260253906,
+        "maximum_m": 2028.4244384765625,
+        "mean_m": 559.6432495117188
+      },
+      "license": "Copernicus DEM licence (free use with attribution)",
+      "attribution": "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the EU and ESA",
+      "recorded_at": "2026-12-10T19:37:42.925758+00:00"
+    },
+    "terrain-meknes": {
+      "id": "terrain-meknes",
+      "source": "Copernicus DEM GLO-30",
+      "city": "meknes",
+      "crs": "EPSG:4326",
+      "units": "m / degree",
+      "bounds": [
+        -5.623320199999999,
+        33.8238652,
+        -5.447576300000001,
+        33.943838400000004
+      ],
+      "processing_status": "clipped+derived",
+      "processing": "Elevation clipped; slope (Horn) derived",
+      "paths": [
+        {
+          "path": "processed/meknes/terrain/elevation.tif",
+          "bytes": 888763,
+          "sha256": "787fe267a13ec4c0b930179c7616c65e4ed2f8308bdff233755751567c2b483b"
+        },
+        {
+          "path": "processed/meknes/terrain/slope.tif",
+          "bytes": 1215247,
+          "sha256": "814a148571590ed46cb137dc6f8de2b942e3f0269b9d7ae71ffd2fd0a4fd3691"
+        }
+      ],
+      "license": "Copernicus DEM licence",
+      "attribution": "Copernicus DEM GLO-30 © DLR e.V. / Airbus, ESA",
+      "recorded_at": "2026-12-10T19:37:43.078557+00:00"
+    },
+    "terrain-fes": {
+      "id": "terrain-fes",
+      "source": "Copernicus DEM GLO-30",
+      "city": "fes",
+      "crs": "EPSG:4326",
+      "units": "m / degree",
+      "bounds": [
+        -5.098179099999999,
+        33.956428499999994,
+        -4.917710100000001,
+        34.0955055
+      ],
+      "processing_status": "clipped+derived",
+      "processing": "Elevation clipped; slope (Horn) derived",
+      "paths": [
+        {
+          "path": "processed/fes/terrain/elevation.tif",
+          "bytes": 1087927,
+          "sha256": "4c42773306406066bf661f4e9357ecba501b5216e6a2108777ce15a42b7a28d5"
+        },
+        {
+          "path": "processed/fes/terrain/slope.tif",
+          "bytes": 1429688,
+          "sha256": "0236fe2282435bcff4a1af2edc473dcead6f1632fd424372b57840a2f6fb981a"
+        }
+      ],
+      "license": "Copernicus DEM licence",
+      "attribution": "Copernicus DEM GLO-30 © DLR e.V. / Airbus, ESA",
+      "recorded_at": "2026-12-10T19:37:43.251849+00:00"
+    },
+    "worldcover-meknes-2021": {
+      "id": "worldcover-meknes-2021",
+      "source": "ESA WorldCover (via Microsoft Planetary Computer)",
+      "dataset": "ESA_WorldCover_10m_2021_v200_N33W006",
+      "acquisition_date": "2021 (annual classification)",
+      "city": "meknes",
+      "crs": "EPSG:4326",
+      "resolution": [
+        8.333333333333333e-05,
+        8.333333333333333e-05
+      ],
+      "units": "class code",
+      "bounds": [
+        -5.613333333333333,
+        33.83383333333334,
+        -5.4575,
+        33.93391666666667
+      ],
+      "processing_status": "clipped",
+      "processing": "ESA WorldCover v200 10 m classification (Sentinel-1/2), clipped to the municipal boundary; class codes unchanged",
+      "paths": [
+        {
+          "path": "processed/meknes/landcover/worldcover_2021.tif",
+          "bytes": 161642,
+          "sha256": "a80bb27e8a6996cc574e6a073a0e24483ed4cf656be4f324dffefd73a358c25b"
+        },
+        {
+          "path": "raw/worldcover/meknes/ESA_WorldCover_10m_2021_v200_N33W006_map.tif",
+          "bytes": 214496,
+          "sha256": "ba75f3edaca0676bfc8e7b07da58167499de189e3b78817865bbde4768a53c8d"
+        }
+      ],
+      "quality": {
+        "class_area": {
+          "Tree cover": {
+            "pixels": 158063,
+            "area_km2": 11.292
+          },
+          "Shrubland": {
+            "pixels": 10755,
+            "area_km2": 0.768
+          },
+          "Grassland": {
+            "pixels": 187715,
+            "area_km2": 13.411
+          },
+          "Cropland": {
+            "pixels": 232253,
+            "area_km2": 16.593
+          },
+          "Built-up": {
+            "pixels": 408282,
+            "area_km2": 29.168
+          },
+          "Bare / sparse vegetation": {
+            "pixels": 18396,
+            "area_km2": 1.314
+          },
+          "Permanent water bodies": {
+            "pixels": 45,
+            "area_km2": 0.003
+          }
+        },
+        "valid_percent": 100.0,
+        "missing_pixels": 0,
+        "study_pixels": 1015509,
+        "producer_reported_overall_accuracy": "76.7% (global, v200 validation report)"
+      },
+      "license": "CC BY 4.0",
+      "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "recorded_at": "2026-12-10T19:48:29.694469+00:00"
+    },
+    "worldcover-fes-2021": {
+      "id": "worldcover-fes-2021",
+      "source": "ESA WorldCover (via Microsoft Planetary Computer)",
+      "dataset": "ESA_WorldCover_10m_2021_v200_N33W006",
+      "acquisition_date": "2021 (annual classification)",
+      "city": "fes",
+      "crs": "EPSG:4326",
+      "resolution": [
+        8.333333333333333e-05,
+        8.333333333333333e-05
+      ],
+      "units": "class code",
+      "bounds": [
+        -5.08825,
+        33.96641666666667,
+        -4.927666666666667,
+        34.08558333333333
+      ],
+      "processing_status": "clipped",
+      "processing": "ESA WorldCover v200 10 m classification (Sentinel-1/2), clipped to the municipal boundary; class codes unchanged",
+      "paths": [
+        {
+          "path": "processed/fes/landcover/worldcover_2021.tif",
+          "bytes": 234830,
+          "sha256": "e27757cbb0c499819e399b5743c72d2f6e12932773596bebb6d798eeeec26d63"
+        },
+        {
+          "path": "raw/worldcover/fes/ESA_WorldCover_10m_2021_v200_N33W006_map.tif",
+          "bytes": 250392,
+          "sha256": "392ec0ddf0b8da2eee03933e7931ea6c1b0e31ed2fd7b501a794725cf73bbded"
+        }
+      ],
+      "quality": {
+        "class_area": {
+          "Tree cover": {
+            "pixels": 137390,
+            "area_km2": 9.799
+          },
+          "Shrubland": {
+            "pixels": 3186,
+            "area_km2": 0.227
+          },
+          "Grassland": {
+            "pixels": 288421,
+            "area_km2": 20.571
+          },
+          "Cropland": {
+            "pixels": 228707,
+            "area_km2": 16.312
+          },
+          "Built-up": {
+            "pixels": 662144,
+            "area_km2": 47.226
+          },
+          "Bare / sparse vegetation": {
+            "pixels": 51356,
+            "area_km2": 3.663
+          },
+          "Permanent water bodies": {
+            "pixels": 2188,
+            "area_km2": 0.156
+          }
+        },
+        "valid_percent": 100.0,
+        "missing_pixels": 0,
+        "study_pixels": 1373392,
+        "producer_reported_overall_accuracy": "76.7% (global, v200 validation report)"
+      },
+      "license": "CC BY 4.0",
+      "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "recorded_at": "2026-12-10T19:48:30.313565+00:00"
+    },
+    "worldpop-meknes-2020": {
+      "id": "worldpop-meknes-2020",
+      "source": "WorldPop Global 2000-2020 constrained (BSGM), 100 m, 2020, people per pixel (doi:10.5258/SOTON/WP00684)",
+      "dataset": "mar_ppp_2020_constrained.tif",
+      "acquisition_date": "2020 (modelled annual estimate)",
+      "city": "meknes",
+      "crs": "EPSG:4326",
+      "resolution": [
+        0.0008333333299780882,
+        0.0008333333299676896
+      ],
+      "units": "people/pixel (count) and people/km² (density)",
+      "bounds": [
+        -5.6137499627486305,
+        33.83375006577099,
+        -5.45708329671275,
+        33.934583398697086
+      ],
+      "processing_status": "clipped+density",
+      "processing": "WorldPop 2020 constrained (BSGM) 100 m people-per-cell (Random-Forest dasymetric model of census totals onto settled cells). Density = count / geodesic WGS84 area of each cell (≈0.0083° × 0.0083°, area varies by latitude). Unsettled (nodata) cells inside the municipality are 0 people. Modelled estimate, not a census count.",
+      "paths": [
+        {
+          "path": "processed/meknes/population/population_count_2020.tif",
+          "bytes": 40061,
+          "sha256": "9c588284622ca13cac6ac717a4a7a259defcef47df660999a034964fa40f97b5"
+        },
+        {
+          "path": "processed/meknes/population/population_density_2020.tif",
+          "bytes": 39490,
+          "sha256": "969f6a4f1e2923a14a8f4a5e3fdae4ec583ceecb9268e8171b25e958c65a2884"
+        },
+        {
+          "path": "raw/worldpop/mar_ppp_2020_constrained.tif",
+          "bytes": 14541642,
+          "sha256": "84960c7fe252e79c06e07b8141f21c064971aefb6908f4772946f2f7447893aa"
+        }
+      ],
+      "quality": {
+        "total_population_estimate": 540949,
+        "settled_cells": 5631,
+        "valid_pixels": 5631,
+        "study_pixels": 10160,
+        "valid_percent": 55.423228346456696,
+        "missing_pixels": 4529,
+        "minimum": 255.839408446601,
+        "maximum": 40958.001126868425,
+        "mean": 13480.182238345953,
+        "median": 14600.8497311811,
+        "p2": 580.8741061080441,
+        "p98": 31237.179714636775,
+        "std": 8597.424610022348
+      },
+      "license": "CC BY 4.0",
+      "attribution": "WorldPop (www.worldpop.org), University of Southampton — Global 2000-2020 constrained (BSGM), CC BY 4.0",
+      "source_info": {
+        "crs": "EPSG:4326",
+        "res": [
+          0.0008333333299780882,
+          0.0008333333299676896
+        ],
+        "nodata": -99999.0,
+        "size": [
+          14604,
+          9904
+        ],
+        "tags": {
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      "recorded_at": "2026-12-10T19:48:30.756389+00:00"
+    },
+    "worldpop-fes-2020": {
+      "id": "worldpop-fes-2020",
+      "source": "WorldPop Global 2000-2020 constrained (BSGM), 100 m, 2020, people per pixel (doi:10.5258/SOTON/WP00684)",
+      "dataset": "mar_ppp_2020_constrained.tif",
+      "acquisition_date": "2020 (modelled annual estimate)",
+      "city": "fes",
+      "crs": "EPSG:4326",
+      "resolution": [
+        0.0008333333299780882,
+        0.0008333333299676896
+      ],
+      "units": "people/pixel (count) and people/km² (density)",
+      "bounds": [
+        -5.088749964862435,
+        33.96625006523586,
+        -4.927083298846686,
+        34.08625006475121
+      ],
+      "processing_status": "clipped+density",
+      "processing": "WorldPop 2020 constrained (BSGM) 100 m people-per-cell (Random-Forest dasymetric model of census totals onto settled cells). Density = count / geodesic WGS84 area of each cell (≈0.0083° × 0.0083°, area varies by latitude). Unsettled (nodata) cells inside the municipality are 0 people. Modelled estimate, not a census count.",
+      "paths": [
+        {
+          "path": "processed/fes/population/population_count_2020.tif",
+          "bytes": 62570,
+          "sha256": "d7ea7d55b8da61a9a90e0718fc9a2dd5f061cefd0e4fdeef1f9df7c764c53845"
+        },
+        {
+          "path": "processed/fes/population/population_density_2020.tif",
+          "bytes": 63125,
+          "sha256": "d57a055036c606d32a3c5d794be6e7b4703979e163a9ee4d4101bb1f58bdd4ea"
+        },
+        {
+          "path": "raw/worldpop/mar_ppp_2020_constrained.tif",
+          "bytes": 14541642,
+          "sha256": "84960c7fe252e79c06e07b8141f21c064971aefb6908f4772946f2f7447893aa"
+        }
+      ],
+      "quality": {
+        "total_population_estimate": 1178938,
+        "settled_cells": 9672,
+        "valid_pixels": 9672,
+        "study_pixels": 13729,
+        "valid_percent": 70.4494136499381,
+        "missing_pixels": 4057,
+        "minimum": 637.1002290489585,
+        "maximum": 177580.79373713591,
+        "mean": 17134.15251774879,
+        "median": 12448.952845489684,
+        "p2": 1382.407727733967,
+        "p98": 83142.16932150997,
+        "std": 18795.94943171254
+      },
+      "license": "CC BY 4.0",
+      "attribution": "WorldPop (www.worldpop.org), University of Southampton — Global 2000-2020 constrained (BSGM), CC BY 4.0",
+      "source_info": {
+        "crs": "EPSG:4326",
+        "res": [
+          0.0008333333299780882,
+          0.0008333333299676896
+        ],
+        "nodata": -99999.0,
+        "size": [
+          14604,
+          9904
+        ],
+        "tags": {
+          "AREA_OR_POINT": "Area"
+        }
+      },
+      "recorded_at": "2026-12-10T19:48:30.806131+00:00"
+    }
+  },
+  "updated_at": "2026-12-10T19:48:30.806131+00:00"
+}

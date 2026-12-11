@@ -1,30 +1,97 @@
 {
-  "kind": "acquisition-attempt-report",
+  "kind": "acquisition-report",
   "city": "fes",
-  "source": "OpenStreetMap",
-  "query": "[out:json][timeout:120];(\nway[\"building\"](34.0,-5.038,34.06999999999999,-4.968);\nway[\"highway\"](34.0,-5.038,34.06999999999999,-4.968);\nway[\"landuse\"](34.0,-5.038,34.06999999999999,-4.968);\nway[\"natural\"~\"wood|water|scrub|grassland\"](34.0,-5.038,34.06999999999999,-4.968);\nway[\"waterway\"](34.0,-5.038,34.06999999999999,-4.968);\nway[\"leisure\"~\"park|garden\"](34.0,-5.038,34.06999999999999,-4.968);\nrelation[\"boundary\"=\"administrative\"](34.0,-5.038,34.06999999999999,-4.968);\nrelation[\"building\"](34.0,-5.038,34.06999999999999,-4.968);\nrelation[\"landuse\"](34.0,-5.038,34.06999999999999,-4.968);\nrelation[\"natural\"~\"wood|water|scrub|grassland\"](34.0,-5.038,34.06999999999999,-4.968);\nrelation[\"leisure\"~\"park|garden\"](34.0,-5.038,34.06999999999999,-4.968);\nrelation[\"waterway\"](34.0,-5.038,34.06999999999999,-4.968);\nnode[\"amenity\"](34.0,-5.038,34.06999999999999,-4.968);\nnode[\"tourism\"](34.0,-5.038,34.06999999999999,-4.968);\nnode[\"historic\"](34.0,-5.038,34.06999999999999,-4.968);\n);out tags geom;",
+  "source": "OpenStreetMap (Geofabrik extract)",
+  "status": "downloaded_and_processed",
+  "downloaded": true,
+  "processed": true,
+  "raw_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/raw/osm/geofabrik/morocco-261209.osm.pbf",
+  "processed_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/context.geojson",
+  "store_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/geographic_features/osm_features.sqlite",
   "search_extent": [
-    -5.038,
-    34.0,
-    -4.968,
-    34.06999999999999
+    -5.08818,
+    33.96643,
+    -4.92771,
+    34.08551
   ],
-  "attempts": [
-    {
-      "endpoint": "https://overpass-api.de/api/interpreter",
-      "started_at": "2026-11-01T15:52:54.647980+00:00",
-      "status": "failed",
-      "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+  "feature_counts": {
+    "poi": 5438,
+    "road": 16642,
+    "waterway": 133,
+    "boundary": 25,
+    "landcover": 997,
+    "building": 8322
+  },
+  "accepted_features": 31557,
+  "rejection_reasons": {
+    "not_selected": 11083,
+    "invalid_geometry": 2
+  },
+  "store_summary": {
+    "schema_version": 2,
+    "feature_counts": {
+      "poi": 5438,
+      "road": 16642,
+      "waterway": 133,
+      "boundary": 25,
+      "landcover": 997,
+      "building": 8322
     },
-    {
-      "endpoint": "https://overpass.private.coffee/api/interpreter",
-      "started_at": "2026-11-01T15:52:54.673529+00:00",
-      "status": "failed",
-      "error": "<urlopen error [Errno 8] nodename nor servname provided, or not known>"
+    "category_counts": {
+      "poi": 5438,
+      "minor_road": 12989,
+      "path": 2805,
+      "water": 163,
+      "major_road": 848,
+      "boundary": 25,
+      "construction": 14,
+      "green": 505,
+      "building": 8322,
+      "residential": 90,
+      "park": 324,
+      "commercial": 11,
+      "brownfield": 3,
+      "other_landuse": 5,
+      "industrial": 9,
+      "retail": 1,
+      "military": 2,
+      "religious": 2,
+      "education": 1
+    },
+    "area_m2_by_category": {
+      "construction": 4335767.1,
+      "boundary": 1150857846.2,
+      "green": 134004399.5,
+      "building": 3476609.5,
+      "residential": 10710169.8,
+      "water": 2173255.7,
+      "park": 1380430.0,
+      "commercial": 239647.6,
+      "poi": 2430346.1,
+      "brownfield": 13302.0,
+      "other_landuse": 967352.1,
+      "industrial": 4133049.9,
+      "retail": 208.7,
+      "military": 594551.8,
+      "religious": 3665.9,
+      "education": 254.7
+    },
+    "length_m_by_category": {
+      "minor_road": 2132342.4,
+      "path": 285226.4,
+      "water": 88561.9,
+      "major_road": 233244.2,
+      "boundary": 44798.0
+    },
+    "building_height_sources": {
+      "none": 8263,
+      "OSM building:levels tag": 58,
+      "OSM height tag": 1
     }
-  ],
-  "downloaded": false,
-  "processed": false,
-  "acquired_at": null,
-  "status": "failed"
+  },
+  "extract": "morocco-261209.osm.pbf",
+  "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+  "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+  "osm_data_date": "2026-12-09",
+  "retrieved_at": "2026-12-10T19:33:24.656090+00:00"
 }

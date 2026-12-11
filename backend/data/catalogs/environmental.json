@@ -1,0 +1,3436 @@
+{
+  "layers": {
+    "meknes": {
+      "lst": {
+        "periods": {
+          "2025": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/lst/2025/{z}/{x}/{y}.png?city=meknes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landsat/LC08_L2SP_201037_20250904_20250912_02_T1/lst.tif",
+            "band": 1,
+            "origin": "LC08_L2SP_201037_20250904_20250912_02_T1",
+            "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+            "acquired_at": "2025-09-04T10:57:41.333632+00:00",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "LC08_L2SP_201037_20250904_20250912_02_T1",
+            "satellite": "LANDSAT_8",
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "K",
+            "range": [
+              308.37884521484375,
+              325.4587097167969
+            ],
+            "colors": [
+              "#08306b",
+              "#2166ac",
+              "#4393c3",
+              "#41b6c4",
+              "#7fcdbb",
+              "#c7e9b4",
+              "#fee08b",
+              "#fdae61",
+              "#f46d43",
+              "#d73027",
+              "#a50026"
+            ],
+            "display_range_method": "2nd\u201398th percentile of valid clipped LST pixels (display only; outliers clamped, values unchanged)",
+            "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+            "quality": {
+              "study_pixels": 80460,
+              "scene_covered_pixels": 80460,
+              "valid_pixels": 80460,
+              "missing_pixels": 0,
+              "valid_percent": 100.0,
+              "missing_percent": 0.0,
+              "minimum": 302.5579528808594,
+              "maximum": 328.121337890625,
+              "mean": 315.8100891113281
+            },
+            "data_range": [
+              302.5579528808594,
+              328.121337890625
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landsat/LC08_L2SP_201037_20250904_20250912_02_T1/manifest.json",
+            "processing_version": "landsat-c2-l2-v2-kelvin",
+            "study_boundary": {
+              "name": "Mekn\u00e8s",
+              "source": "OpenStreetMap relation 2561177 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 74.101,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+              "sha256": "a779cfc76ac79900e2b888cdca2ffa028dd6c54e195e2033a58f11330d0b6711",
+              "bounds": [
+                -5.6033202,
+                33.8438652,
+                -5.4675763,
+                33.9238384
+              ]
+            }
+          },
+          "2015": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/lst/2015/{z}/{x}/{y}.png?city=meknes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landsat/LC08_L2SP_201037_20150723_20200908_02_T1/lst.tif",
+            "band": 1,
+            "origin": "LC08_L2SP_201037_20150723_20200908_02_T1",
+            "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+            "acquired_at": "2015-07-23T10:57:09.842525+00:00",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "LC08_L2SP_201037_20150723_20200908_02_T1",
+            "satellite": "LANDSAT_8",
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "K",
+            "range": [
+              311.746220703125,
+              328.552001953125
+            ],
+            "colors": [
+              "#08306b",
+              "#2166ac",
+              "#4393c3",
+              "#41b6c4",
+              "#7fcdbb",
+              "#c7e9b4",
+              "#fee08b",
+              "#fdae61",
+              "#f46d43",
+              "#d73027",
+              "#a50026"
+            ],
+            "display_range_method": "2nd\u201398th percentile of valid clipped LST pixels (display only; outliers clamped, values unchanged)",
+            "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+            "quality": {
+              "study_pixels": 80460,
+              "scene_covered_pixels": 80460,
+              "valid_pixels": 80460,
+              "missing_pixels": 0,
+              "valid_percent": 100.0,
+              "missing_percent": 0.0,
+              "minimum": 305.2855529785156,
+              "maximum": 331.0198059082031,
+              "mean": 320.7080383300781
+            },
+            "data_range": [
+              305.2855529785156,
+              331.0198059082031
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landsat/LC08_L2SP_201037_20150723_20200908_02_T1/manifest.json",
+            "processing_version": "landsat-c2-l2-v2-kelvin",
+            "study_boundary": {
+              "name": "Mekn\u00e8s",
+              "source": "OpenStreetMap relation 2561177 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 74.101,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+              "sha256": "a779cfc76ac79900e2b888cdca2ffa028dd6c54e195e2033a58f11330d0b6711",
+              "bounds": [
+                -5.6033202,
+                33.8438652,
+                -5.4675763,
+                33.9238384
+              ]
+            }
+          },
+          "2020": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/lst/2020/{z}/{x}/{y}.png?city=meknes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landsat/LC08_L2SP_201037_20200805_20200916_02_T1/lst.tif",
+            "band": 1,
+            "origin": "LC08_L2SP_201037_20200805_20200916_02_T1",
+            "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+            "acquired_at": "2020-08-05T10:57:31.938684+00:00",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "LC08_L2SP_201037_20200805_20200916_02_T1",
+            "satellite": "LANDSAT_8",
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "K",
+            "range": [
+              311.072880859375,
+              329.3723449707031
+            ],
+            "colors": [
+              "#08306b",
+              "#2166ac",
+              "#4393c3",
+              "#41b6c4",
+              "#7fcdbb",
+              "#c7e9b4",
+              "#fee08b",
+              "#fdae61",
+              "#f46d43",
+              "#d73027",
+              "#a50026"
+            ],
+            "display_range_method": "2nd\u201398th percentile of valid clipped LST pixels (display only; outliers clamped, values unchanged)",
+            "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+            "quality": {
+              "study_pixels": 80460,
+              "scene_covered_pixels": 80460,
+              "valid_pixels": 80460,
+              "missing_pixels": 0,
+              "valid_percent": 100.0,
+              "missing_percent": 0.0,
+              "minimum": 305.2821350097656,
+              "maximum": 330.9719543457031,
+              "mean": 320.06658935546875
+            },
+            "data_range": [
+              305.2821350097656,
+              330.9719543457031
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landsat/LC08_L2SP_201037_20200805_20200916_02_T1/manifest.json",
+            "processing_version": "landsat-c2-l2-v2-kelvin",
+            "study_boundary": {
+              "name": "Mekn\u00e8s",
+              "source": "OpenStreetMap relation 2561177 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 74.101,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+              "sha256": "a779cfc76ac79900e2b888cdca2ffa028dd6c54e195e2033a58f11330d0b6711",
+              "bounds": [
+                -5.6033202,
+                33.8438652,
+                -5.4675763,
+                33.9238384
+              ]
+            }
+          },
+          "2024": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/lst/2024/{z}/{x}/{y}.png?city=meknes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landsat/LC08_L2SP_201037_20240816_20240822_02_T1/lst.tif",
+            "band": 1,
+            "origin": "LC08_L2SP_201037_20240816_20240822_02_T1",
+            "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+            "acquired_at": "2024-08-16T10:57:15.908579+00:00",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "LC08_L2SP_201037_20240816_20240822_02_T1",
+            "satellite": "LANDSAT_8",
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "K",
+            "range": [
+              312.8906555175781,
+              326.6310729980469
+            ],
+            "colors": [
+              "#08306b",
+              "#2166ac",
+              "#4393c3",
+              "#41b6c4",
+              "#7fcdbb",
+              "#c7e9b4",
+              "#fee08b",
+              "#fdae61",
+              "#f46d43",
+              "#d73027",
+              "#a50026"
+            ],
+            "display_range_method": "2nd\u201398th percentile of valid clipped LST pixels (display only; outliers clamped, values unchanged)",
+            "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+            "quality": {
+              "study_pixels": 80460,
+              "scene_covered_pixels": 80460,
+              "valid_pixels": 80460,
+              "missing_pixels": 0,
+              "valid_percent": 100.0,
+              "missing_percent": 0.0,
+              "minimum": 307.59613037109375,
+              "maximum": 329.061279296875,
+              "mean": 319.4721374511719
+            },
+            "data_range": [
+              307.59613037109375,
+              329.061279296875
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landsat/LC08_L2SP_201037_20240816_20240822_02_T1/manifest.json",
+            "processing_version": "landsat-c2-l2-v2-kelvin",
+            "study_boundary": {
+              "name": "Mekn\u00e8s",
+              "source": "OpenStreetMap relation 2561177 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 74.101,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+              "sha256": "a779cfc76ac79900e2b888cdca2ffa028dd6c54e195e2033a58f11330d0b6711",
+              "bounds": [
+                -5.6033202,
+                33.8438652,
+                -5.4675763,
+                33.9238384
+              ]
+            }
+          }
+        }
+      },
+      "ndvi": {
+        "periods": {
+          "2025": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/ndvi/2025/{z}/{x}/{y}.png?city=meknes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landsat/LC08_L2SP_201037_20250904_20250912_02_T1/ndvi.tif",
+            "band": 1,
+            "origin": "LC08_L2SP_201037_20250904_20250912_02_T1",
+            "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+            "acquired_at": "2025-09-04T10:57:41.333632+00:00",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "LC08_L2SP_201037_20250904_20250912_02_T1",
+            "satellite": "LANDSAT_8",
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "dimensionless",
+            "range": [
+              -0.1,
+              0.8
+            ],
+            "colors": [
+              "#8c510a",
+              "#d8b365",
+              "#f6e8c3",
+              "#c7e9c0",
+              "#74c476",
+              "#238b45",
+              "#00441b"
+            ],
+            "display_range_method": "Fixed index display range shared by all acquisitions (values outside are clamped in display only)",
+            "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+            "quality": {
+              "study_pixels": 80460,
+              "scene_covered_pixels": 80460,
+              "valid_pixels": 80460,
+              "missing_pixels": 0,
+              "valid_percent": 100.0,
+              "missing_percent": 0.0,
+              "minimum": -0.17603066563606262,
+              "maximum": 0.8878575563430786,
+              "mean": 0.2229977399110794
+            },
+            "data_range": [
+              -0.17603066563606262,
+              0.8878575563430786
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landsat/LC08_L2SP_201037_20250904_20250912_02_T1/manifest.json",
+            "processing_version": "landsat-c2-l2-v2-kelvin",
+            "study_boundary": {
+              "name": "Mekn\u00e8s",
+              "source": "OpenStreetMap relation 2561177 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 74.101,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+              "sha256": "a779cfc76ac79900e2b888cdca2ffa028dd6c54e195e2033a58f11330d0b6711",
+              "bounds": [
+                -5.6033202,
+                33.8438652,
+                -5.4675763,
+                33.9238384
+              ]
+            }
+          },
+          "2015": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/ndvi/2015/{z}/{x}/{y}.png?city=meknes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landsat/LC08_L2SP_201037_20150723_20200908_02_T1/ndvi.tif",
+            "band": 1,
+            "origin": "LC08_L2SP_201037_20150723_20200908_02_T1",
+            "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+            "acquired_at": "2015-07-23T10:57:09.842525+00:00",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "LC08_L2SP_201037_20150723_20200908_02_T1",
+            "satellite": "LANDSAT_8",
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "dimensionless",
+            "range": [
+              -0.1,
+              0.8
+            ],
+            "colors": [
+              "#8c510a",
+              "#d8b365",
+              "#f6e8c3",
+              "#c7e9c0",
+              "#74c476",
+              "#238b45",
+              "#00441b"
+            ],
+            "display_range_method": "Fixed index display range shared by all acquisitions (values outside are clamped in display only)",
+            "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+            "quality": {
+              "study_pixels": 80460,
+              "scene_covered_pixels": 80460,
+              "valid_pixels": 80460,
+              "missing_pixels": 0,
+              "valid_percent": 100.0,
+              "missing_percent": 0.0,
+              "minimum": 0.0006702510290779173,
+              "maximum": 0.7501978874206543,
+              "mean": 0.22965769469738007
+            },
+            "data_range": [
+              0.0006702510290779173,
+              0.7501978874206543
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landsat/LC08_L2SP_201037_20150723_20200908_02_T1/manifest.json",
+            "processing_version": "landsat-c2-l2-v2-kelvin",
+            "study_boundary": {
+              "name": "Mekn\u00e8s",
+              "source": "OpenStreetMap relation 2561177 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 74.101,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+              "sha256": "a779cfc76ac79900e2b888cdca2ffa028dd6c54e195e2033a58f11330d0b6711",
+              "bounds": [
+                -5.6033202,
+                33.8438652,
+                -5.4675763,
+                33.9238384
+              ]
+            }
+          },
+          "2020": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/ndvi/2020/{z}/{x}/{y}.png?city=meknes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landsat/LC08_L2SP_201037_20200805_20200916_02_T1/ndvi.tif",
+            "band": 1,
+            "origin": "LC08_L2SP_201037_20200805_20200916_02_T1",
+            "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+            "acquired_at": "2020-08-05T10:57:31.938684+00:00",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "LC08_L2SP_201037_20200805_20200916_02_T1",
+            "satellite": "LANDSAT_8",
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "dimensionless",
+            "range": [
+              -0.1,
+              0.8
+            ],
+            "colors": [
+              "#8c510a",
+              "#d8b365",
+              "#f6e8c3",
+              "#c7e9c0",
+              "#74c476",
+              "#238b45",
+              "#00441b"
+            ],
+            "display_range_method": "Fixed index display range shared by all acquisitions (values outside are clamped in display only)",
+            "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+            "quality": {
+              "study_pixels": 80460,
+              "scene_covered_pixels": 80460,
+              "valid_pixels": 80460,
+              "missing_pixels": 0,
+              "valid_percent": 100.0,
+              "missing_percent": 0.0,
+              "minimum": -0.043637435883283615,
+              "maximum": 0.8252818584442139,
+              "mean": 0.22501444816589355
+            },
+            "data_range": [
+              -0.043637435883283615,
+              0.8252818584442139
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landsat/LC08_L2SP_201037_20200805_20200916_02_T1/manifest.json",
+            "processing_version": "landsat-c2-l2-v2-kelvin",
+            "study_boundary": {
+              "name": "Mekn\u00e8s",
+              "source": "OpenStreetMap relation 2561177 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 74.101,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+              "sha256": "a779cfc76ac79900e2b888cdca2ffa028dd6c54e195e2033a58f11330d0b6711",
+              "bounds": [
+                -5.6033202,
+                33.8438652,
+                -5.4675763,
+                33.9238384
+              ]
+            }
+          },
+          "2024": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/ndvi/2024/{z}/{x}/{y}.png?city=meknes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landsat/LC08_L2SP_201037_20240816_20240822_02_T1/ndvi.tif",
+            "band": 1,
+            "origin": "LC08_L2SP_201037_20240816_20240822_02_T1",
+            "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+            "acquired_at": "2024-08-16T10:57:15.908579+00:00",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "LC08_L2SP_201037_20240816_20240822_02_T1",
+            "satellite": "LANDSAT_8",
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "dimensionless",
+            "range": [
+              -0.1,
+              0.8
+            ],
+            "colors": [
+              "#8c510a",
+              "#d8b365",
+              "#f6e8c3",
+              "#c7e9c0",
+              "#74c476",
+              "#238b45",
+              "#00441b"
+            ],
+            "display_range_method": "Fixed index display range shared by all acquisitions (values outside are clamped in display only)",
+            "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+            "quality": {
+              "study_pixels": 80460,
+              "scene_covered_pixels": 80460,
+              "valid_pixels": 80460,
+              "missing_pixels": 0,
+              "valid_percent": 100.0,
+              "missing_percent": 0.0,
+              "minimum": -0.027048075571656227,
+              "maximum": 0.893900454044342,
+              "mean": 0.21812602877616882
+            },
+            "data_range": [
+              -0.027048075571656227,
+              0.893900454044342
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landsat/LC08_L2SP_201037_20240816_20240822_02_T1/manifest.json",
+            "processing_version": "landsat-c2-l2-v2-kelvin",
+            "study_boundary": {
+              "name": "Mekn\u00e8s",
+              "source": "OpenStreetMap relation 2561177 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 74.101,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+              "sha256": "a779cfc76ac79900e2b888cdca2ffa028dd6c54e195e2033a58f11330d0b6711",
+              "bounds": [
+                -5.6033202,
+                33.8438652,
+                -5.4675763,
+                33.9238384
+              ]
+            }
+          }
+        }
+      },
+      "ndbi": {
+        "periods": {
+          "2025": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/ndbi/2025/{z}/{x}/{y}.png?city=meknes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landsat/LC08_L2SP_201037_20250904_20250912_02_T1/ndbi.tif",
+            "band": 1,
+            "origin": "LC08_L2SP_201037_20250904_20250912_02_T1",
+            "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+            "acquired_at": "2025-09-04T10:57:41.333632+00:00",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "LC08_L2SP_201037_20250904_20250912_02_T1",
+            "satellite": "LANDSAT_8",
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "dimensionless",
+            "range": [
+              -0.4,
+              0.4
+            ],
+            "colors": [
+              "#2c7bb6",
+              "#abd9e9",
+              "#f7f7f7",
+              "#d7b5d8",
+              "#c51b8a",
+              "#7a0177"
+            ],
+            "display_range_method": "Fixed index display range shared by all acquisitions (values outside are clamped in display only)",
+            "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+            "quality": {
+              "study_pixels": 80460,
+              "scene_covered_pixels": 80460,
+              "valid_pixels": 80460,
+              "missing_pixels": 0,
+              "valid_percent": 100.0,
+              "missing_percent": 0.0,
+              "minimum": -0.5326436758041382,
+              "maximum": 0.3478906750679016,
+              "mean": 0.046473391354084015
+            },
+            "data_range": [
+              -0.5326436758041382,
+              0.3478906750679016
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landsat/LC08_L2SP_201037_20250904_20250912_02_T1/manifest.json",
+            "processing_version": "landsat-c2-l2-v2-kelvin",
+            "study_boundary": {
+              "name": "Mekn\u00e8s",
+              "source": "OpenStreetMap relation 2561177 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 74.101,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+              "sha256": "a779cfc76ac79900e2b888cdca2ffa028dd6c54e195e2033a58f11330d0b6711",
+              "bounds": [
+                -5.6033202,
+                33.8438652,
+                -5.4675763,
+                33.9238384
+              ]
+            }
+          },
+          "2015": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/ndbi/2015/{z}/{x}/{y}.png?city=meknes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landsat/LC08_L2SP_201037_20150723_20200908_02_T1/ndbi.tif",
+            "band": 1,
+            "origin": "LC08_L2SP_201037_20150723_20200908_02_T1",
+            "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+            "acquired_at": "2015-07-23T10:57:09.842525+00:00",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "LC08_L2SP_201037_20150723_20200908_02_T1",
+            "satellite": "LANDSAT_8",
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "dimensionless",
+            "range": [
+              -0.4,
+              0.4
+            ],
+            "colors": [
+              "#2c7bb6",
+              "#abd9e9",
+              "#f7f7f7",
+              "#d7b5d8",
+              "#c51b8a",
+              "#7a0177"
+            ],
+            "display_range_method": "Fixed index display range shared by all acquisitions (values outside are clamped in display only)",
+            "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+            "quality": {
+              "study_pixels": 80460,
+              "scene_covered_pixels": 80460,
+              "valid_pixels": 80460,
+              "missing_pixels": 0,
+              "valid_percent": 100.0,
+              "missing_percent": 0.0,
+              "minimum": -0.4289357662200928,
+              "maximum": 0.3736143112182617,
+              "mean": 0.042930085211992264
+            },
+            "data_range": [
+              -0.4289357662200928,
+              0.3736143112182617
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landsat/LC08_L2SP_201037_20150723_20200908_02_T1/manifest.json",
+            "processing_version": "landsat-c2-l2-v2-kelvin",
+            "study_boundary": {
+              "name": "Mekn\u00e8s",
+              "source": "OpenStreetMap relation 2561177 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 74.101,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+              "sha256": "a779cfc76ac79900e2b888cdca2ffa028dd6c54e195e2033a58f11330d0b6711",
+              "bounds": [
+                -5.6033202,
+                33.8438652,
+                -5.4675763,
+                33.9238384
+              ]
+            }
+          },
+          "2020": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/ndbi/2020/{z}/{x}/{y}.png?city=meknes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landsat/LC08_L2SP_201037_20200805_20200916_02_T1/ndbi.tif",
+            "band": 1,
+            "origin": "LC08_L2SP_201037_20200805_20200916_02_T1",
+            "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+            "acquired_at": "2020-08-05T10:57:31.938684+00:00",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "LC08_L2SP_201037_20200805_20200916_02_T1",
+            "satellite": "LANDSAT_8",
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "dimensionless",
+            "range": [
+              -0.4,
+              0.4
+            ],
+            "colors": [
+              "#2c7bb6",
+              "#abd9e9",
+              "#f7f7f7",
+              "#d7b5d8",
+              "#c51b8a",
+              "#7a0177"
+            ],
+            "display_range_method": "Fixed index display range shared by all acquisitions (values outside are clamped in display only)",
+            "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+            "quality": {
+              "study_pixels": 80460,
+              "scene_covered_pixels": 80460,
+              "valid_pixels": 80458,
+              "missing_pixels": 2,
+              "valid_percent": 99.9975142928163,
+              "missing_percent": 0.002485707183693761,
+              "minimum": -0.4712366759777069,
+              "maximum": 0.44411998987197876,
+              "mean": 0.05501685291528702
+            },
+            "data_range": [
+              -0.4712366759777069,
+              0.44411998987197876
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landsat/LC08_L2SP_201037_20200805_20200916_02_T1/manifest.json",
+            "processing_version": "landsat-c2-l2-v2-kelvin",
+            "study_boundary": {
+              "name": "Mekn\u00e8s",
+              "source": "OpenStreetMap relation 2561177 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 74.101,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+              "sha256": "a779cfc76ac79900e2b888cdca2ffa028dd6c54e195e2033a58f11330d0b6711",
+              "bounds": [
+                -5.6033202,
+                33.8438652,
+                -5.4675763,
+                33.9238384
+              ]
+            }
+          },
+          "2024": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/ndbi/2024/{z}/{x}/{y}.png?city=meknes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landsat/LC08_L2SP_201037_20240816_20240822_02_T1/ndbi.tif",
+            "band": 1,
+            "origin": "LC08_L2SP_201037_20240816_20240822_02_T1",
+            "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+            "acquired_at": "2024-08-16T10:57:15.908579+00:00",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "LC08_L2SP_201037_20240816_20240822_02_T1",
+            "satellite": "LANDSAT_8",
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "dimensionless",
+            "range": [
+              -0.4,
+              0.4
+            ],
+            "colors": [
+              "#2c7bb6",
+              "#abd9e9",
+              "#f7f7f7",
+              "#d7b5d8",
+              "#c51b8a",
+              "#7a0177"
+            ],
+            "display_range_method": "Fixed index display range shared by all acquisitions (values outside are clamped in display only)",
+            "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+            "quality": {
+              "study_pixels": 80460,
+              "scene_covered_pixels": 80460,
+              "valid_pixels": 80460,
+              "missing_pixels": 0,
+              "valid_percent": 100.0,
+              "missing_percent": 0.0,
+              "minimum": -0.5322760939598083,
+              "maximum": 0.3910795748233795,
+              "mean": 0.04418756812810898
+            },
+            "data_range": [
+              -0.5322760939598083,
+              0.3910795748233795
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landsat/LC08_L2SP_201037_20240816_20240822_02_T1/manifest.json",
+            "processing_version": "landsat-c2-l2-v2-kelvin",
+            "study_boundary": {
+              "name": "Mekn\u00e8s",
+              "source": "OpenStreetMap relation 2561177 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 74.101,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+              "sha256": "a779cfc76ac79900e2b888cdca2ffa028dd6c54e195e2033a58f11330d0b6711",
+              "bounds": [
+                -5.6033202,
+                33.8438652,
+                -5.4675763,
+                33.9238384
+              ]
+            }
+          }
+        }
+      },
+      "population": {
+        "periods": {
+          "2020": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/population/2020/{z}/{x}/{y}.png?city=meknes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/population/population_density_2020.tif",
+            "band": 1,
+            "origin": "WorldPop 2020 constrained (BSGM)",
+            "attribution": "WorldPop (www.worldpop.org), University of Southampton \u2014 Global 2000-2020 constrained (BSGM), CC BY 4.0",
+            "status": "derived",
+            "data_status": "derived",
+            "temporal_type": "annual-estimate",
+            "reference_year": 2020,
+            "acquired_at": null,
+            "data_kind": "processed-population-estimate",
+            "product_id": "mar_ppp_2020_constrained",
+            "crs": "EPSG:4326",
+            "resolution": [
+              0.0008333333299780882,
+              0.0008333333299676896
+            ],
+            "resolution_unit": "degrees",
+            "unit": "people/km\u00b2",
+            "range": [
+              0.0,
+              31237.179714636775
+            ],
+            "colors": [
+              "#fff7ec",
+              "#fdd49e",
+              "#fc8d59",
+              "#d7301f",
+              "#7f0000"
+            ],
+            "display_range_method": "0 to 98th percentile of settled cells",
+            "method": "WorldPop 2020 constrained (BSGM) 100 m people-per-cell (Random-Forest dasymetric model of census totals onto settled cells). Density = count / geodesic WGS84 area of each cell (\u22480.0083\u00b0 \u00d7 0.0083\u00b0, area varies by latitude). Unsettled (nodata) cells inside the municipality are 0 people. Modelled estimate, not a census count.",
+            "processing_version": "worldpop-density-v1",
+            "quality": {
+              "total_population_estimate": 540949,
+              "settled_cells": 5631,
+              "valid_pixels": 5631,
+              "study_pixels": 10160,
+              "valid_percent": 55.423228346456696,
+              "missing_pixels": 4529,
+              "minimum": 255.839408446601,
+              "maximum": 40958.001126868425,
+              "mean": 13480.182238345953,
+              "median": 14600.8497311811,
+              "p2": 580.8741061080441,
+              "p98": 31237.179714636775,
+              "std": 8597.424610022348
+            },
+            "count_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/population/population_count_2020.tif",
+            "bounds": [
+              -5.6137499627486305,
+              33.83375006577099,
+              -5.45708329671275,
+              33.934583398697086
+            ]
+          }
+        }
+      },
+      "predictions": {
+        "periods": {
+          "2025": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/predictions/2025/{z}/{x}/{y}.png?city=meknes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/predictions/lst-anomaly-v1-2024-2025/prediction.tif",
+            "band": 1,
+            "status": "predicted",
+            "data_status": "predicted",
+            "origin": "UrbanPulse xgboost (lst-anomaly-v1)",
+            "attribution": "Model estimate from Landsat C2 L2, Copernicus DEM and WorldPop inputs",
+            "acquired_at": "2025-09-04T10:57:41.333632+00:00",
+            "data_kind": "model-prediction",
+            "product_id": "lst-anomaly-v1-2024-2025",
+            "model_id": "xgboost",
+            "model_version": "lst-anomaly-v1",
+            "prediction_period": "2025-09-04 acquisition conditions (temporal holdout)",
+            "input_features": [
+              "ndvi",
+              "ndbi",
+              "elevation_m",
+              "slope_deg",
+              "population_density"
+            ],
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "\u00b0C",
+            "range": [
+              -9.648614856967455,
+              9.648614856967455
+            ],
+            "colors": [
+              "#2166ac",
+              "#67a9cf",
+              "#d1e5f0",
+              "#f7f7f7",
+              "#fddbc7",
+              "#ef8a62",
+              "#b2182b"
+            ],
+            "display_range_method": "Symmetric \u00b198th-percentile |observed anomaly|",
+            "method": "xgboost trained on the 2024 scene to predict LST anomaly (\u00b0C vs municipal mean) from ndvi, ndbi, elevation_m, slope_deg, population_density",
+            "validation": {
+              "status": "validated",
+              "method": "GroupKFold k=5 over 1000 m blocks on the 2024 scene; Model fitted on 2024, evaluated on the unseen 2025 scene"
+            },
+            "evaluation_metrics": {
+              "holdout_mae_c": 1.7449559202024387,
+              "holdout_rmse_c": 2.1228510915161114,
+              "holdout_r2": 0.7765969232595336,
+              "spatial_cv_mae_c": 1.241658866421484,
+              "spatial_cv_rmse_c": 1.621594351665588,
+              "spatial_cv_r2": 0.7668334329418234,
+              "prediction_interval_90_c": 2.6099078040830603
+            },
+            "quality": {
+              "valid_percent": 63.28270843221009,
+              "missing_pixels": 46418
+            },
+            "processing_version": "lst-anomaly-v1",
+            "report_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/predictions/lst-anomaly-v1-2024-2025/report.json",
+            "uncertainty_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/predictions/lst-anomaly-v1-2024-2025/uncertainty.tif",
+            "residual_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/predictions/lst-anomaly-v1-2024-2025/residual.tif",
+            "bounds": [
+              -5.605171875173762,
+              33.84177499951906,
+              -5.466641442763068,
+              33.92594050636661
+            ]
+          }
+        }
+      },
+      "prediction_uncertainty": {
+        "periods": {
+          "2025": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/prediction_uncertainty/2025/{z}/{x}/{y}.png?city=meknes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/predictions/lst-anomaly-v1-2024-2025/uncertainty.tif",
+            "band": 1,
+            "status": "predicted",
+            "data_status": "predicted",
+            "origin": "UrbanPulse xgboost (lst-anomaly-v1)",
+            "attribution": "Model estimate from Landsat C2 L2, Copernicus DEM and WorldPop inputs",
+            "acquired_at": "2025-09-04T10:57:41.333632+00:00",
+            "data_kind": "model-prediction",
+            "product_id": "lst-anomaly-v1-2024-2025",
+            "model_id": "xgboost",
+            "model_version": "lst-anomaly-v1",
+            "prediction_period": "2025-09-04 acquisition conditions (temporal holdout)",
+            "input_features": [
+              "ndvi",
+              "ndbi",
+              "elevation_m",
+              "slope_deg",
+              "population_density"
+            ],
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "\u00b0C",
+            "range": [
+              0.0,
+              1.666425347328186
+            ],
+            "colors": [
+              "#f7fcf5",
+              "#c7e9c0",
+              "#74c476",
+              "#238b45",
+              "#00441b"
+            ],
+            "display_range_method": "0 to 98th percentile",
+            "method": "Standard deviation of the linear-regression, random-forest and XGBoost predictions (model disagreement)",
+            "validation": {
+              "status": "validated",
+              "method": "GroupKFold k=5 over 1000 m blocks on the 2024 scene; Model fitted on 2024, evaluated on the unseen 2025 scene"
+            },
+            "evaluation_metrics": {
+              "holdout_mae_c": 1.7449559202024387,
+              "holdout_rmse_c": 2.1228510915161114,
+              "holdout_r2": 0.7765969232595336,
+              "spatial_cv_mae_c": 1.241658866421484,
+              "spatial_cv_rmse_c": 1.621594351665588,
+              "spatial_cv_r2": 0.7668334329418234,
+              "prediction_interval_90_c": 2.6099078040830603
+            },
+            "quality": {
+              "valid_percent": 63.28270843221009,
+              "missing_pixels": 46418
+            },
+            "processing_version": "lst-anomaly-v1",
+            "report_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/predictions/lst-anomaly-v1-2024-2025/report.json",
+            "uncertainty_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/predictions/lst-anomaly-v1-2024-2025/uncertainty.tif",
+            "residual_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/predictions/lst-anomaly-v1-2024-2025/residual.tif",
+            "bounds": [
+              -5.605171875173762,
+              33.84177499951906,
+              -5.466641442763068,
+              33.92594050636661
+            ]
+          }
+        }
+      },
+      "prediction_residual": {
+        "periods": {
+          "2025": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/prediction_residual/2025/{z}/{x}/{y}.png?city=meknes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/predictions/lst-anomaly-v1-2024-2025/residual.tif",
+            "band": 1,
+            "status": "predicted",
+            "data_status": "predicted",
+            "origin": "UrbanPulse xgboost (lst-anomaly-v1)",
+            "attribution": "Model estimate from Landsat C2 L2, Copernicus DEM and WorldPop inputs",
+            "acquired_at": "2025-09-04T10:57:41.333632+00:00",
+            "data_kind": "model-prediction",
+            "product_id": "lst-anomaly-v1-2024-2025",
+            "model_id": "xgboost",
+            "model_version": "lst-anomaly-v1",
+            "prediction_period": "2025-09-04 acquisition conditions (temporal holdout)",
+            "input_features": [
+              "ndvi",
+              "ndbi",
+              "elevation_m",
+              "slope_deg",
+              "population_density"
+            ],
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "\u00b0C",
+            "range": [
+              -4.692678451538086,
+              4.692678451538086
+            ],
+            "colors": [
+              "#2166ac",
+              "#67a9cf",
+              "#d1e5f0",
+              "#f7f7f7",
+              "#fddbc7",
+              "#ef8a62",
+              "#b2182b"
+            ],
+            "display_range_method": "Symmetric \u00b198th-percentile |residual|",
+            "method": "Observed holdout LST anomaly minus predicted anomaly (validation residual)",
+            "validation": {
+              "status": "validated",
+              "method": "GroupKFold k=5 over 1000 m blocks on the 2024 scene; Model fitted on 2024, evaluated on the unseen 2025 scene"
+            },
+            "evaluation_metrics": {
+              "holdout_mae_c": 1.7449559202024387,
+              "holdout_rmse_c": 2.1228510915161114,
+              "holdout_r2": 0.7765969232595336,
+              "spatial_cv_mae_c": 1.241658866421484,
+              "spatial_cv_rmse_c": 1.621594351665588,
+              "spatial_cv_r2": 0.7668334329418234,
+              "prediction_interval_90_c": 2.6099078040830603
+            },
+            "quality": {
+              "valid_percent": 63.28270843221009,
+              "missing_pixels": 46418
+            },
+            "processing_version": "lst-anomaly-v1",
+            "report_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/predictions/lst-anomaly-v1-2024-2025/report.json",
+            "uncertainty_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/predictions/lst-anomaly-v1-2024-2025/uncertainty.tif",
+            "residual_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/predictions/lst-anomaly-v1-2024-2025/residual.tif",
+            "bounds": [
+              -5.605171875173762,
+              33.84177499951906,
+              -5.466641442763068,
+              33.92594050636661
+            ]
+          }
+        }
+      },
+      "s2_ndvi": {
+        "periods": {
+          "2018": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/s2_ndvi/2018/{z}/{x}/{y}.png?city=meknes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/sentinel2/S2B_MSIL2A_20180708T105619_R094_T30STC_20201011T133121/ndvi.tif",
+            "band": 1,
+            "origin": "S2B_MSIL2A_20180708T105619_R094_T30STC_20201011T133121",
+            "attribution": "Contains modified Copernicus Sentinel data 2018 (ESA), processed by UrbanPulse",
+            "acquired_at": "2018-07-08T10:56:19.024000Z",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "S2B_MSIL2A_20180708T105619_R094_T30STC_20201011T133121",
+            "satellite": "Sentinel-2B",
+            "crs": "EPSG:32630",
+            "resolution": [
+              10,
+              10
+            ],
+            "resolution_unit": "m",
+            "unit": "dimensionless",
+            "range": [
+              -0.1,
+              0.8
+            ],
+            "colors": [
+              "#8c510a",
+              "#d8b365",
+              "#f6e8c3",
+              "#c7e9c0",
+              "#74c476",
+              "#238b45",
+              "#00441b"
+            ],
+            "display_range_method": "Fixed index display range shared by all acquisitions",
+            "method": "Sentinel-2 L2A BOA reflectance = (DN)/10000 (processing baseline 2.12); SCL classes 4,5,6,7 retained (clouds, shadows, cirrus, snow, saturated and dark pixels masked); NDVI=(B08-B04)/(B08+B04) at 10 m; NDBI=(B11-B8A)/(B11+B8A) at 20 m; native UTM grid, clipped to the municipal boundary.",
+            "quality": {
+              "valid_pixels": 720669,
+              "study_pixels": 724093,
+              "valid_percent": 99.5271325644634,
+              "missing_pixels": 3424,
+              "minimum": -0.037492677211482146,
+              "maximum": 0.7846153846153846,
+              "mean": 0.22613268392545488,
+              "median": 0.2,
+              "p2": 0.055577297185510854,
+              "p98": 0.6374571951812289,
+              "std": 0.1358329225344655
+            },
+            "data_range": [
+              -0.037492677211482146,
+              0.7846153846153846
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/sentinel2/S2B_MSIL2A_20180708T105619_R094_T30STC_20201011T133121/manifest.json",
+            "processing_version": "s2-l2a-indices-v1",
+            "study_boundary": {
+              "name": "Mekn\u00e8s",
+              "source": "OpenStreetMap relation 2561177 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 74.101,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey."
+            },
+            "bounds": [
+              -5.6164211091513945,
+              33.830552256831,
+              -5.454556044115345,
+              33.937079252728765
+            ]
+          },
+          "2025": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/s2_ndvi/2025/{z}/{x}/{y}.png?city=meknes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/sentinel2/S2A_MSIL2A_20250827T105701_R094_T30STC_20250827T170314/ndvi.tif",
+            "band": 1,
+            "origin": "S2A_MSIL2A_20250827T105701_R094_T30STC_20250827T170314",
+            "attribution": "Contains modified Copernicus Sentinel data 2025 (ESA), processed by UrbanPulse",
+            "acquired_at": "2025-08-27T10:57:01.024000Z",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "S2A_MSIL2A_20250827T105701_R094_T30STC_20250827T170314",
+            "satellite": "Sentinel-2A",
+            "crs": "EPSG:32630",
+            "resolution": [
+              10,
+              10
+            ],
+            "resolution_unit": "m",
+            "unit": "dimensionless",
+            "range": [
+              -0.1,
+              0.8
+            ],
+            "colors": [
+              "#8c510a",
+              "#d8b365",
+              "#f6e8c3",
+              "#c7e9c0",
+              "#74c476",
+              "#238b45",
+              "#00441b"
+            ],
+            "display_range_method": "Fixed index display range shared by all acquisitions",
+            "method": "Sentinel-2 L2A BOA reflectance = (DN - 1000)/10000 (processing baseline 5.11); SCL classes 4,5,6,7 retained (clouds, shadows, cirrus, snow, saturated and dark pixels masked); NDVI=(B08-B04)/(B08+B04) at 10 m; NDBI=(B11-B8A)/(B11+B8A) at 20 m; native UTM grid, clipped to the municipal boundary.",
+            "quality": {
+              "valid_pixels": 724093,
+              "study_pixels": 724093,
+              "valid_percent": 100.0,
+              "missing_pixels": 0,
+              "minimum": -0.169869331283628,
+              "maximum": 0.871862615587847,
+              "mean": 0.18378064759191115,
+              "median": 0.14224598930481291,
+              "p2": 0.018708255832631398,
+              "p98": 0.6945491287641422,
+              "std": 0.1517442617921108
+            },
+            "data_range": [
+              -0.169869331283628,
+              0.871862615587847
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/sentinel2/S2A_MSIL2A_20250827T105701_R094_T30STC_20250827T170314/manifest.json",
+            "processing_version": "s2-l2a-indices-v1",
+            "study_boundary": {
+              "name": "Mekn\u00e8s",
+              "source": "OpenStreetMap relation 2561177 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 74.101,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey."
+            },
+            "bounds": [
+              -5.6164211091513945,
+              33.830552256831,
+              -5.454556044115345,
+              33.937079252728765
+            ]
+          }
+        }
+      },
+      "s2_ndbi": {
+        "periods": {
+          "2018": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/s2_ndbi/2018/{z}/{x}/{y}.png?city=meknes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/sentinel2/S2B_MSIL2A_20180708T105619_R094_T30STC_20201011T133121/ndbi.tif",
+            "band": 1,
+            "origin": "S2B_MSIL2A_20180708T105619_R094_T30STC_20201011T133121",
+            "attribution": "Contains modified Copernicus Sentinel data 2018 (ESA), processed by UrbanPulse",
+            "acquired_at": "2018-07-08T10:56:19.024000Z",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "S2B_MSIL2A_20180708T105619_R094_T30STC_20201011T133121",
+            "satellite": "Sentinel-2B",
+            "crs": "EPSG:32630",
+            "resolution": [
+              20,
+              20
+            ],
+            "resolution_unit": "m",
+            "unit": "dimensionless",
+            "range": [
+              -0.4,
+              0.4
+            ],
+            "colors": [
+              "#2c7bb6",
+              "#abd9e9",
+              "#f7f7f7",
+              "#d7b5d8",
+              "#c51b8a",
+              "#7a0177"
+            ],
+            "display_range_method": "Fixed index display range shared by all acquisitions",
+            "method": "Sentinel-2 L2A BOA reflectance = (DN)/10000 (processing baseline 2.12); SCL classes 4,5,6,7 retained (clouds, shadows, cirrus, snow, saturated and dark pixels masked); NDVI=(B08-B04)/(B08+B04) at 10 m; NDBI=(B11-B8A)/(B11+B8A) at 20 m; native UTM grid, clipped to the municipal boundary.",
+            "quality": {
+              "valid_pixels": 180187,
+              "study_pixels": 181043,
+              "valid_percent": 99.52718414962192,
+              "missing_pixels": 856,
+              "minimum": -0.4097867687260799,
+              "maximum": 0.2942699902881191,
+              "mean": 0.04461153392785925,
+              "median": 0.06750392464678182,
+              "p2": -0.2442156404103633,
+              "p98": 0.15429656591232793,
+              "std": 0.08597167198676649
+            },
+            "data_range": [
+              -0.4097867687260799,
+              0.2942699902881191
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/sentinel2/S2B_MSIL2A_20180708T105619_R094_T30STC_20201011T133121/manifest.json",
+            "processing_version": "s2-l2a-indices-v1",
+            "study_boundary": {
+              "name": "Mekn\u00e8s",
+              "source": "OpenStreetMap relation 2561177 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 74.101,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey."
+            },
+            "bounds": [
+              -5.6164211091513945,
+              33.830552256831,
+              -5.454556044115345,
+              33.937079252728765
+            ]
+          },
+          "2025": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/s2_ndbi/2025/{z}/{x}/{y}.png?city=meknes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/sentinel2/S2A_MSIL2A_20250827T105701_R094_T30STC_20250827T170314/ndbi.tif",
+            "band": 1,
+            "origin": "S2A_MSIL2A_20250827T105701_R094_T30STC_20250827T170314",
+            "attribution": "Contains modified Copernicus Sentinel data 2025 (ESA), processed by UrbanPulse",
+            "acquired_at": "2025-08-27T10:57:01.024000Z",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "S2A_MSIL2A_20250827T105701_R094_T30STC_20250827T170314",
+            "satellite": "Sentinel-2A",
+            "crs": "EPSG:32630",
+            "resolution": [
+              20,
+              20
+            ],
+            "resolution_unit": "m",
+            "unit": "dimensionless",
+            "range": [
+              -0.4,
+              0.4
+            ],
+            "colors": [
+              "#2c7bb6",
+              "#abd9e9",
+              "#f7f7f7",
+              "#d7b5d8",
+              "#c51b8a",
+              "#7a0177"
+            ],
+            "display_range_method": "Fixed index display range shared by all acquisitions",
+            "method": "Sentinel-2 L2A BOA reflectance = (DN - 1000)/10000 (processing baseline 5.11); SCL classes 4,5,6,7 retained (clouds, shadows, cirrus, snow, saturated and dark pixels masked); NDVI=(B08-B04)/(B08+B04) at 10 m; NDBI=(B11-B8A)/(B11+B8A) at 20 m; native UTM grid, clipped to the municipal boundary.",
+            "quality": {
+              "valid_pixels": 181043,
+              "study_pixels": 181043,
+              "valid_percent": 100.0,
+              "missing_pixels": 0,
+              "minimum": -0.4864793213149523,
+              "maximum": 0.37527858734784847,
+              "mean": 0.061993351374807236,
+              "median": 0.0801312089971884,
+              "p2": -0.26400505928853757,
+              "p98": 0.2057829496937842,
+              "std": 0.0974993199182108
+            },
+            "data_range": [
+              -0.4864793213149523,
+              0.37527858734784847
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/sentinel2/S2A_MSIL2A_20250827T105701_R094_T30STC_20250827T170314/manifest.json",
+            "processing_version": "s2-l2a-indices-v1",
+            "study_boundary": {
+              "name": "Mekn\u00e8s",
+              "source": "OpenStreetMap relation 2561177 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 74.101,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey."
+            },
+            "bounds": [
+              -5.6164211091513945,
+              33.830552256831,
+              -5.454556044115345,
+              33.937079252728765
+            ]
+          }
+        }
+      },
+      "landcover": {
+        "periods": {
+          "2021": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/landcover/2021/{z}/{x}/{y}.png?city=meknes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/meknes/landcover/worldcover_2021.tif",
+            "band": 1,
+            "origin": "ESA WorldCover 2021 (ESA_WorldCover_10m_2021_v200_N33W006)",
+            "attribution": "\u00a9 ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+            "status": "derived",
+            "data_status": "derived",
+            "temporal_type": "annual-estimate",
+            "reference_year": 2021,
+            "acquired_at": null,
+            "data_kind": "processed-landcover-classification",
+            "product_id": "ESA_WorldCover_10m_2021_v200_N33W006",
+            "crs": "EPSG:4326",
+            "resolution": [
+              8.333333333333333e-05,
+              8.333333333333333e-05
+            ],
+            "resolution_unit": "degrees",
+            "unit": "class",
+            "range": [
+              0,
+              100
+            ],
+            "colors": [
+              "#006400",
+              "#ffbb22",
+              "#ffff4c",
+              "#f096ff",
+              "#fa0000",
+              "#b4b4b4",
+              "#f0f0f0",
+              "#0064c8",
+              "#0096a0",
+              "#00cf75",
+              "#fae6a0"
+            ],
+            "legend": [
+              {
+                "value": 10,
+                "label": "Tree cover",
+                "color": "#006400"
+              },
+              {
+                "value": 20,
+                "label": "Shrubland",
+                "color": "#ffbb22"
+              },
+              {
+                "value": 30,
+                "label": "Grassland",
+                "color": "#ffff4c"
+              },
+              {
+                "value": 40,
+                "label": "Cropland",
+                "color": "#f096ff"
+              },
+              {
+                "value": 50,
+                "label": "Built-up",
+                "color": "#fa0000"
+              },
+              {
+                "value": 60,
+                "label": "Bare / sparse vegetation",
+                "color": "#b4b4b4"
+              },
+              {
+                "value": 70,
+                "label": "Snow and ice",
+                "color": "#f0f0f0"
+              },
+              {
+                "value": 80,
+                "label": "Permanent water bodies",
+                "color": "#0064c8"
+              },
+              {
+                "value": 90,
+                "label": "Herbaceous wetland",
+                "color": "#0096a0"
+              },
+              {
+                "value": 95,
+                "label": "Mangroves",
+                "color": "#00cf75"
+              },
+              {
+                "value": 100,
+                "label": "Moss and lichen",
+                "color": "#fae6a0"
+              }
+            ],
+            "categorical": true,
+            "method": "ESA WorldCover v200 10 m classification (Sentinel-1/2), clipped to the municipal boundary; class codes unchanged",
+            "quality": {
+              "class_area": {
+                "Tree cover": {
+                  "pixels": 158063,
+                  "area_km2": 11.292
+                },
+                "Shrubland": {
+                  "pixels": 10755,
+                  "area_km2": 0.768
+                },
+                "Grassland": {
+                  "pixels": 187715,
+                  "area_km2": 13.411
+                },
+                "Cropland": {
+                  "pixels": 232253,
+                  "area_km2": 16.593
+                },
+                "Built-up": {
+                  "pixels": 408282,
+                  "area_km2": 29.168
+                },
+                "Bare / sparse vegetation": {
+                  "pixels": 18396,
+                  "area_km2": 1.314
+                },
+                "Permanent water bodies": {
+                  "pixels": 45,
+                  "area_km2": 0.003
+                }
+              },
+              "valid_percent": 100.0,
+              "missing_pixels": 0,
+              "study_pixels": 1015509,
+              "producer_reported_overall_accuracy": "76.7% (global, v200 validation report)"
+            },
+            "processing_version": "worldcover-clip-v1",
+            "bounds": [
+              -5.613333333333333,
+              33.83383333333334,
+              -5.4575,
+              33.93391666666667
+            ]
+          }
+        }
+      }
+    },
+    "fes": {
+      "lst": {
+        "periods": {
+          "2015": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/lst/2015/{z}/{x}/{y}.png?city=fes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landsat/LC08_L2SP_200037_20150817_20200908_02_T1/lst.tif",
+            "band": 1,
+            "origin": "LC08_L2SP_200037_20150817_20200908_02_T1",
+            "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+            "acquired_at": "2015-08-17T10:51:07.210286+00:00",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "LC08_L2SP_200037_20150817_20200908_02_T1",
+            "satellite": "LANDSAT_8",
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "K",
+            "range": [
+              312.8530578613281,
+              323.83856201171875
+            ],
+            "colors": [
+              "#08306b",
+              "#2166ac",
+              "#4393c3",
+              "#41b6c4",
+              "#7fcdbb",
+              "#c7e9b4",
+              "#fee08b",
+              "#fdae61",
+              "#f46d43",
+              "#d73027",
+              "#a50026"
+            ],
+            "display_range_method": "2nd\u201398th percentile of valid clipped LST pixels (display only; outliers clamped, values unchanged)",
+            "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+            "quality": {
+              "study_pixels": 108563,
+              "scene_covered_pixels": 108563,
+              "valid_pixels": 108563,
+              "missing_pixels": 0,
+              "valid_percent": 100.0,
+              "missing_percent": 0.0,
+              "minimum": 305.4803771972656,
+              "maximum": 328.637451171875,
+              "mean": 317.62554931640625
+            },
+            "data_range": [
+              305.4803771972656,
+              328.637451171875
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landsat/LC08_L2SP_200037_20150817_20200908_02_T1/manifest.json",
+            "processing_version": "landsat-c2-l2-v2-kelvin",
+            "study_boundary": {
+              "name": "F\u00e8s",
+              "source": "OpenStreetMap relation 2799557 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 100.987,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+              "sha256": "aa0a540ff08beb912982c312835ce1660339b3bdab2b510aed85064e091ce6b2",
+              "bounds": [
+                -5.0781791,
+                33.9764285,
+                -4.9377101,
+                34.0755055
+              ]
+            }
+          },
+          "2020": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/lst/2020/{z}/{x}/{y}.png?city=fes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landsat/LC08_L2SP_200037_20200915_20200919_02_T1/lst.tif",
+            "band": 1,
+            "origin": "LC08_L2SP_200037_20200915_20200919_02_T1",
+            "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+            "acquired_at": "2020-09-15T10:51:38.238561+00:00",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "LC08_L2SP_200037_20200915_20200919_02_T1",
+            "satellite": "LANDSAT_8",
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "K",
+            "range": [
+              309.7255554199219,
+              320.9605712890625
+            ],
+            "colors": [
+              "#08306b",
+              "#2166ac",
+              "#4393c3",
+              "#41b6c4",
+              "#7fcdbb",
+              "#c7e9b4",
+              "#fee08b",
+              "#fdae61",
+              "#f46d43",
+              "#d73027",
+              "#a50026"
+            ],
+            "display_range_method": "2nd\u201398th percentile of valid clipped LST pixels (display only; outliers clamped, values unchanged)",
+            "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+            "quality": {
+              "study_pixels": 108563,
+              "scene_covered_pixels": 108563,
+              "valid_pixels": 108563,
+              "missing_pixels": 0,
+              "valid_percent": 100.0,
+              "missing_percent": 0.0,
+              "minimum": 304.4276123046875,
+              "maximum": 325.3766784667969,
+              "mean": 314.149169921875
+            },
+            "data_range": [
+              304.4276123046875,
+              325.3766784667969
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landsat/LC08_L2SP_200037_20200915_20200919_02_T1/manifest.json",
+            "processing_version": "landsat-c2-l2-v2-kelvin",
+            "study_boundary": {
+              "name": "F\u00e8s",
+              "source": "OpenStreetMap relation 2799557 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 100.987,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+              "sha256": "aa0a540ff08beb912982c312835ce1660339b3bdab2b510aed85064e091ce6b2",
+              "bounds": [
+                -5.0781791,
+                33.9764285,
+                -4.9377101,
+                34.0755055
+              ]
+            }
+          },
+          "2024": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/lst/2024/{z}/{x}/{y}.png?city=fes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landsat/LC09_L2SP_200037_20240630_20240702_02_T1/lst.tif",
+            "band": 1,
+            "origin": "LC09_L2SP_200037_20240630_20240702_02_T1",
+            "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+            "acquired_at": "2024-06-30T10:50:32.481555+00:00",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "LC09_L2SP_200037_20240630_20240702_02_T1",
+            "satellite": "LANDSAT_9",
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "K",
+            "range": [
+              310.5527038574219,
+              321.0659436035156
+            ],
+            "colors": [
+              "#08306b",
+              "#2166ac",
+              "#4393c3",
+              "#41b6c4",
+              "#7fcdbb",
+              "#c7e9b4",
+              "#fee08b",
+              "#fdae61",
+              "#f46d43",
+              "#d73027",
+              "#a50026"
+            ],
+            "display_range_method": "2nd\u201398th percentile of valid clipped LST pixels (display only; outliers clamped, values unchanged)",
+            "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+            "quality": {
+              "study_pixels": 108563,
+              "scene_covered_pixels": 108563,
+              "valid_pixels": 108560,
+              "missing_pixels": 3,
+              "valid_percent": 99.99723662758029,
+              "missing_percent": 0.002763372419701003,
+              "minimum": 302.3186950683594,
+              "maximum": 325.7834167480469,
+              "mean": 314.5890197753906
+            },
+            "data_range": [
+              302.3186950683594,
+              325.7834167480469
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landsat/LC09_L2SP_200037_20240630_20240702_02_T1/manifest.json",
+            "processing_version": "landsat-c2-l2-v2-kelvin",
+            "study_boundary": {
+              "name": "F\u00e8s",
+              "source": "OpenStreetMap relation 2799557 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 100.987,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+              "sha256": "aa0a540ff08beb912982c312835ce1660339b3bdab2b510aed85064e091ce6b2",
+              "bounds": [
+                -5.0781791,
+                33.9764285,
+                -4.9377101,
+                34.0755055
+              ]
+            }
+          },
+          "2025": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/lst/2025/{z}/{x}/{y}.png?city=fes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landsat/LC09_L2SP_200036_20250820_20250821_02_T1/lst.tif",
+            "band": 1,
+            "origin": "LC09_L2SP_200036_20250820_20250821_02_T1",
+            "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+            "acquired_at": "2025-08-20T10:51:06.046357+00:00",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "LC09_L2SP_200036_20250820_20250821_02_T1",
+            "satellite": "LANDSAT_9",
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "K",
+            "range": [
+              313.9946594238281,
+              324.30340576171875
+            ],
+            "colors": [
+              "#08306b",
+              "#2166ac",
+              "#4393c3",
+              "#41b6c4",
+              "#7fcdbb",
+              "#c7e9b4",
+              "#fee08b",
+              "#fdae61",
+              "#f46d43",
+              "#d73027",
+              "#a50026"
+            ],
+            "display_range_method": "2nd\u201398th percentile of valid clipped LST pixels (display only; outliers clamped, values unchanged)",
+            "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+            "quality": {
+              "study_pixels": 108563,
+              "scene_covered_pixels": 108563,
+              "valid_pixels": 108563,
+              "missing_pixels": 0,
+              "valid_percent": 100.0,
+              "missing_percent": 0.0,
+              "minimum": 305.2035217285156,
+              "maximum": 327.724853515625,
+              "mean": 318.08294677734375
+            },
+            "data_range": [
+              305.2035217285156,
+              327.724853515625
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landsat/LC09_L2SP_200036_20250820_20250821_02_T1/manifest.json",
+            "processing_version": "landsat-c2-l2-v2-kelvin",
+            "study_boundary": {
+              "name": "F\u00e8s",
+              "source": "OpenStreetMap relation 2799557 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 100.987,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+              "sha256": "aa0a540ff08beb912982c312835ce1660339b3bdab2b510aed85064e091ce6b2",
+              "bounds": [
+                -5.0781791,
+                33.9764285,
+                -4.9377101,
+                34.0755055
+              ]
+            }
+          }
+        }
+      },
+      "ndvi": {
+        "periods": {
+          "2015": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/ndvi/2015/{z}/{x}/{y}.png?city=fes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landsat/LC08_L2SP_200037_20150817_20200908_02_T1/ndvi.tif",
+            "band": 1,
+            "origin": "LC08_L2SP_200037_20150817_20200908_02_T1",
+            "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+            "acquired_at": "2015-08-17T10:51:07.210286+00:00",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "LC08_L2SP_200037_20150817_20200908_02_T1",
+            "satellite": "LANDSAT_8",
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "dimensionless",
+            "range": [
+              -0.1,
+              0.8
+            ],
+            "colors": [
+              "#8c510a",
+              "#d8b365",
+              "#f6e8c3",
+              "#c7e9c0",
+              "#74c476",
+              "#238b45",
+              "#00441b"
+            ],
+            "display_range_method": "Fixed index display range shared by all acquisitions (values outside are clamped in display only)",
+            "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+            "quality": {
+              "study_pixels": 108563,
+              "scene_covered_pixels": 108563,
+              "valid_pixels": 108563,
+              "missing_pixels": 0,
+              "valid_percent": 100.0,
+              "missing_percent": 0.0,
+              "minimum": -0.3095897436141968,
+              "maximum": 0.9165791273117065,
+              "mean": 0.19189347326755524
+            },
+            "data_range": [
+              -0.3095897436141968,
+              0.9165791273117065
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landsat/LC08_L2SP_200037_20150817_20200908_02_T1/manifest.json",
+            "processing_version": "landsat-c2-l2-v2-kelvin",
+            "study_boundary": {
+              "name": "F\u00e8s",
+              "source": "OpenStreetMap relation 2799557 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 100.987,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+              "sha256": "aa0a540ff08beb912982c312835ce1660339b3bdab2b510aed85064e091ce6b2",
+              "bounds": [
+                -5.0781791,
+                33.9764285,
+                -4.9377101,
+                34.0755055
+              ]
+            }
+          },
+          "2020": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/ndvi/2020/{z}/{x}/{y}.png?city=fes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landsat/LC08_L2SP_200037_20200915_20200919_02_T1/ndvi.tif",
+            "band": 1,
+            "origin": "LC08_L2SP_200037_20200915_20200919_02_T1",
+            "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+            "acquired_at": "2020-09-15T10:51:38.238561+00:00",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "LC08_L2SP_200037_20200915_20200919_02_T1",
+            "satellite": "LANDSAT_8",
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "dimensionless",
+            "range": [
+              -0.1,
+              0.8
+            ],
+            "colors": [
+              "#8c510a",
+              "#d8b365",
+              "#f6e8c3",
+              "#c7e9c0",
+              "#74c476",
+              "#238b45",
+              "#00441b"
+            ],
+            "display_range_method": "Fixed index display range shared by all acquisitions (values outside are clamped in display only)",
+            "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+            "quality": {
+              "study_pixels": 108563,
+              "scene_covered_pixels": 108563,
+              "valid_pixels": 108562,
+              "missing_pixels": 1,
+              "valid_percent": 99.99907887586009,
+              "missing_percent": 0.0009211241399003343,
+              "minimum": -0.2444796860218048,
+              "maximum": 0.8930985331535339,
+              "mean": 0.18311013281345367
+            },
+            "data_range": [
+              -0.2444796860218048,
+              0.8930985331535339
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landsat/LC08_L2SP_200037_20200915_20200919_02_T1/manifest.json",
+            "processing_version": "landsat-c2-l2-v2-kelvin",
+            "study_boundary": {
+              "name": "F\u00e8s",
+              "source": "OpenStreetMap relation 2799557 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 100.987,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+              "sha256": "aa0a540ff08beb912982c312835ce1660339b3bdab2b510aed85064e091ce6b2",
+              "bounds": [
+                -5.0781791,
+                33.9764285,
+                -4.9377101,
+                34.0755055
+              ]
+            }
+          },
+          "2024": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/ndvi/2024/{z}/{x}/{y}.png?city=fes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landsat/LC09_L2SP_200037_20240630_20240702_02_T1/ndvi.tif",
+            "band": 1,
+            "origin": "LC09_L2SP_200037_20240630_20240702_02_T1",
+            "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+            "acquired_at": "2024-06-30T10:50:32.481555+00:00",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "LC09_L2SP_200037_20240630_20240702_02_T1",
+            "satellite": "LANDSAT_9",
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "dimensionless",
+            "range": [
+              -0.1,
+              0.8
+            ],
+            "colors": [
+              "#8c510a",
+              "#d8b365",
+              "#f6e8c3",
+              "#c7e9c0",
+              "#74c476",
+              "#238b45",
+              "#00441b"
+            ],
+            "display_range_method": "Fixed index display range shared by all acquisitions (values outside are clamped in display only)",
+            "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+            "quality": {
+              "study_pixels": 108563,
+              "scene_covered_pixels": 108563,
+              "valid_pixels": 108560,
+              "missing_pixels": 3,
+              "valid_percent": 99.99723662758029,
+              "missing_percent": 0.002763372419701003,
+              "minimum": -0.699368417263031,
+              "maximum": 0.9025934338569641,
+              "mean": 0.18304181098937988
+            },
+            "data_range": [
+              -0.699368417263031,
+              0.9025934338569641
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landsat/LC09_L2SP_200037_20240630_20240702_02_T1/manifest.json",
+            "processing_version": "landsat-c2-l2-v2-kelvin",
+            "study_boundary": {
+              "name": "F\u00e8s",
+              "source": "OpenStreetMap relation 2799557 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 100.987,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+              "sha256": "aa0a540ff08beb912982c312835ce1660339b3bdab2b510aed85064e091ce6b2",
+              "bounds": [
+                -5.0781791,
+                33.9764285,
+                -4.9377101,
+                34.0755055
+              ]
+            }
+          },
+          "2025": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/ndvi/2025/{z}/{x}/{y}.png?city=fes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landsat/LC09_L2SP_200036_20250820_20250821_02_T1/ndvi.tif",
+            "band": 1,
+            "origin": "LC09_L2SP_200036_20250820_20250821_02_T1",
+            "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+            "acquired_at": "2025-08-20T10:51:06.046357+00:00",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "LC09_L2SP_200036_20250820_20250821_02_T1",
+            "satellite": "LANDSAT_9",
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "dimensionless",
+            "range": [
+              -0.1,
+              0.8
+            ],
+            "colors": [
+              "#8c510a",
+              "#d8b365",
+              "#f6e8c3",
+              "#c7e9c0",
+              "#74c476",
+              "#238b45",
+              "#00441b"
+            ],
+            "display_range_method": "Fixed index display range shared by all acquisitions (values outside are clamped in display only)",
+            "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+            "quality": {
+              "study_pixels": 108563,
+              "scene_covered_pixels": 108563,
+              "valid_pixels": 108563,
+              "missing_pixels": 0,
+              "valid_percent": 100.0,
+              "missing_percent": 0.0,
+              "minimum": -0.5378941297531128,
+              "maximum": 0.8781251311302185,
+              "mean": 0.16826505959033966
+            },
+            "data_range": [
+              -0.5378941297531128,
+              0.8781251311302185
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landsat/LC09_L2SP_200036_20250820_20250821_02_T1/manifest.json",
+            "processing_version": "landsat-c2-l2-v2-kelvin",
+            "study_boundary": {
+              "name": "F\u00e8s",
+              "source": "OpenStreetMap relation 2799557 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 100.987,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+              "sha256": "aa0a540ff08beb912982c312835ce1660339b3bdab2b510aed85064e091ce6b2",
+              "bounds": [
+                -5.0781791,
+                33.9764285,
+                -4.9377101,
+                34.0755055
+              ]
+            }
+          }
+        }
+      },
+      "ndbi": {
+        "periods": {
+          "2015": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/ndbi/2015/{z}/{x}/{y}.png?city=fes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landsat/LC08_L2SP_200037_20150817_20200908_02_T1/ndbi.tif",
+            "band": 1,
+            "origin": "LC08_L2SP_200037_20150817_20200908_02_T1",
+            "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+            "acquired_at": "2015-08-17T10:51:07.210286+00:00",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "LC08_L2SP_200037_20150817_20200908_02_T1",
+            "satellite": "LANDSAT_8",
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "dimensionless",
+            "range": [
+              -0.4,
+              0.4
+            ],
+            "colors": [
+              "#2c7bb6",
+              "#abd9e9",
+              "#f7f7f7",
+              "#d7b5d8",
+              "#c51b8a",
+              "#7a0177"
+            ],
+            "display_range_method": "Fixed index display range shared by all acquisitions (values outside are clamped in display only)",
+            "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+            "quality": {
+              "study_pixels": 108563,
+              "scene_covered_pixels": 108563,
+              "valid_pixels": 108560,
+              "missing_pixels": 3,
+              "valid_percent": 99.99723662758029,
+              "missing_percent": 0.002763372419701003,
+              "minimum": -0.4845915138721466,
+              "maximum": 0.47022485733032227,
+              "mean": 0.046105679124593735
+            },
+            "data_range": [
+              -0.4845915138721466,
+              0.47022485733032227
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landsat/LC08_L2SP_200037_20150817_20200908_02_T1/manifest.json",
+            "processing_version": "landsat-c2-l2-v2-kelvin",
+            "study_boundary": {
+              "name": "F\u00e8s",
+              "source": "OpenStreetMap relation 2799557 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 100.987,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+              "sha256": "aa0a540ff08beb912982c312835ce1660339b3bdab2b510aed85064e091ce6b2",
+              "bounds": [
+                -5.0781791,
+                33.9764285,
+                -4.9377101,
+                34.0755055
+              ]
+            }
+          },
+          "2020": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/ndbi/2020/{z}/{x}/{y}.png?city=fes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landsat/LC08_L2SP_200037_20200915_20200919_02_T1/ndbi.tif",
+            "band": 1,
+            "origin": "LC08_L2SP_200037_20200915_20200919_02_T1",
+            "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+            "acquired_at": "2020-09-15T10:51:38.238561+00:00",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "LC08_L2SP_200037_20200915_20200919_02_T1",
+            "satellite": "LANDSAT_8",
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "dimensionless",
+            "range": [
+              -0.4,
+              0.4
+            ],
+            "colors": [
+              "#2c7bb6",
+              "#abd9e9",
+              "#f7f7f7",
+              "#d7b5d8",
+              "#c51b8a",
+              "#7a0177"
+            ],
+            "display_range_method": "Fixed index display range shared by all acquisitions (values outside are clamped in display only)",
+            "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+            "quality": {
+              "study_pixels": 108563,
+              "scene_covered_pixels": 108563,
+              "valid_pixels": 108563,
+              "missing_pixels": 0,
+              "valid_percent": 100.0,
+              "missing_percent": 0.0,
+              "minimum": -0.47938233613967896,
+              "maximum": 0.3621358871459961,
+              "mean": 0.05992911756038666
+            },
+            "data_range": [
+              -0.47938233613967896,
+              0.3621358871459961
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landsat/LC08_L2SP_200037_20200915_20200919_02_T1/manifest.json",
+            "processing_version": "landsat-c2-l2-v2-kelvin",
+            "study_boundary": {
+              "name": "F\u00e8s",
+              "source": "OpenStreetMap relation 2799557 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 100.987,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+              "sha256": "aa0a540ff08beb912982c312835ce1660339b3bdab2b510aed85064e091ce6b2",
+              "bounds": [
+                -5.0781791,
+                33.9764285,
+                -4.9377101,
+                34.0755055
+              ]
+            }
+          },
+          "2024": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/ndbi/2024/{z}/{x}/{y}.png?city=fes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landsat/LC09_L2SP_200037_20240630_20240702_02_T1/ndbi.tif",
+            "band": 1,
+            "origin": "LC09_L2SP_200037_20240630_20240702_02_T1",
+            "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+            "acquired_at": "2024-06-30T10:50:32.481555+00:00",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "LC09_L2SP_200037_20240630_20240702_02_T1",
+            "satellite": "LANDSAT_9",
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "dimensionless",
+            "range": [
+              -0.4,
+              0.4
+            ],
+            "colors": [
+              "#2c7bb6",
+              "#abd9e9",
+              "#f7f7f7",
+              "#d7b5d8",
+              "#c51b8a",
+              "#7a0177"
+            ],
+            "display_range_method": "Fixed index display range shared by all acquisitions (values outside are clamped in display only)",
+            "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+            "quality": {
+              "study_pixels": 108563,
+              "scene_covered_pixels": 108563,
+              "valid_pixels": 108560,
+              "missing_pixels": 3,
+              "valid_percent": 99.99723662758029,
+              "missing_percent": 0.002763372419701003,
+              "minimum": -0.5226035714149475,
+              "maximum": 0.5026469826698303,
+              "mean": 0.043682388961315155
+            },
+            "data_range": [
+              -0.5226035714149475,
+              0.5026469826698303
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landsat/LC09_L2SP_200037_20240630_20240702_02_T1/manifest.json",
+            "processing_version": "landsat-c2-l2-v2-kelvin",
+            "study_boundary": {
+              "name": "F\u00e8s",
+              "source": "OpenStreetMap relation 2799557 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 100.987,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+              "sha256": "aa0a540ff08beb912982c312835ce1660339b3bdab2b510aed85064e091ce6b2",
+              "bounds": [
+                -5.0781791,
+                33.9764285,
+                -4.9377101,
+                34.0755055
+              ]
+            }
+          },
+          "2025": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/ndbi/2025/{z}/{x}/{y}.png?city=fes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landsat/LC09_L2SP_200036_20250820_20250821_02_T1/ndbi.tif",
+            "band": 1,
+            "origin": "LC09_L2SP_200036_20250820_20250821_02_T1",
+            "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+            "acquired_at": "2025-08-20T10:51:06.046357+00:00",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "LC09_L2SP_200036_20250820_20250821_02_T1",
+            "satellite": "LANDSAT_9",
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "dimensionless",
+            "range": [
+              -0.4,
+              0.4
+            ],
+            "colors": [
+              "#2c7bb6",
+              "#abd9e9",
+              "#f7f7f7",
+              "#d7b5d8",
+              "#c51b8a",
+              "#7a0177"
+            ],
+            "display_range_method": "Fixed index display range shared by all acquisitions (values outside are clamped in display only)",
+            "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+            "quality": {
+              "study_pixels": 108563,
+              "scene_covered_pixels": 108563,
+              "valid_pixels": 108563,
+              "missing_pixels": 0,
+              "valid_percent": 100.0,
+              "missing_percent": 0.0,
+              "minimum": -0.8683519959449768,
+              "maximum": 0.628652036190033,
+              "mean": 0.05045711249113083
+            },
+            "data_range": [
+              -0.8683519959449768,
+              0.628652036190033
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landsat/LC09_L2SP_200036_20250820_20250821_02_T1/manifest.json",
+            "processing_version": "landsat-c2-l2-v2-kelvin",
+            "study_boundary": {
+              "name": "F\u00e8s",
+              "source": "OpenStreetMap relation 2799557 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 100.987,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+              "sha256": "aa0a540ff08beb912982c312835ce1660339b3bdab2b510aed85064e091ce6b2",
+              "bounds": [
+                -5.0781791,
+                33.9764285,
+                -4.9377101,
+                34.0755055
+              ]
+            }
+          }
+        }
+      },
+      "population": {
+        "periods": {
+          "2020": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/population/2020/{z}/{x}/{y}.png?city=fes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/population/population_density_2020.tif",
+            "band": 1,
+            "origin": "WorldPop 2020 constrained (BSGM)",
+            "attribution": "WorldPop (www.worldpop.org), University of Southampton \u2014 Global 2000-2020 constrained (BSGM), CC BY 4.0",
+            "status": "derived",
+            "data_status": "derived",
+            "temporal_type": "annual-estimate",
+            "reference_year": 2020,
+            "acquired_at": null,
+            "data_kind": "processed-population-estimate",
+            "product_id": "mar_ppp_2020_constrained",
+            "crs": "EPSG:4326",
+            "resolution": [
+              0.0008333333299780882,
+              0.0008333333299676896
+            ],
+            "resolution_unit": "degrees",
+            "unit": "people/km\u00b2",
+            "range": [
+              0.0,
+              83142.16932150997
+            ],
+            "colors": [
+              "#fff7ec",
+              "#fdd49e",
+              "#fc8d59",
+              "#d7301f",
+              "#7f0000"
+            ],
+            "display_range_method": "0 to 98th percentile of settled cells",
+            "method": "WorldPop 2020 constrained (BSGM) 100 m people-per-cell (Random-Forest dasymetric model of census totals onto settled cells). Density = count / geodesic WGS84 area of each cell (\u22480.0083\u00b0 \u00d7 0.0083\u00b0, area varies by latitude). Unsettled (nodata) cells inside the municipality are 0 people. Modelled estimate, not a census count.",
+            "processing_version": "worldpop-density-v1",
+            "quality": {
+              "total_population_estimate": 1178938,
+              "settled_cells": 9672,
+              "valid_pixels": 9672,
+              "study_pixels": 13729,
+              "valid_percent": 70.4494136499381,
+              "missing_pixels": 4057,
+              "minimum": 637.1002290489585,
+              "maximum": 177580.79373713591,
+              "mean": 17134.15251774879,
+              "median": 12448.952845489684,
+              "p2": 1382.407727733967,
+              "p98": 83142.16932150997,
+              "std": 18795.94943171254
+            },
+            "count_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/population/population_count_2020.tif",
+            "bounds": [
+              -5.088749964862435,
+              33.96625006523586,
+              -4.927083298846686,
+              34.08625006475121
+            ]
+          }
+        }
+      },
+      "predictions": {
+        "periods": {
+          "2025": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/predictions/2025/{z}/{x}/{y}.png?city=fes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/predictions/lst-anomaly-v1-2024-2025/prediction.tif",
+            "band": 1,
+            "status": "predicted",
+            "data_status": "predicted",
+            "origin": "UrbanPulse random forest (lst-anomaly-v1)",
+            "attribution": "Model estimate from Landsat C2 L2, Copernicus DEM and WorldPop inputs",
+            "acquired_at": "2025-08-20T10:51:06.046357+00:00",
+            "data_kind": "model-prediction",
+            "product_id": "lst-anomaly-v1-2024-2025",
+            "model_id": "random_forest",
+            "model_version": "lst-anomaly-v1",
+            "prediction_period": "2025-08-20 acquisition conditions (temporal holdout)",
+            "input_features": [
+              "ndvi",
+              "ndbi",
+              "elevation_m",
+              "slope_deg",
+              "population_density"
+            ],
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "\u00b0C",
+            "range": [
+              -6.220419875672619,
+              6.220419875672619
+            ],
+            "colors": [
+              "#2166ac",
+              "#67a9cf",
+              "#d1e5f0",
+              "#f7f7f7",
+              "#fddbc7",
+              "#ef8a62",
+              "#b2182b"
+            ],
+            "display_range_method": "Symmetric \u00b198th-percentile |observed anomaly|",
+            "method": "random forest trained on the 2024 scene to predict LST anomaly (\u00b0C vs municipal mean) from ndvi, ndbi, elevation_m, slope_deg, population_density",
+            "validation": {
+              "status": "validated",
+              "method": "GroupKFold k=5 over 1000 m blocks on the 2024 scene; Model fitted on 2024, evaluated on the unseen 2025 scene"
+            },
+            "evaluation_metrics": {
+              "holdout_mae_c": 1.2962049489601521,
+              "holdout_rmse_c": 1.6816670353992378,
+              "holdout_r2": 0.6193128101182437,
+              "spatial_cv_mae_c": 1.2443584982015503,
+              "spatial_cv_rmse_c": 1.6327600983868724,
+              "spatial_cv_r2": 0.6275167159622366,
+              "prediction_interval_90_c": 2.632140050923498
+            },
+            "quality": {
+              "valid_percent": 68.20645992872849,
+              "missing_pixels": 50319
+            },
+            "processing_version": "lst-anomaly-v1",
+            "report_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/predictions/lst-anomaly-v1-2024-2025/report.json",
+            "uncertainty_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/predictions/lst-anomaly-v1-2024-2025/uncertainty.tif",
+            "residual_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/predictions/lst-anomaly-v1-2024-2025/residual.tif",
+            "bounds": [
+              -5.0796485099822135,
+              33.975914760907486,
+              -4.93574141728734,
+              34.07638239614533
+            ]
+          }
+        }
+      },
+      "prediction_uncertainty": {
+        "periods": {
+          "2025": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/prediction_uncertainty/2025/{z}/{x}/{y}.png?city=fes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/predictions/lst-anomaly-v1-2024-2025/uncertainty.tif",
+            "band": 1,
+            "status": "predicted",
+            "data_status": "predicted",
+            "origin": "UrbanPulse random forest (lst-anomaly-v1)",
+            "attribution": "Model estimate from Landsat C2 L2, Copernicus DEM and WorldPop inputs",
+            "acquired_at": "2025-08-20T10:51:06.046357+00:00",
+            "data_kind": "model-prediction",
+            "product_id": "lst-anomaly-v1-2024-2025",
+            "model_id": "random_forest",
+            "model_version": "lst-anomaly-v1",
+            "prediction_period": "2025-08-20 acquisition conditions (temporal holdout)",
+            "input_features": [
+              "ndvi",
+              "ndbi",
+              "elevation_m",
+              "slope_deg",
+              "population_density"
+            ],
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "\u00b0C",
+            "range": [
+              0.0,
+              1.7308731079101562
+            ],
+            "colors": [
+              "#f7fcf5",
+              "#c7e9c0",
+              "#74c476",
+              "#238b45",
+              "#00441b"
+            ],
+            "display_range_method": "0 to 98th percentile",
+            "method": "Standard deviation of the linear-regression, random-forest and XGBoost predictions (model disagreement)",
+            "validation": {
+              "status": "validated",
+              "method": "GroupKFold k=5 over 1000 m blocks on the 2024 scene; Model fitted on 2024, evaluated on the unseen 2025 scene"
+            },
+            "evaluation_metrics": {
+              "holdout_mae_c": 1.2962049489601521,
+              "holdout_rmse_c": 1.6816670353992378,
+              "holdout_r2": 0.6193128101182437,
+              "spatial_cv_mae_c": 1.2443584982015503,
+              "spatial_cv_rmse_c": 1.6327600983868724,
+              "spatial_cv_r2": 0.6275167159622366,
+              "prediction_interval_90_c": 2.632140050923498
+            },
+            "quality": {
+              "valid_percent": 68.20645992872849,
+              "missing_pixels": 50319
+            },
+            "processing_version": "lst-anomaly-v1",
+            "report_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/predictions/lst-anomaly-v1-2024-2025/report.json",
+            "uncertainty_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/predictions/lst-anomaly-v1-2024-2025/uncertainty.tif",
+            "residual_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/predictions/lst-anomaly-v1-2024-2025/residual.tif",
+            "bounds": [
+              -5.0796485099822135,
+              33.975914760907486,
+              -4.93574141728734,
+              34.07638239614533
+            ]
+          }
+        }
+      },
+      "prediction_residual": {
+        "periods": {
+          "2025": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/prediction_residual/2025/{z}/{x}/{y}.png?city=fes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/predictions/lst-anomaly-v1-2024-2025/residual.tif",
+            "band": 1,
+            "status": "predicted",
+            "data_status": "predicted",
+            "origin": "UrbanPulse random forest (lst-anomaly-v1)",
+            "attribution": "Model estimate from Landsat C2 L2, Copernicus DEM and WorldPop inputs",
+            "acquired_at": "2025-08-20T10:51:06.046357+00:00",
+            "data_kind": "model-prediction",
+            "product_id": "lst-anomaly-v1-2024-2025",
+            "model_id": "random_forest",
+            "model_version": "lst-anomaly-v1",
+            "prediction_period": "2025-08-20 acquisition conditions (temporal holdout)",
+            "input_features": [
+              "ndvi",
+              "ndbi",
+              "elevation_m",
+              "slope_deg",
+              "population_density"
+            ],
+            "crs": "EPSG:32630",
+            "resolution": [
+              30.0,
+              30.0
+            ],
+            "resolution_unit": "m",
+            "unit": "\u00b0C",
+            "range": [
+              -4.184903144836426,
+              4.184903144836426
+            ],
+            "colors": [
+              "#2166ac",
+              "#67a9cf",
+              "#d1e5f0",
+              "#f7f7f7",
+              "#fddbc7",
+              "#ef8a62",
+              "#b2182b"
+            ],
+            "display_range_method": "Symmetric \u00b198th-percentile |residual|",
+            "method": "Observed holdout LST anomaly minus predicted anomaly (validation residual)",
+            "validation": {
+              "status": "validated",
+              "method": "GroupKFold k=5 over 1000 m blocks on the 2024 scene; Model fitted on 2024, evaluated on the unseen 2025 scene"
+            },
+            "evaluation_metrics": {
+              "holdout_mae_c": 1.2962049489601521,
+              "holdout_rmse_c": 1.6816670353992378,
+              "holdout_r2": 0.6193128101182437,
+              "spatial_cv_mae_c": 1.2443584982015503,
+              "spatial_cv_rmse_c": 1.6327600983868724,
+              "spatial_cv_r2": 0.6275167159622366,
+              "prediction_interval_90_c": 2.632140050923498
+            },
+            "quality": {
+              "valid_percent": 68.20645992872849,
+              "missing_pixels": 50319
+            },
+            "processing_version": "lst-anomaly-v1",
+            "report_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/predictions/lst-anomaly-v1-2024-2025/report.json",
+            "uncertainty_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/predictions/lst-anomaly-v1-2024-2025/uncertainty.tif",
+            "residual_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/predictions/lst-anomaly-v1-2024-2025/residual.tif",
+            "bounds": [
+              -5.0796485099822135,
+              33.975914760907486,
+              -4.93574141728734,
+              34.07638239614533
+            ]
+          }
+        }
+      },
+      "s2_ndvi": {
+        "periods": {
+          "2018": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/s2_ndvi/2018/{z}/{x}/{y}.png?city=fes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/sentinel2/S2A_MSIL2A_20180713T105621_R094_T30SUC_20201011T151524/ndvi.tif",
+            "band": 1,
+            "origin": "S2A_MSIL2A_20180713T105621_R094_T30SUC_20201011T151524",
+            "attribution": "Contains modified Copernicus Sentinel data 2018 (ESA), processed by UrbanPulse",
+            "acquired_at": "2018-07-13T10:56:21.024000Z",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "S2A_MSIL2A_20180713T105621_R094_T30SUC_20201011T151524",
+            "satellite": "Sentinel-2A",
+            "crs": "EPSG:32630",
+            "resolution": [
+              10,
+              10
+            ],
+            "resolution_unit": "m",
+            "unit": "dimensionless",
+            "range": [
+              -0.1,
+              0.8
+            ],
+            "colors": [
+              "#8c510a",
+              "#d8b365",
+              "#f6e8c3",
+              "#c7e9c0",
+              "#74c476",
+              "#238b45",
+              "#00441b"
+            ],
+            "display_range_method": "Fixed index display range shared by all acquisitions",
+            "method": "Sentinel-2 L2A BOA reflectance = (DN)/10000 (processing baseline 2.12); SCL classes 4,5,6,7 retained (clouds, shadows, cirrus, snow, saturated and dark pixels masked); NDVI=(B08-B04)/(B08+B04) at 10 m; NDBI=(B11-B8A)/(B11+B8A) at 20 m; native UTM grid, clipped to the municipal boundary.",
+            "quality": {
+              "valid_pixels": 964556,
+              "study_pixels": 977129,
+              "valid_percent": 98.71327122621476,
+              "missing_pixels": 12573,
+              "minimum": -0.9741935483870967,
+              "maximum": 0.9317683881064162,
+              "mean": 0.18159871252074317,
+              "median": 0.15049951659684174,
+              "p2": 0.008979103181013037,
+              "p98": 0.6319633630056501,
+              "std": 0.1438264959251939
+            },
+            "data_range": [
+              -0.9741935483870967,
+              0.9317683881064162
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/sentinel2/S2A_MSIL2A_20180713T105621_R094_T30SUC_20201011T151524/manifest.json",
+            "processing_version": "s2-l2a-indices-v1",
+            "study_boundary": {
+              "name": "F\u00e8s",
+              "source": "OpenStreetMap relation 2799557 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 100.987,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey."
+            },
+            "bounds": [
+              -5.09120066017135,
+              33.963737016441016,
+              -4.924867853191071,
+              34.088267192154404
+            ]
+          },
+          "2025": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/s2_ndvi/2025/{z}/{x}/{y}.png?city=fes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/sentinel2/S2B_MSIL2A_20250820T105619_R094_T30SUC_20250820T134811/ndvi.tif",
+            "band": 1,
+            "origin": "S2B_MSIL2A_20250820T105619_R094_T30SUC_20250820T134811",
+            "attribution": "Contains modified Copernicus Sentinel data 2025 (ESA), processed by UrbanPulse",
+            "acquired_at": "2025-08-20T10:56:19.024000Z",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "S2B_MSIL2A_20250820T105619_R094_T30SUC_20250820T134811",
+            "satellite": "Sentinel-2B",
+            "crs": "EPSG:32630",
+            "resolution": [
+              10,
+              10
+            ],
+            "resolution_unit": "m",
+            "unit": "dimensionless",
+            "range": [
+              -0.1,
+              0.8
+            ],
+            "colors": [
+              "#8c510a",
+              "#d8b365",
+              "#f6e8c3",
+              "#c7e9c0",
+              "#74c476",
+              "#238b45",
+              "#00441b"
+            ],
+            "display_range_method": "Fixed index display range shared by all acquisitions",
+            "method": "Sentinel-2 L2A BOA reflectance = (DN - 1000)/10000 (processing baseline 5.11); SCL classes 4,5,6,7 retained (clouds, shadows, cirrus, snow, saturated and dark pixels masked); NDVI=(B08-B04)/(B08+B04) at 10 m; NDBI=(B11-B8A)/(B11+B8A) at 20 m; native UTM grid, clipped to the municipal boundary.",
+            "quality": {
+              "valid_pixels": 977068,
+              "study_pixels": 977129,
+              "valid_percent": 99.99375722141089,
+              "missing_pixels": 61,
+              "minimum": -1.0,
+              "maximum": 0.998997493734336,
+              "mean": 0.15437794836794397,
+              "median": 0.12376710149538662,
+              "p2": -0.002461194194266938,
+              "p98": 0.6031509904753706,
+              "std": 0.13601501840380115
+            },
+            "data_range": [
+              -1.0,
+              0.998997493734336
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/sentinel2/S2B_MSIL2A_20250820T105619_R094_T30SUC_20250820T134811/manifest.json",
+            "processing_version": "s2-l2a-indices-v1",
+            "study_boundary": {
+              "name": "F\u00e8s",
+              "source": "OpenStreetMap relation 2799557 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 100.987,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey."
+            },
+            "bounds": [
+              -5.09120066017135,
+              33.963737016441016,
+              -4.924867853191071,
+              34.088267192154404
+            ]
+          }
+        }
+      },
+      "s2_ndbi": {
+        "periods": {
+          "2018": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/s2_ndbi/2018/{z}/{x}/{y}.png?city=fes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/sentinel2/S2A_MSIL2A_20180713T105621_R094_T30SUC_20201011T151524/ndbi.tif",
+            "band": 1,
+            "origin": "S2A_MSIL2A_20180713T105621_R094_T30SUC_20201011T151524",
+            "attribution": "Contains modified Copernicus Sentinel data 2018 (ESA), processed by UrbanPulse",
+            "acquired_at": "2018-07-13T10:56:21.024000Z",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "S2A_MSIL2A_20180713T105621_R094_T30SUC_20201011T151524",
+            "satellite": "Sentinel-2A",
+            "crs": "EPSG:32630",
+            "resolution": [
+              20,
+              20
+            ],
+            "resolution_unit": "m",
+            "unit": "dimensionless",
+            "range": [
+              -0.4,
+              0.4
+            ],
+            "colors": [
+              "#2c7bb6",
+              "#abd9e9",
+              "#f7f7f7",
+              "#d7b5d8",
+              "#c51b8a",
+              "#7a0177"
+            ],
+            "display_range_method": "Fixed index display range shared by all acquisitions",
+            "method": "Sentinel-2 L2A BOA reflectance = (DN)/10000 (processing baseline 2.12); SCL classes 4,5,6,7 retained (clouds, shadows, cirrus, snow, saturated and dark pixels masked); NDVI=(B08-B04)/(B08+B04) at 10 m; NDBI=(B11-B8A)/(B11+B8A) at 20 m; native UTM grid, clipped to the municipal boundary.",
+            "quality": {
+              "valid_pixels": 241145,
+              "study_pixels": 244289,
+              "valid_percent": 98.71299976666981,
+              "missing_pixels": 3144,
+              "minimum": -0.5973360655737705,
+              "maximum": 0.9917695473251029,
+              "mean": 0.05841774664374283,
+              "median": 0.07061819865709655,
+              "p2": -0.16506335181709322,
+              "p98": 0.18353417409568706,
+              "std": 0.0766604854872281
+            },
+            "data_range": [
+              -0.5973360655737705,
+              0.9917695473251029
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/sentinel2/S2A_MSIL2A_20180713T105621_R094_T30SUC_20201011T151524/manifest.json",
+            "processing_version": "s2-l2a-indices-v1",
+            "study_boundary": {
+              "name": "F\u00e8s",
+              "source": "OpenStreetMap relation 2799557 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 100.987,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey."
+            },
+            "bounds": [
+              -5.09120066017135,
+              33.963737016441016,
+              -4.924867853191071,
+              34.088267192154404
+            ]
+          },
+          "2025": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/s2_ndbi/2025/{z}/{x}/{y}.png?city=fes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/sentinel2/S2B_MSIL2A_20250820T105619_R094_T30SUC_20250820T134811/ndbi.tif",
+            "band": 1,
+            "origin": "S2B_MSIL2A_20250820T105619_R094_T30SUC_20250820T134811",
+            "attribution": "Contains modified Copernicus Sentinel data 2025 (ESA), processed by UrbanPulse",
+            "acquired_at": "2025-08-20T10:56:19.024000Z",
+            "data_kind": "processed-satellite-observation",
+            "product_id": "S2B_MSIL2A_20250820T105619_R094_T30SUC_20250820T134811",
+            "satellite": "Sentinel-2B",
+            "crs": "EPSG:32630",
+            "resolution": [
+              20,
+              20
+            ],
+            "resolution_unit": "m",
+            "unit": "dimensionless",
+            "range": [
+              -0.4,
+              0.4
+            ],
+            "colors": [
+              "#2c7bb6",
+              "#abd9e9",
+              "#f7f7f7",
+              "#d7b5d8",
+              "#c51b8a",
+              "#7a0177"
+            ],
+            "display_range_method": "Fixed index display range shared by all acquisitions",
+            "method": "Sentinel-2 L2A BOA reflectance = (DN - 1000)/10000 (processing baseline 5.11); SCL classes 4,5,6,7 retained (clouds, shadows, cirrus, snow, saturated and dark pixels masked); NDVI=(B08-B04)/(B08+B04) at 10 m; NDBI=(B11-B8A)/(B11+B8A) at 20 m; native UTM grid, clipped to the municipal boundary.",
+            "quality": {
+              "valid_pixels": 244056,
+              "study_pixels": 244289,
+              "valid_percent": 99.90462116591414,
+              "missing_pixels": 233,
+              "minimum": -0.5488283723875871,
+              "maximum": 0.9918032786885247,
+              "mean": 0.0654829607756302,
+              "median": 0.07368071602495302,
+              "p2": -0.14018691588785043,
+              "p98": 0.19344007196848204,
+              "std": 0.07358583484533232
+            },
+            "data_range": [
+              -0.5488283723875871,
+              0.9918032786885247
+            ],
+            "manifest_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/sentinel2/S2B_MSIL2A_20250820T105619_R094_T30SUC_20250820T134811/manifest.json",
+            "processing_version": "s2-l2a-indices-v1",
+            "study_boundary": {
+              "name": "F\u00e8s",
+              "source": "OpenStreetMap relation 2799557 via Geofabrik extract",
+              "license": "ODbL-1.0",
+              "attribution": "\u00a9 OpenStreetMap contributors",
+              "boundary_type": "administrative",
+              "admin_level": "8",
+              "crs": "EPSG:4326",
+              "area_km2": 100.987,
+              "extract": "morocco-261209.osm.pbf",
+              "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+              "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+              "osm_data_date": "2026-12-09",
+              "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+              "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey."
+            },
+            "bounds": [
+              -5.09120066017135,
+              33.963737016441016,
+              -4.924867853191071,
+              34.088267192154404
+            ]
+          }
+        }
+      },
+      "landcover": {
+        "periods": {
+          "2021": {
+            "type": "raster",
+            "tiles": [
+              "/api/geo/tiles/landcover/2021/{z}/{x}/{y}.png?city=fes"
+            ],
+            "tile_size": 256,
+            "sample_path": "/Users/abc/Desktop/urbanPlase_ai/backend/data/processed/fes/landcover/worldcover_2021.tif",
+            "band": 1,
+            "origin": "ESA WorldCover 2021 (ESA_WorldCover_10m_2021_v200_N33W006)",
+            "attribution": "\u00a9 ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+            "status": "derived",
+            "data_status": "derived",
+            "temporal_type": "annual-estimate",
+            "reference_year": 2021,
+            "acquired_at": null,
+            "data_kind": "processed-landcover-classification",
+            "product_id": "ESA_WorldCover_10m_2021_v200_N33W006",
+            "crs": "EPSG:4326",
+            "resolution": [
+              8.333333333333333e-05,
+              8.333333333333333e-05
+            ],
+            "resolution_unit": "degrees",
+            "unit": "class",
+            "range": [
+              0,
+              100
+            ],
+            "colors": [
+              "#006400",
+              "#ffbb22",
+              "#ffff4c",
+              "#f096ff",
+              "#fa0000",
+              "#b4b4b4",
+              "#f0f0f0",
+              "#0064c8",
+              "#0096a0",
+              "#00cf75",
+              "#fae6a0"
+            ],
+            "legend": [
+              {
+                "value": 10,
+                "label": "Tree cover",
+                "color": "#006400"
+              },
+              {
+                "value": 20,
+                "label": "Shrubland",
+                "color": "#ffbb22"
+              },
+              {
+                "value": 30,
+                "label": "Grassland",
+                "color": "#ffff4c"
+              },
+              {
+                "value": 40,
+                "label": "Cropland",
+                "color": "#f096ff"
+              },
+              {
+                "value": 50,
+                "label": "Built-up",
+                "color": "#fa0000"
+              },
+              {
+                "value": 60,
+                "label": "Bare / sparse vegetation",
+                "color": "#b4b4b4"
+              },
+              {
+                "value": 70,
+                "label": "Snow and ice",
+                "color": "#f0f0f0"
+              },
+              {
+                "value": 80,
+                "label": "Permanent water bodies",
+                "color": "#0064c8"
+              },
+              {
+                "value": 90,
+                "label": "Herbaceous wetland",
+                "color": "#0096a0"
+              },
+              {
+                "value": 95,
+                "label": "Mangroves",
+                "color": "#00cf75"
+              },
+              {
+                "value": 100,
+                "label": "Moss and lichen",
+                "color": "#fae6a0"
+              }
+            ],
+            "categorical": true,
+            "method": "ESA WorldCover v200 10 m classification (Sentinel-1/2), clipped to the municipal boundary; class codes unchanged",
+            "quality": {
+              "class_area": {
+                "Tree cover": {
+                  "pixels": 137390,
+                  "area_km2": 9.799
+                },
+                "Shrubland": {
+                  "pixels": 3186,
+                  "area_km2": 0.227
+                },
+                "Grassland": {
+                  "pixels": 288421,
+                  "area_km2": 20.571
+                },
+                "Cropland": {
+                  "pixels": 228707,
+                  "area_km2": 16.312
+                },
+                "Built-up": {
+                  "pixels": 662144,
+                  "area_km2": 47.226
+                },
+                "Bare / sparse vegetation": {
+                  "pixels": 51356,
+                  "area_km2": 3.663
+                },
+                "Permanent water bodies": {
+                  "pixels": 2188,
+                  "area_km2": 0.156
+                }
+              },
+              "valid_percent": 100.0,
+              "missing_pixels": 0,
+              "study_pixels": 1373392,
+              "producer_reported_overall_accuracy": "76.7% (global, v200 validation report)"
+            },
+            "processing_version": "worldcover-clip-v1",
+            "bounds": [
+              -5.08825,
+              33.96641666666667,
+              -4.927666666666667,
+              34.08558333333333
+            ]
+          }
+        }
+      }
+    }
+  }
+}

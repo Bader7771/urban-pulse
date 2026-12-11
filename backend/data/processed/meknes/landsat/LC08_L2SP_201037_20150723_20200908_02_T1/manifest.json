@@ -1,0 +1,831 @@
+{
+  "product_id": "LC08_L2SP_201037_20150723_20200908_02_T1",
+  "satellite": "LANDSAT_8",
+  "sensor": "OLI_TIRS",
+  "acquired_at": "2015-07-23T10:57:09.842525+00:00",
+  "acquisition_date": "2015-07-23",
+  "collection": "02",
+  "processing_level": "L2SP",
+  "city": "meknes",
+  "processing_version": "landsat-c2-l2-v2-kelvin",
+  "processed_at": "2026-12-10T19:36:47.601227+00:00",
+  "data_kind": "processed-satellite-observation",
+  "processor_sha256": "11779a4118ecb561686ec1224a007cfab27dd4224718fd73f4ae909bcae19984",
+  "runtime": {
+    "python": "3.14.6",
+    "numpy": "2.5.4",
+    "rasterio": "1.5.2",
+    "gdal": "3.12.2"
+  },
+  "attribution": "USGS / NASA Landsat 8-9 Collection 2 Level-2; USGS EROS, public domain; doi:10.5066/P9OGBGM6",
+  "source_metadata": {
+    "PRODUCT_CONTENTS": {
+      "ORIGIN": "Image courtesy of the U.S. Geological Survey",
+      "DIGITAL_OBJECT_IDENTIFIER": "https://doi.org/10.5066/P9OGBGM6",
+      "LANDSAT_PRODUCT_ID": "LC08_L2SP_201037_20150723_20200908_02_T1",
+      "PROCESSING_LEVEL": "L2SP",
+      "COLLECTION_NUMBER": "02",
+      "COLLECTION_CATEGORY": "T1",
+      "OUTPUT_FORMAT": "GEOTIFF",
+      "FILE_NAME_BAND_1": "LC08_L2SP_201037_20150723_20200908_02_T1_SR_B1.TIF",
+      "FILE_NAME_BAND_2": "LC08_L2SP_201037_20150723_20200908_02_T1_SR_B2.TIF",
+      "FILE_NAME_BAND_3": "LC08_L2SP_201037_20150723_20200908_02_T1_SR_B3.TIF",
+      "FILE_NAME_BAND_4": "LC08_L2SP_201037_20150723_20200908_02_T1_SR_B4.TIF",
+      "FILE_NAME_BAND_5": "LC08_L2SP_201037_20150723_20200908_02_T1_SR_B5.TIF",
+      "FILE_NAME_BAND_6": "LC08_L2SP_201037_20150723_20200908_02_T1_SR_B6.TIF",
+      "FILE_NAME_BAND_7": "LC08_L2SP_201037_20150723_20200908_02_T1_SR_B7.TIF",
+      "FILE_NAME_BAND_ST_B10": "LC08_L2SP_201037_20150723_20200908_02_T1_ST_B10.TIF",
+      "FILE_NAME_THERMAL_RADIANCE": "LC08_L2SP_201037_20150723_20200908_02_T1_ST_TRAD.TIF",
+      "FILE_NAME_UPWELL_RADIANCE": "LC08_L2SP_201037_20150723_20200908_02_T1_ST_URAD.TIF",
+      "FILE_NAME_DOWNWELL_RADIANCE": "LC08_L2SP_201037_20150723_20200908_02_T1_ST_DRAD.TIF",
+      "FILE_NAME_ATMOSPHERIC_TRANSMITTANCE": "LC08_L2SP_201037_20150723_20200908_02_T1_ST_ATRAN.TIF",
+      "FILE_NAME_EMISSIVITY": "LC08_L2SP_201037_20150723_20200908_02_T1_ST_EMIS.TIF",
+      "FILE_NAME_EMISSIVITY_STDEV": "LC08_L2SP_201037_20150723_20200908_02_T1_ST_EMSD.TIF",
+      "FILE_NAME_CLOUD_DISTANCE": "LC08_L2SP_201037_20150723_20200908_02_T1_ST_CDIST.TIF",
+      "FILE_NAME_QUALITY_L2_AEROSOL": "LC08_L2SP_201037_20150723_20200908_02_T1_SR_QA_AEROSOL.TIF",
+      "FILE_NAME_QUALITY_L2_SURFACE_TEMPERATURE": "LC08_L2SP_201037_20150723_20200908_02_T1_ST_QA.TIF",
+      "FILE_NAME_QUALITY_L1_PIXEL": "LC08_L2SP_201037_20150723_20200908_02_T1_QA_PIXEL.TIF",
+      "FILE_NAME_QUALITY_L1_RADIOMETRIC_SATURATION": "LC08_L2SP_201037_20150723_20200908_02_T1_QA_RADSAT.TIF",
+      "FILE_NAME_ANGLE_COEFFICIENT": "LC08_L2SP_201037_20150723_20200908_02_T1_ANG.txt",
+      "FILE_NAME_METADATA_ODL": "LC08_L2SP_201037_20150723_20200908_02_T1_MTL.txt",
+      "FILE_NAME_METADATA_XML": "LC08_L2SP_201037_20150723_20200908_02_T1_MTL.xml",
+      "DATA_TYPE_BAND_1": "UINT16",
+      "DATA_TYPE_BAND_2": "UINT16",
+      "DATA_TYPE_BAND_3": "UINT16",
+      "DATA_TYPE_BAND_4": "UINT16",
+      "DATA_TYPE_BAND_5": "UINT16",
+      "DATA_TYPE_BAND_6": "UINT16",
+      "DATA_TYPE_BAND_7": "UINT16",
+      "DATA_TYPE_BAND_ST_B10": "UINT16",
+      "DATA_TYPE_THERMAL_RADIANCE": "INT16",
+      "DATA_TYPE_UPWELL_RADIANCE": "INT16",
+      "DATA_TYPE_DOWNWELL_RADIANCE": "INT16",
+      "DATA_TYPE_ATMOSPHERIC_TRANSMITTANCE": "INT16",
+      "DATA_TYPE_EMISSIVITY": "INT16",
+      "DATA_TYPE_EMISSIVITY_STDEV": "INT16",
+      "DATA_TYPE_CLOUD_DISTANCE": "INT16",
+      "DATA_TYPE_QUALITY_L2_AEROSOL": "UINT8",
+      "DATA_TYPE_QUALITY_L2_SURFACE_TEMPERATURE": "INT16",
+      "DATA_TYPE_QUALITY_L1_PIXEL": "UINT16",
+      "DATA_TYPE_QUALITY_L1_RADIOMETRIC_SATURATION": "UINT16"
+    },
+    "IMAGE_ATTRIBUTES": {
+      "SPACECRAFT_ID": "LANDSAT_8",
+      "SENSOR_ID": "OLI_TIRS",
+      "WRS_TYPE": "2",
+      "WRS_PATH": "201",
+      "WRS_ROW": "37",
+      "NADIR_OFFNADIR": "NADIR",
+      "TARGET_WRS_PATH": "201",
+      "TARGET_WRS_ROW": "37",
+      "DATE_ACQUIRED": "2015-07-23",
+      "SCENE_CENTER_TIME": "10:57:09.8425250Z",
+      "STATION_ID": "LGN",
+      "CLOUD_COVER": "0.02",
+      "CLOUD_COVER_LAND": "0.02",
+      "IMAGE_QUALITY_OLI": "9",
+      "IMAGE_QUALITY_TIRS": "9",
+      "SATURATION_BAND_1": "N",
+      "SATURATION_BAND_2": "N",
+      "SATURATION_BAND_3": "N",
+      "SATURATION_BAND_4": "N",
+      "SATURATION_BAND_5": "N",
+      "SATURATION_BAND_6": "Y",
+      "SATURATION_BAND_7": "Y",
+      "SATURATION_BAND_8": "N",
+      "SATURATION_BAND_9": "N",
+      "ROLL_ANGLE": "-0.001",
+      "SUN_AZIMUTH": "116.51022809",
+      "SUN_ELEVATION": "65.53576663",
+      "EARTH_SUN_DISTANCE": "1.0159413",
+      "TRUNCATION_OLI": "UPPER",
+      "TIRS_SSM_MODEL": "ACTUAL",
+      "TIRS_SSM_POSITION_STATUS": "NOMINAL"
+    },
+    "PROJECTION_ATTRIBUTES": {
+      "MAP_PROJECTION": "UTM",
+      "DATUM": "WGS84",
+      "ELLIPSOID": "WGS84",
+      "UTM_ZONE": "30",
+      "GRID_CELL_SIZE_REFLECTIVE": "30.00",
+      "GRID_CELL_SIZE_THERMAL": "30.00",
+      "REFLECTIVE_LINES": "7951",
+      "REFLECTIVE_SAMPLES": "7821",
+      "THERMAL_LINES": "7951",
+      "THERMAL_SAMPLES": "7821",
+      "ORIENTATION": "NORTH_UP",
+      "CORNER_UL_LAT_PRODUCT": "34.21006",
+      "CORNER_UL_LON_PRODUCT": "-7.21809",
+      "CORNER_UR_LAT_PRODUCT": "34.27125",
+      "CORNER_UR_LON_PRODUCT": "-4.67394",
+      "CORNER_LL_LAT_PRODUCT": "32.06445",
+      "CORNER_LL_LON_PRODUCT": "-7.11650",
+      "CORNER_LR_LAT_PRODUCT": "32.12086",
+      "CORNER_LR_LON_PRODUCT": "-4.63351",
+      "CORNER_UL_PROJECTION_X_PRODUCT": "111300.000",
+      "CORNER_UL_PROJECTION_Y_PRODUCT": "3793500.000",
+      "CORNER_UR_PROJECTION_X_PRODUCT": "345900.000",
+      "CORNER_UR_PROJECTION_Y_PRODUCT": "3793500.000",
+      "CORNER_LL_PROJECTION_X_PRODUCT": "111300.000",
+      "CORNER_LL_PROJECTION_Y_PRODUCT": "3555000.000",
+      "CORNER_LR_PROJECTION_X_PRODUCT": "345900.000",
+      "CORNER_LR_PROJECTION_Y_PRODUCT": "3555000.000"
+    },
+    "LEVEL2_PROCESSING_RECORD": {
+      "ORIGIN": "Image courtesy of the U.S. Geological Survey",
+      "DIGITAL_OBJECT_IDENTIFIER": "https://doi.org/10.5066/P9OGBGM6",
+      "REQUEST_ID": "L2",
+      "LANDSAT_PRODUCT_ID": "LC08_L2SP_201037_20150723_20200908_02_T1",
+      "PROCESSING_LEVEL": "L2SP",
+      "OUTPUT_FORMAT": "GEOTIFF",
+      "DATE_PRODUCT_GENERATED": "2020-09-08T20:52:51Z",
+      "PROCESSING_SOFTWARE_VERSION": "LPGS_15.3.1c",
+      "ALGORITHM_SOURCE_SURFACE_REFLECTANCE": "LaSRC_1.5.0",
+      "DATA_SOURCE_OZONE": "MODIS",
+      "DATA_SOURCE_PRESSURE": "Calculated",
+      "DATA_SOURCE_WATER_VAPOR": "MODIS",
+      "DATA_SOURCE_AIR_TEMPERATURE": "MODIS",
+      "ALGORITHM_SOURCE_SURFACE_TEMPERATURE": "st_1.3.0",
+      "DATA_SOURCE_REANALYSIS": "GEOS-5 FP-IT"
+    },
+    "LEVEL2_SURFACE_REFLECTANCE_PARAMETERS": {
+      "REFLECTANCE_MAXIMUM_BAND_1": "1.602213",
+      "REFLECTANCE_MINIMUM_BAND_1": "-0.199972",
+      "REFLECTANCE_MAXIMUM_BAND_2": "1.602213",
+      "REFLECTANCE_MINIMUM_BAND_2": "-0.199972",
+      "REFLECTANCE_MAXIMUM_BAND_3": "1.602213",
+      "REFLECTANCE_MINIMUM_BAND_3": "-0.199972",
+      "REFLECTANCE_MAXIMUM_BAND_4": "1.602213",
+      "REFLECTANCE_MINIMUM_BAND_4": "-0.199972",
+      "REFLECTANCE_MAXIMUM_BAND_5": "1.602213",
+      "REFLECTANCE_MINIMUM_BAND_5": "-0.199972",
+      "REFLECTANCE_MAXIMUM_BAND_6": "1.602213",
+      "REFLECTANCE_MINIMUM_BAND_6": "-0.199972",
+      "REFLECTANCE_MAXIMUM_BAND_7": "1.602213",
+      "REFLECTANCE_MINIMUM_BAND_7": "-0.199972",
+      "QUANTIZE_CAL_MAX_BAND_1": "65535",
+      "QUANTIZE_CAL_MIN_BAND_1": "1",
+      "QUANTIZE_CAL_MAX_BAND_2": "65535",
+      "QUANTIZE_CAL_MIN_BAND_2": "1",
+      "QUANTIZE_CAL_MAX_BAND_3": "65535",
+      "QUANTIZE_CAL_MIN_BAND_3": "1",
+      "QUANTIZE_CAL_MAX_BAND_4": "65535",
+      "QUANTIZE_CAL_MIN_BAND_4": "1",
+      "QUANTIZE_CAL_MAX_BAND_5": "65535",
+      "QUANTIZE_CAL_MIN_BAND_5": "1",
+      "QUANTIZE_CAL_MAX_BAND_6": "65535",
+      "QUANTIZE_CAL_MIN_BAND_6": "1",
+      "QUANTIZE_CAL_MAX_BAND_7": "65535",
+      "QUANTIZE_CAL_MIN_BAND_7": "1",
+      "REFLECTANCE_MULT_BAND_1": "2.75e-05",
+      "REFLECTANCE_MULT_BAND_2": "2.75e-05",
+      "REFLECTANCE_MULT_BAND_3": "2.75e-05",
+      "REFLECTANCE_MULT_BAND_4": "2.75e-05",
+      "REFLECTANCE_MULT_BAND_5": "2.75e-05",
+      "REFLECTANCE_MULT_BAND_6": "2.75e-05",
+      "REFLECTANCE_MULT_BAND_7": "2.75e-05",
+      "REFLECTANCE_ADD_BAND_1": "-0.2",
+      "REFLECTANCE_ADD_BAND_2": "-0.2",
+      "REFLECTANCE_ADD_BAND_3": "-0.2",
+      "REFLECTANCE_ADD_BAND_4": "-0.2",
+      "REFLECTANCE_ADD_BAND_5": "-0.2",
+      "REFLECTANCE_ADD_BAND_6": "-0.2",
+      "REFLECTANCE_ADD_BAND_7": "-0.2"
+    },
+    "LEVEL2_SURFACE_TEMPERATURE_PARAMETERS": {
+      "TEMPERATURE_MAXIMUM_BAND_ST_B10": "372.999941",
+      "TEMPERATURE_MINIMUM_BAND_ST_B10": "149.003418",
+      "QUANTIZE_CAL_MAXIMUM_BAND_ST_B10": "65535",
+      "QUANTIZE_CAL_MINIMUM_BAND_ST_B10": "1",
+      "TEMPERATURE_MULT_BAND_ST_B10": "0.00341802",
+      "TEMPERATURE_ADD_BAND_ST_B10": "149.0"
+    },
+    "LEVEL1_PROCESSING_RECORD": {
+      "ORIGIN": "Image courtesy of the U.S. Geological Survey",
+      "DIGITAL_OBJECT_IDENTIFIER": "https://doi.org/10.5066/P975CC9B",
+      "REQUEST_ID": "L2",
+      "LANDSAT_SCENE_ID": "LC82010372015204LGN01",
+      "LANDSAT_PRODUCT_ID": "LC08_L1TP_201037_20150723_20200908_02_T1",
+      "PROCESSING_LEVEL": "L1TP",
+      "COLLECTION_CATEGORY": "T1",
+      "OUTPUT_FORMAT": "GEOTIFF",
+      "DATE_PRODUCT_GENERATED": "2020-09-08T20:40:20Z",
+      "PROCESSING_SOFTWARE_VERSION": "LPGS_15.3.1c",
+      "FILE_NAME_BAND_1": "LC08_L1TP_201037_20150723_20200908_02_T1_B1.TIF",
+      "FILE_NAME_BAND_2": "LC08_L1TP_201037_20150723_20200908_02_T1_B2.TIF",
+      "FILE_NAME_BAND_3": "LC08_L1TP_201037_20150723_20200908_02_T1_B3.TIF",
+      "FILE_NAME_BAND_4": "LC08_L1TP_201037_20150723_20200908_02_T1_B4.TIF",
+      "FILE_NAME_BAND_5": "LC08_L1TP_201037_20150723_20200908_02_T1_B5.TIF",
+      "FILE_NAME_BAND_6": "LC08_L1TP_201037_20150723_20200908_02_T1_B6.TIF",
+      "FILE_NAME_BAND_7": "LC08_L1TP_201037_20150723_20200908_02_T1_B7.TIF",
+      "FILE_NAME_BAND_8": "LC08_L1TP_201037_20150723_20200908_02_T1_B8.TIF",
+      "FILE_NAME_BAND_9": "LC08_L1TP_201037_20150723_20200908_02_T1_B9.TIF",
+      "FILE_NAME_BAND_10": "LC08_L1TP_201037_20150723_20200908_02_T1_B10.TIF",
+      "FILE_NAME_BAND_11": "LC08_L1TP_201037_20150723_20200908_02_T1_B11.TIF",
+      "FILE_NAME_QUALITY_L1_PIXEL": "LC08_L1TP_201037_20150723_20200908_02_T1_QA_PIXEL.TIF",
+      "FILE_NAME_QUALITY_L1_RADIOMETRIC_SATURATION": "LC08_L1TP_201037_20150723_20200908_02_T1_QA_RADSAT.TIF",
+      "FILE_NAME_ANGLE_COEFFICIENT": "LC08_L1TP_201037_20150723_20200908_02_T1_ANG.txt",
+      "FILE_NAME_ANGLE_SENSOR_AZIMUTH_BAND_4": "LC08_L1TP_201037_20150723_20200908_02_T1_VAA.TIF",
+      "FILE_NAME_ANGLE_SENSOR_ZENITH_BAND_4": "LC08_L1TP_201037_20150723_20200908_02_T1_VZA.TIF",
+      "FILE_NAME_ANGLE_SOLAR_AZIMUTH_BAND_4": "LC08_L1TP_201037_20150723_20200908_02_T1_SAA.TIF",
+      "FILE_NAME_ANGLE_SOLAR_ZENITH_BAND_4": "LC08_L1TP_201037_20150723_20200908_02_T1_SZA.TIF",
+      "FILE_NAME_METADATA_ODL": "LC08_L1TP_201037_20150723_20200908_02_T1_MTL.txt",
+      "FILE_NAME_METADATA_XML": "LC08_L1TP_201037_20150723_20200908_02_T1_MTL.xml",
+      "FILE_NAME_CPF": "LC08CPF_20150701_20150930_02.01",
+      "FILE_NAME_BPF_OLI": "LO8BPF20150723104124_20150723110915.03",
+      "FILE_NAME_BPF_TIRS": "LT8BPF20150723103730_20150723111011.02",
+      "FILE_NAME_RLUT": "LC08RLUT_20150303_20431231_02_01.h5",
+      "DATA_SOURCE_TIRS_STRAY_LIGHT_CORRECTION": "TIRS",
+      "DATA_SOURCE_ELEVATION": "GLS2000",
+      "GROUND_CONTROL_POINTS_VERSION": "5",
+      "GROUND_CONTROL_POINTS_MODEL": "956",
+      "GEOMETRIC_RMSE_MODEL": "7.364",
+      "GEOMETRIC_RMSE_MODEL_Y": "6.266",
+      "GEOMETRIC_RMSE_MODEL_X": "3.869",
+      "GROUND_CONTROL_POINTS_VERIFY": "301",
+      "GEOMETRIC_RMSE_VERIFY": "5.151"
+    },
+    "LEVEL1_MIN_MAX_RADIANCE": {
+      "RADIANCE_MAXIMUM_BAND_1": "736.39722",
+      "RADIANCE_MINIMUM_BAND_1": "-60.81192",
+      "RADIANCE_MAXIMUM_BAND_2": "754.07977",
+      "RADIANCE_MINIMUM_BAND_2": "-62.27215",
+      "RADIANCE_MAXIMUM_BAND_3": "694.87805",
+      "RADIANCE_MINIMUM_BAND_3": "-57.38326",
+      "RADIANCE_MAXIMUM_BAND_4": "585.96033",
+      "RADIANCE_MINIMUM_BAND_4": "-48.38879",
+      "RADIANCE_MAXIMUM_BAND_5": "358.57849",
+      "RADIANCE_MINIMUM_BAND_5": "-29.61153",
+      "RADIANCE_MAXIMUM_BAND_6": "89.17521",
+      "RADIANCE_MINIMUM_BAND_6": "-7.36412",
+      "RADIANCE_MAXIMUM_BAND_7": "30.05682",
+      "RADIANCE_MINIMUM_BAND_7": "-2.48210",
+      "RADIANCE_MAXIMUM_BAND_8": "663.14581",
+      "RADIANCE_MINIMUM_BAND_8": "-54.76279",
+      "RADIANCE_MAXIMUM_BAND_9": "140.14061",
+      "RADIANCE_MINIMUM_BAND_9": "-11.57286",
+      "RADIANCE_MAXIMUM_BAND_10": "22.00180",
+      "RADIANCE_MINIMUM_BAND_10": "0.10033",
+      "RADIANCE_MAXIMUM_BAND_11": "22.00180",
+      "RADIANCE_MINIMUM_BAND_11": "0.10033"
+    },
+    "LEVEL1_MIN_MAX_REFLECTANCE": {
+      "REFLECTANCE_MAXIMUM_BAND_1": "1.210700",
+      "REFLECTANCE_MINIMUM_BAND_1": "-0.099980",
+      "REFLECTANCE_MAXIMUM_BAND_2": "1.210700",
+      "REFLECTANCE_MINIMUM_BAND_2": "-0.099980",
+      "REFLECTANCE_MAXIMUM_BAND_3": "1.210700",
+      "REFLECTANCE_MINIMUM_BAND_3": "-0.099980",
+      "REFLECTANCE_MAXIMUM_BAND_4": "1.210700",
+      "REFLECTANCE_MINIMUM_BAND_4": "-0.099980",
+      "REFLECTANCE_MAXIMUM_BAND_5": "1.210700",
+      "REFLECTANCE_MINIMUM_BAND_5": "-0.099980",
+      "REFLECTANCE_MAXIMUM_BAND_6": "1.210700",
+      "REFLECTANCE_MINIMUM_BAND_6": "-0.099980",
+      "REFLECTANCE_MAXIMUM_BAND_7": "1.210700",
+      "REFLECTANCE_MINIMUM_BAND_7": "-0.099980",
+      "REFLECTANCE_MAXIMUM_BAND_8": "1.210700",
+      "REFLECTANCE_MINIMUM_BAND_8": "-0.099980",
+      "REFLECTANCE_MAXIMUM_BAND_9": "1.210700",
+      "REFLECTANCE_MINIMUM_BAND_9": "-0.099980"
+    },
+    "LEVEL1_MIN_MAX_PIXEL_VALUE": {
+      "QUANTIZE_CAL_MAX_BAND_1": "65535",
+      "QUANTIZE_CAL_MIN_BAND_1": "1",
+      "QUANTIZE_CAL_MAX_BAND_2": "65535",
+      "QUANTIZE_CAL_MIN_BAND_2": "1",
+      "QUANTIZE_CAL_MAX_BAND_3": "65535",
+      "QUANTIZE_CAL_MIN_BAND_3": "1",
+      "QUANTIZE_CAL_MAX_BAND_4": "65535",
+      "QUANTIZE_CAL_MIN_BAND_4": "1",
+      "QUANTIZE_CAL_MAX_BAND_5": "65535",
+      "QUANTIZE_CAL_MIN_BAND_5": "1",
+      "QUANTIZE_CAL_MAX_BAND_6": "65535",
+      "QUANTIZE_CAL_MIN_BAND_6": "1",
+      "QUANTIZE_CAL_MAX_BAND_7": "65535",
+      "QUANTIZE_CAL_MIN_BAND_7": "1",
+      "QUANTIZE_CAL_MAX_BAND_8": "65535",
+      "QUANTIZE_CAL_MIN_BAND_8": "1",
+      "QUANTIZE_CAL_MAX_BAND_9": "65535",
+      "QUANTIZE_CAL_MIN_BAND_9": "1",
+      "QUANTIZE_CAL_MAX_BAND_10": "65535",
+      "QUANTIZE_CAL_MIN_BAND_10": "1",
+      "QUANTIZE_CAL_MAX_BAND_11": "65535",
+      "QUANTIZE_CAL_MIN_BAND_11": "1"
+    },
+    "LEVEL1_RADIOMETRIC_RESCALING": {
+      "RADIANCE_MULT_BAND_1": "1.2165E-02",
+      "RADIANCE_MULT_BAND_2": "1.2457E-02",
+      "RADIANCE_MULT_BAND_3": "1.1479E-02",
+      "RADIANCE_MULT_BAND_4": "9.6797E-03",
+      "RADIANCE_MULT_BAND_5": "5.9235E-03",
+      "RADIANCE_MULT_BAND_6": "1.4731E-03",
+      "RADIANCE_MULT_BAND_7": "4.9652E-04",
+      "RADIANCE_MULT_BAND_8": "1.0955E-02",
+      "RADIANCE_MULT_BAND_9": "2.3150E-03",
+      "RADIANCE_MULT_BAND_10": "3.3420E-04",
+      "RADIANCE_MULT_BAND_11": "3.3420E-04",
+      "RADIANCE_ADD_BAND_1": "-60.82409",
+      "RADIANCE_ADD_BAND_2": "-62.28461",
+      "RADIANCE_ADD_BAND_3": "-57.39473",
+      "RADIANCE_ADD_BAND_4": "-48.39847",
+      "RADIANCE_ADD_BAND_5": "-29.61745",
+      "RADIANCE_ADD_BAND_6": "-7.36559",
+      "RADIANCE_ADD_BAND_7": "-2.48260",
+      "RADIANCE_ADD_BAND_8": "-54.77375",
+      "RADIANCE_ADD_BAND_9": "-11.57517",
+      "RADIANCE_ADD_BAND_10": "0.10000",
+      "RADIANCE_ADD_BAND_11": "0.10000",
+      "REFLECTANCE_MULT_BAND_1": "2.0000E-05",
+      "REFLECTANCE_MULT_BAND_2": "2.0000E-05",
+      "REFLECTANCE_MULT_BAND_3": "2.0000E-05",
+      "REFLECTANCE_MULT_BAND_4": "2.0000E-05",
+      "REFLECTANCE_MULT_BAND_5": "2.0000E-05",
+      "REFLECTANCE_MULT_BAND_6": "2.0000E-05",
+      "REFLECTANCE_MULT_BAND_7": "2.0000E-05",
+      "REFLECTANCE_MULT_BAND_8": "2.0000E-05",
+      "REFLECTANCE_MULT_BAND_9": "2.0000E-05",
+      "REFLECTANCE_ADD_BAND_1": "-0.100000",
+      "REFLECTANCE_ADD_BAND_2": "-0.100000",
+      "REFLECTANCE_ADD_BAND_3": "-0.100000",
+      "REFLECTANCE_ADD_BAND_4": "-0.100000",
+      "REFLECTANCE_ADD_BAND_5": "-0.100000",
+      "REFLECTANCE_ADD_BAND_6": "-0.100000",
+      "REFLECTANCE_ADD_BAND_7": "-0.100000",
+      "REFLECTANCE_ADD_BAND_8": "-0.100000",
+      "REFLECTANCE_ADD_BAND_9": "-0.100000"
+    },
+    "LEVEL1_THERMAL_CONSTANTS": {
+      "K1_CONSTANT_BAND_10": "774.8853",
+      "K2_CONSTANT_BAND_10": "1321.0789",
+      "K1_CONSTANT_BAND_11": "480.8883",
+      "K2_CONSTANT_BAND_11": "1201.1442"
+    },
+    "LEVEL1_PROJECTION_PARAMETERS": {
+      "MAP_PROJECTION": "UTM",
+      "DATUM": "WGS84",
+      "ELLIPSOID": "WGS84",
+      "UTM_ZONE": "30",
+      "GRID_CELL_SIZE_PANCHROMATIC": "15.00",
+      "GRID_CELL_SIZE_REFLECTIVE": "30.00",
+      "GRID_CELL_SIZE_THERMAL": "30.00",
+      "ORIENTATION": "NORTH_UP",
+      "RESAMPLING_OPTION": "CUBIC_CONVOLUTION"
+    }
+  },
+  "source_metadata_sha256": "8ca4641d90a9edaef0c0f14b3fbf8074af0dad1afa3bb91fad45717d99981414",
+  "inputs": {
+    "temperature": {
+      "filename": "LC08_L2SP_201037_20150723_20200908_02_T1_ST_B10.TIF",
+      "sha256": "d80d1a351bfd115e66e161fc45385219ed8f6c147efe0853afdbd37f1643daf6",
+      "metadata": {
+        "crs": "EPSG:32630",
+        "width": 491,
+        "height": 382,
+        "resolution": [
+          30.0,
+          30.0
+        ],
+        "transform": [
+          30.0,
+          0.0,
+          258135.0,
+          0.0,
+          -30.0,
+          3757905.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dtype": "uint16",
+        "nodata": 0.0,
+        "bounds": [
+          258135.0,
+          3746445.0,
+          272865.0,
+          3757905.0
+        ],
+        "count": 1
+      }
+    },
+    "red": {
+      "filename": "LC08_L2SP_201037_20150723_20200908_02_T1_SR_B4.TIF",
+      "sha256": "a44bcb6d08d8e093b5829739163fe04cb4ce9245c570c125a39bb04407d3dc56",
+      "metadata": {
+        "crs": "EPSG:32630",
+        "width": 491,
+        "height": 382,
+        "resolution": [
+          30.0,
+          30.0
+        ],
+        "transform": [
+          30.0,
+          0.0,
+          258135.0,
+          0.0,
+          -30.0,
+          3757905.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dtype": "uint16",
+        "nodata": 0.0,
+        "bounds": [
+          258135.0,
+          3746445.0,
+          272865.0,
+          3757905.0
+        ],
+        "count": 1
+      }
+    },
+    "nir": {
+      "filename": "LC08_L2SP_201037_20150723_20200908_02_T1_SR_B5.TIF",
+      "sha256": "a1447c732477bf58a89dd311af0ebaf354420ad8dfec749d182fc967025b6a5a",
+      "metadata": {
+        "crs": "EPSG:32630",
+        "width": 491,
+        "height": 382,
+        "resolution": [
+          30.0,
+          30.0
+        ],
+        "transform": [
+          30.0,
+          0.0,
+          258135.0,
+          0.0,
+          -30.0,
+          3757905.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dtype": "uint16",
+        "nodata": 0.0,
+        "bounds": [
+          258135.0,
+          3746445.0,
+          272865.0,
+          3757905.0
+        ],
+        "count": 1
+      }
+    },
+    "swir": {
+      "filename": "LC08_L2SP_201037_20150723_20200908_02_T1_SR_B6.TIF",
+      "sha256": "4a753681885a619b332568af70b3e1bdaad45122b837d6a4de8406d90fefc37d",
+      "metadata": {
+        "crs": "EPSG:32630",
+        "width": 491,
+        "height": 382,
+        "resolution": [
+          30.0,
+          30.0
+        ],
+        "transform": [
+          30.0,
+          0.0,
+          258135.0,
+          0.0,
+          -30.0,
+          3757905.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dtype": "uint16",
+        "nodata": 0.0,
+        "bounds": [
+          258135.0,
+          3746445.0,
+          272865.0,
+          3757905.0
+        ],
+        "count": 1
+      }
+    },
+    "qa": {
+      "filename": "LC08_L2SP_201037_20150723_20200908_02_T1_QA_PIXEL.TIF",
+      "sha256": "68d6bd8d8aa03dfd47975439fea6805492e85d5490624f490f6896e88d0c921d",
+      "metadata": {
+        "crs": "EPSG:32630",
+        "width": 491,
+        "height": 382,
+        "resolution": [
+          30.0,
+          30.0
+        ],
+        "transform": [
+          30.0,
+          0.0,
+          258135.0,
+          0.0,
+          -30.0,
+          3757905.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dtype": "uint16",
+        "nodata": null,
+        "bounds": [
+          258135.0,
+          3746445.0,
+          272865.0,
+          3757905.0
+        ],
+        "count": 1
+      }
+    },
+    "saturation": {
+      "filename": "LC08_L2SP_201037_20150723_20200908_02_T1_QA_RADSAT.TIF",
+      "sha256": "b992ac302ec3f7424c54e860b92a11e85b452681cf5b667355176ff88d1c219d",
+      "metadata": {
+        "crs": "EPSG:32630",
+        "width": 491,
+        "height": 382,
+        "resolution": [
+          30.0,
+          30.0
+        ],
+        "transform": [
+          30.0,
+          0.0,
+          258135.0,
+          0.0,
+          -30.0,
+          3757905.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "dtype": "uint16",
+        "nodata": null,
+        "bounds": [
+          258135.0,
+          3746445.0,
+          272865.0,
+          3757905.0
+        ],
+        "count": 1
+      }
+    }
+  },
+  "study_boundary": {
+    "name": "Mekn\u00e8s",
+    "source": "OpenStreetMap relation 2561177 via Geofabrik extract",
+    "license": "ODbL-1.0",
+    "attribution": "\u00a9 OpenStreetMap contributors",
+    "boundary_type": "administrative",
+    "admin_level": "8",
+    "crs": "EPSG:4326",
+    "area_km2": 74.101,
+    "extract": "morocco-261209.osm.pbf",
+    "extract_provider": "Geofabrik GmbH (download.geofabrik.de)",
+    "extract_sha256": "81c9c5edde28a7de8ddc3f7794a4b44f83f16ca7e635e97f2f77e341e24ad6e8",
+    "osm_data_date": "2026-12-09",
+    "retrieved_at": "2026-12-10T19:33:24.656090+00:00",
+    "limitations": "OSM municipal (commune) boundary as mapped by contributors; not an official cadastral survey.",
+    "sha256": "a779cfc76ac79900e2b888cdca2ffa028dd6c54e195e2033a58f11330d0b6711",
+    "bounds": [
+      -5.6033202,
+      33.8438652,
+      -5.4675763,
+      33.9238384
+    ]
+  },
+  "input_grid": {
+    "crs": "EPSG:32630",
+    "resolution": [
+      30.0,
+      30.0
+    ],
+    "width": 491,
+    "height": 382,
+    "transform": [
+      30.0,
+      0.0,
+      258135.0,
+      0.0,
+      -30.0,
+      3757905.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "window": [
+      33,
+      39,
+      422,
+      304
+    ]
+  },
+  "output_grid": {
+    "crs": "EPSG:32630",
+    "resolution": [
+      30.0,
+      30.0
+    ],
+    "width": 420,
+    "height": 301,
+    "transform": [
+      30.0,
+      0.0,
+      259170.0,
+      0.0,
+      -30.0,
+      3756690.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "bounds": [
+      259170.0,
+      3747660.0,
+      271770.0,
+      3756690.0
+    ]
+  },
+  "parameters": {
+    "qa_pixel_rejected_bits": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "qa_radsat_terrain_bit": 11,
+    "reflectance_saturation_bits": {
+      "red": 3,
+      "nir": 4,
+      "swir": 5
+    },
+    "reflectance_dn_range": [
+      7273,
+      43636
+    ],
+    "reflectance_scale": [
+      2.75e-05,
+      -0.2
+    ],
+    "temperature_scale_kelvin": [
+      0.00341802,
+      149.0
+    ],
+    "lst_screening_range_celsius": [
+      -80.0,
+      80.0
+    ],
+    "minimum_coverage_fraction": 0.99,
+    "minimum_valid_percent": 1.0,
+    "resampling": "nearest",
+    "clip_all_touched": false,
+    "output_nodata": -9999.0
+  },
+  "scene_coverage_fraction": 1.0,
+  "source_window_quality": {
+    "qa_rejected_pixels": 0,
+    "bands": {
+      "red": {
+        "nodata_pixels": 0,
+        "outside_reflectance_dn_range": 0,
+        "saturated_pixels": 0
+      },
+      "nir": {
+        "nodata_pixels": 0,
+        "outside_reflectance_dn_range": 0,
+        "saturated_pixels": 0
+      },
+      "swir": {
+        "nodata_pixels": 0,
+        "outside_reflectance_dn_range": 0,
+        "saturated_pixels": 0
+      }
+    },
+    "temperature_outside_screening_range": 0,
+    "temperature_nodata_pixels": 0
+  },
+  "quality": {
+    "lst": {
+      "study_pixels": 80460,
+      "scene_covered_pixels": 80460,
+      "valid_pixels": 80460,
+      "missing_pixels": 0,
+      "valid_percent": 100.0,
+      "missing_percent": 0.0,
+      "minimum": 305.2855529785156,
+      "maximum": 331.0198059082031,
+      "mean": 320.7080383300781
+    },
+    "ndvi": {
+      "study_pixels": 80460,
+      "scene_covered_pixels": 80460,
+      "valid_pixels": 80460,
+      "missing_pixels": 0,
+      "valid_percent": 100.0,
+      "missing_percent": 0.0,
+      "minimum": 0.0006702510290779173,
+      "maximum": 0.7501978874206543,
+      "mean": 0.22965769469738007
+    },
+    "ndbi": {
+      "study_pixels": 80460,
+      "scene_covered_pixels": 80460,
+      "valid_pixels": 80460,
+      "missing_pixels": 0,
+      "valid_percent": 100.0,
+      "missing_percent": 0.0,
+      "minimum": -0.4289357662200928,
+      "maximum": 0.3736143112182617,
+      "mean": 0.042930085211992264
+    }
+  },
+  "method": "Kelvin storage; Celsius display only. USGS C2 L2SP scaling; QA_PIXEL fill/cloud/cirrus/shadow/snow and QA_RADSAT masking; NDVI=(NIR-red)/(NIR+red), NDBI=(SWIR1-NIR)/(SWIR1+NIR); explicit reflectance/LST screening; native-grid indices, reprojected and boundary-clipped.",
+  "limitations": [
+    "No gap filling or uncertainty inference",
+    "30m delivered grid does not imply 30m native thermal resolution",
+    "ST_QA and aerosol confidence are not filtered; cloud-adjacency/ASTER emissivity limitations remain",
+    "Per-scene results, not an annual composite",
+    "Study boundary authority is supplied by the user, not independently verified"
+  ],
+  "display_scales": {
+    "lst": {
+      "unit": "K",
+      "range": [
+        311.746220703125,
+        328.552001953125
+      ],
+      "colors": [
+        "#08306b",
+        "#2166ac",
+        "#4393c3",
+        "#41b6c4",
+        "#7fcdbb",
+        "#c7e9b4",
+        "#fee08b",
+        "#fdae61",
+        "#f46d43",
+        "#d73027",
+        "#a50026"
+      ],
+      "method": "2nd\u201398th percentile of valid clipped LST pixels (display only; outliers clamped, values unchanged)"
+    },
+    "ndvi": {
+      "unit": "dimensionless",
+      "range": [
+        -0.1,
+        0.8
+      ],
+      "colors": [
+        "#8c510a",
+        "#d8b365",
+        "#f6e8c3",
+        "#c7e9c0",
+        "#74c476",
+        "#238b45",
+        "#00441b"
+      ],
+      "method": "Fixed index display range shared by all acquisitions (values outside are clamped in display only)"
+    },
+    "ndbi": {
+      "unit": "dimensionless",
+      "range": [
+        -0.4,
+        0.4
+      ],
+      "colors": [
+        "#2c7bb6",
+        "#abd9e9",
+        "#f7f7f7",
+        "#d7b5d8",
+        "#c51b8a",
+        "#7a0177"
+      ],
+      "method": "Fixed index display range shared by all acquisitions (values outside are clamped in display only)"
+    }
+  },
+  "outputs": {
+    "lst": {
+      "filename": "lst.tif",
+      "sha256": "bbc610fe24c2b3b79f024870cdf28216c7c359a0a80521a7512ed26e3efec932",
+      "unit": "K",
+      "nodata": -9999.0
+    },
+    "ndvi": {
+      "filename": "ndvi.tif",
+      "sha256": "96b3e737dc88e35ad1533615b113713ae46262dbfb35df01826ec2b5e47ed750",
+      "unit": "dimensionless",
+      "nodata": -9999.0
+    },
+    "ndbi": {
+      "filename": "ndbi.tif",
+      "sha256": "399d54959d4d34de95763e37c6cd63b0e93510aabce9e6a870b554926be7878e",
+      "unit": "dimensionless",
+      "nodata": -9999.0
+    }
+  }
+}

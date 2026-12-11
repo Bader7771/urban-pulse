@@ -20,10 +20,10 @@ SR_MULT, SR_ADD = 0.0000275, -0.2
 ST_MULT, ST_ADD = 0.00341802, 149.0
 NODATA = -9999.0
 BANDS = {"temperature": "ST_B10", "red": "SR_B4", "nir": "SR_B5", "swir": "SR_B6", "qa": "QA_PIXEL", "saturation": "QA_RADSAT"}
-from .palettes import THERMAL_COLORS
+from .palettes import THERMAL_COLORS, NDVI_COLORS, NDBI_COLORS
 SCALES = {"lst": {"unit": "K", "range": [263.15, 333.15], "colors": THERMAL_COLORS},
-          "ndvi": {"unit": "dimensionless", "range": [-1, 1], "colors": ["#e5eac3", "#87c47f", "#279966", "#08634c"]},
-          "ndbi": {"unit": "dimensionless", "range": [-1, 1], "colors": ["#e6def3", "#a995cc", "#7152a3", "#402866"]}}
+          "ndvi": {"unit": "dimensionless", "range": [-0.1, 0.8], "colors": NDVI_COLORS},
+          "ndbi": {"unit": "dimensionless", "range": [-0.4, 0.4], "colors": NDBI_COLORS}}
 
 
 def require_rasterio():
@@ -412,10 +412,11 @@ def process_scene(scene_dir, boundary_path, output_dir, catalog_path=None, *, mt
                                 "ST_QA and aerosol confidence are not filtered; cloud-adjacency/ASTER emissivity limitations remain",
                                 "Per-scene results, not an annual composite", "Study boundary authority is supplied by the user, not independently verified"]}
     # Derive LST display limits from this acquisition's valid clipped pixels.
-    lo,hi=quality["lst"]["minimum"],quality["lst"]["maximum"]
-    manifest["display_scales"]={key:{**scale,"method":"Theoretical normalized-difference range"} for key,scale in SCALES.items()}
+    lst_valid=processed["lst"][np.isfinite(processed["lst"])]
+    lo,hi=(float(v) for v in np.percentile(lst_valid,[2,98]))
+    manifest["display_scales"]={key:{**scale,"method":"Fixed index display range shared by all acquisitions (values outside are clamped in display only)"} for key,scale in SCALES.items()}
     manifest["display_scales"]["lst"]={**SCALES["lst"],"range":[lo,hi] if lo<hi else [lo-.5,hi+.5],
-                                         "method":"Valid clipped LST minimum/maximum; constant fields use a ±0.5 K display interval"}
+                                         "method":"2nd–98th percentile of valid clipped LST pixels (display only; outliers clamped, values unchanged)"}
     output_dir.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".landsat-", dir=output_dir) as stage_name:
         stage = Path(stage_name)

@@ -155,7 +155,7 @@ def public_dataset(dataset,year):
     access_errors,grid=raster_access_errors(dataset)
     errors.extend(access_errors)
     # Backend paths are not part of the public catalog contract.
-    public_fields={"type","tiles","url","coordinates","tile_size","origin","attribution","acquired_at","data_kind","data_status","product_id","satellite","sensor","crs","resolution","resolution_unit","unit","range","colors","legend","value_field","method","quality","processing_version","processing_state","processing_error","study_boundary","coverage_label","model_id","model_version","input_features","validation","display_range_method","scale","offset","band","source_license","reference_year","temporal_type","published_at","produced_at","release_status","dataset_name"}
+    public_fields={"type","tiles","url","coordinates","tile_size","origin","attribution","acquired_at","data_kind","data_status","product_id","satellite","sensor","crs","resolution","resolution_unit","unit","range","colors","legend","value_field","method","quality","processing_version","processing_state","processing_error","study_boundary","coverage_label","model_id","model_version","input_features","validation","display_range_method","scale","offset","band","source_license","reference_year","temporal_type","published_at","produced_at","release_status","dataset_name","categorical","bounds"}
     result={k:v for k,v in dataset.items() if k in public_fields}
     for field in ("origin","attribution","acquired_at","unit","method","crs","product_id","satellite","processing_version","display_range_method"):
         if field in result and not isinstance(result[field],str):result[field]=None
